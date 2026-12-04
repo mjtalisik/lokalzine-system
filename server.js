@@ -1,8 +1,21 @@
 const http = require('http');
 const fs = require('fs');
+const path = require('path');
+
+const mimeTypes = {
+    '.html': 'text/html',
+    '.css': 'text/css',
+    '.js': 'text/javascript',
+    '.json': 'application/json',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon'
+};
 
 const server = http.createServer((req, res) => {
-    // Pinapayagan ang frontend na makipag-usap sa backend nang walang CORS error
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -13,7 +26,6 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // MODERNONG PARAAN: WHATWG URL API para walang Deprecation Warning, boi!
     const baseURL = `http://${req.headers.host}`;
     const reqUrl = new URL(req.url, baseURL);
     const pathname = reqUrl.pathname;
@@ -25,8 +37,7 @@ const server = http.createServer((req, res) => {
         req.on('end', () => {
             const data = JSON.parse(body);
             const userLine = `${data.email}|${data.password}|${data.name}\n`;
-            
-            // Diretso sa lokal mong 'mga-user.txt'
+
             fs.appendFile('mga-user.txt', userLine, (err) => {
                 if (err) {
                     res.writeHead(500, { 'Content-Type': 'application/json' });
@@ -37,15 +48,14 @@ const server = http.createServer((req, res) => {
                 }
             });
         });
-    } 
-    
+    }
     // PARA SA LOG IN
     else if (pathname === '/login' && req.method === 'POST') {
         let body = '';
         req.on('data', chunk => { body += chunk.toString(); });
         req.on('end', () => {
             const data = JSON.parse(body);
-            
+
             fs.readFile('mga-user.txt', 'utf8', (err, fileData) => {
                 if (err && err.code !== 'ENOENT') {
                     res.writeHead(500, { 'Content-Type': 'application/json' });
@@ -73,13 +83,34 @@ const server = http.createServer((req, res) => {
                 }
             });
         });
+    }
+    // PARA SA MGA HTML, CSS, JS, AT IMAGES
+    else if (req.method === 'GET') {
+        let filePath = pathname === '/' ? './index.html' : '.' + pathname;
+        const extname = path.extname(filePath).toLowerCase();
+        const contentType = mimeTypes[extname] || 'application/octet-stream';
+
+        fs.readFile(filePath, (err, content) => {
+            if (err) {
+                if (err.code === 'ENOENT') {
+                    res.writeHead(404, { 'Content-Type': 'text/plain' });
+                    res.end('Hindi mahanap ang page.');
+                } else {
+                    res.writeHead(500);
+                    res.end('May error sa server.');
+                }
+            } else {
+                res.writeHead(200, { 'Content-Type': contentType });
+                res.end(content);
+            }
+        });
     } else {
         res.writeHead(404);
-        res.end('Hindi nahanap ang page.');
+        res.end('Hindi mahanap ang page.');
     }
 });
 
-// Port 3000
-server.listen(3000, () => {
-    console.log('Ang Backend Server mo ay tumatakbo na sa http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+    console.log(`Ang Backend Server mo ay tumatakbo na sa port ${PORT}`);
 });
