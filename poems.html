@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poems - LokalZine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .poems-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .poem-row-card {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            border: 1px solid #E6DCD0;
+            transition: transform 0.2s;
+        }
+        .poem-row-card:hover {
+            transform: translateY(-2px);
+        }
+        .poem-img-side {
+            width: 180px;
+            min-width: 180px;
+            height: 130px;
+            position: relative;
+            background-color: #f0f0f0;
+        }
+        .poem-img-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .poem-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #3A604A;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .poem-text-side {
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .poem-text-side h3 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #2F3E36;
+            font-family: 'Georgia', serif;
+        }
+        .poem-text-side p {
+            margin: 0 0 12px 0;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .btn-read.btn-green {
+            background-color: #3A604A;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-read.btn-green:hover {
+            background-color: #274233;
+        }
+        @media (max-width: 650px) {
+            .poem-row-card {
+                flex-direction: column;
+            }
+            .poem-img-side {
+                width: 100%;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2>LokalZine</h2>
+                <p>Basa. Isipin. Pahalagahan.</p>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="stories.html">Stories</a>
+            <a href="poems.html" class="active">Poems</a>
+            <a href="essays.html">Essays</a>
+            <a href="quizzes.html">Quizzes</a>  
+            <a href="activities.html">Activities</a>
+        </nav>
+        <!-- FIX: Tinago ang laman pero pinanatili ang spacing ng layout -->
+        <div class="header-right" style="visibility: hidden;">
+            <div class="search-bar"><input type="text"></div>
+            <div class="profile-icon">👤</div>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
+        <div class="featured-column" style="width: 100%;">
+            <div class="section-title-row" style="margin-bottom: 25px;">
+                <h2>Explore Filipino Poems</h2>
+                <p style="color: #666; margin-top: 5px;">Feel the depth of words through rhythmic verses, classic tula, and emotional expressions.</p>
+            </div>
+
+            <div class="poems-list-container">
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                        <img src="images/kabata.png" alt="Sa Aking Mga Kabata">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Sa Aking Mga Kabata</h3>
+                        <p>A timeless call for the youth to love their native language and be the hope of the nation.</p>
+                        <a href="sa-aking-mga-kababata.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                        <img src="images/mi-ultimo-adios.png" alt="Mi Ultimo Adios">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Mi Último Adiós</h3>
+                        <p>Dr. José Rizal's poignant farewell masterpiece filled with profound patriotism and grace.</p>
+                        <a href="mi-ultimo-adios.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                        <img src="images/florante.jpg" alt="Florante at Laura">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Florante at Laura</h3>
+                        <p>Francisco Balagtas' historical masterpiece charting love, justice, and societal struggles.</p>
+                        <a href="florante-at-laura.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                        <img src="images/isang-dipang-langit.png" alt="Isang Dipang Langit">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Isang Dipang Langit</h3>
+                        <p>Amado V. Hernandez's powerful raw reflection on freedom, hope, and resilience written from behind prison bars.</p>
+                        <a href="isang-dipang-langit.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                        <img src="images/ang-pagbabalik.png" alt="Ang Pagbabalik">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Ang Pagbabalik</h3>
+                        <p>Jose Corazon de Jesus' heartbreaking narrative poem dealing with love, anticipation, and sudden loss.</p>
+                        <a href="ang-pagbabalik.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="poem-row-card">
+                    <div class="poem-img-side">
+                        <span class="poem-badge">Poem</span>
+                      <img src="images/pag-ibig-sa-tinubuang-lupa.png" alt="Pag-ibig sa Tinubuang Lupa">
+                    </div>
+                    <div class="poem-text-side">
+                        <h3>Pag-ibig sa Tinubuang Lupa</h3>
+                        <p>Andres Bonifacio's stirring, urgent call demanding pure love and ultimate sacrifice for the motherland.</p>
+                        <a href="pag-ibig-sa-tinubuang-lupa.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 50px;">
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    </footer>
+
+</body>
+</html>

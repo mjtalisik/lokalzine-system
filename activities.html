@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - LokalZine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .activity-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #7a1c31; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .activity-card h3 {
+            color: #7a1c31;
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+        }
+        .activity-card p {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2>LokalZine</h2>
+                <p>Basa. Isipin. Pahalagahan.</p>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="stories.html">Stories</a>
+            <a href="poems.html">Poems</a>
+            <a href="essays.html">Essays</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="activities.html" class="active">Activities</a>
+        </nav>
+        <!-- FIX: Tinatago ang search bar at icon dito para manatiling tuwid ang grid alignment ng nav menu -->
+        <div class="header-right" style="visibility: hidden; pointer-events: none;">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="profile-icon">👤</div>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
+        <div class="featured-column" style="width: 100%;">
+            <div class="section-title-row" style="margin-bottom: 30px;">
+                <h2>Interactive Activities</h2>
+                <p style="color: #666; margin-top: 5px;">Learn by doing! Engage with Filipino literature through creative and hands-on exercises.</p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Card 1: Authors Flashcards -->
+                <div class="activity-card">
+                    <div>
+                        <h3>Authors Flashcards</h3>
+                        <p>Kabisa mo ba ang mga mukha at pluma sa likod ng ating kasaysayan? Kilalanin ang mga tanyag na manunulat sa pamamagitan ng interactive flashcards.</p>
+                    </div>
+                    <a href="authors-info.html" style="text-decoration: none;">
+                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
+                            Start Activity →
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Card 2: Quote Completion -->
+                <div class="activity-card">
+                    <div>
+                        <h3>Quote Completion</h3>
+                        <p>Punan ang mga patlang mula sa mga pinakasikat na linya sa Florante at Laura, Mi Último Adiós, at mga piling sanaysay.</p>
+                    </div>
+                    <a href="qoute.html" style="text-decoration: none;">
+                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
+                            Start Activity →
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Card 3: Literature Word Search -->
+                <div class="activity-card">
+                    <div>
+                        <h3>Literature Word Search</h3>
+                        <p>Hanapin ang mga nakatagong salita, karakter, at pamagat ng mga akdang pampanitikan sa loob ng naglalakihang grid ng mga titik.</p>
+                    </div>
+                    <a href="word-search.html" style="text-decoration: none;">
+                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
+                            Start Activity →
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 80px;">
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    </footer>
+
+</body>
+</html>

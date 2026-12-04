@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LokalZine - Filipino Literature</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .search-bar-container {
+            position: relative;
+            display: inline-block;
+        }
+        .search-results-dropdown {
+            display: none;
+            position: absolute;
+            top: 110%;
+            left: 0;
+            width: 100%;
+            min-width: 280px;
+            background-color: #fffdf9;
+            border: 1px solid #801a24;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(128, 26, 36, 0.15);
+            z-index: 2000;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Georgia', serif;
+        }
+        .search-results-dropdown .result-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f1e7d0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: background 0.2s;
+        }
+        .search-results-dropdown .result-item:last-child { border-bottom: none; }
+        .search-results-dropdown .result-item:hover { background-color: #f7f1e3; }
+        .search-results-dropdown .result-title { font-weight: bold; color: #801a24; font-size: 1rem; }
+        .search-results-dropdown .result-type { font-size: 0.8rem; color: #7f8c8d; text-transform: uppercase; letter-spacing: 0.5px; }
+        .search-results-dropdown .no-results { padding: 16px; text-align: center; color: #7f8c8d; font-style: italic; font-size: 0.95rem; }
+
+        /* ==========================================================================
+           PROFILE BUTTON + ACCOUNT DROPDOWN
+           ========================================================================== */
+        .profile-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #fffdfa;
+            border: 1.5px solid #dbcaa9;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .profile-icon:hover {
+            border-color: #801a24;
+            box-shadow: 0 0 0 4px rgba(128, 26, 36, 0.08);
+        }
+        .profile-icon:focus-visible { outline: 2px solid #801a24; outline-offset: 3px; }
+        #profileIconText { font-size: 1.15rem; line-height: 1; }
+        .status-dot {
+            position: absolute;
+            right: -1px;
+            bottom: -1px;
+            width: 11px;
+            height: 11px;
+            background-color: #a7a09a;
+            border: 2px solid #f5ede0;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.online { background-color: #27ae60; }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            background-color: #fffdfa;
+            width: 290px;
+            box-shadow: 0 14px 36px rgba(74, 44, 42, 0.16);
+            border-radius: 14px;
+            border: 1px solid #e6d9c2;
+            padding: 0;
+            display: none;
+            z-index: 10000;
+            text-align: left;
+            font-family: sans-serif;
+            cursor: default;
+        }
+        .profile-dropdown::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            right: 14px;
+            width: 12px;
+            height: 12px;
+            background-color: #fffdfa;
+            border-top: 1px solid #e6d9c2;
+            border-left: 1px solid #e6d9c2;
+            transform: rotate(45deg);
+        }
+        .profile-dropdown.show-menu { display: block; animation: dropIn 0.18s ease-out; }
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .profile-dropdown.show-menu { animation: none; }
+            .toast-notification { transition: none; }
+        }
+
+        .dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid #efe4d0;
+            border-radius: 14px 14px 0 0;
+            background-color: #fffdfa;
+        }
+        .dropdown-avatar {
+            flex: 0 0 auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f3e6e3;
+            color: #801a24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+        .dropdown-header .user-info { min-width: 0; }
+        .dropdown-header .user-title { font-size: 0.72rem; color: #8c7674; margin-bottom: 2px; font-weight: bold; }
+        .dropdown-header .user-email { font-size: 0.9rem; color: #4a2c2a; font-weight: bold; word-break: break-all; }
+
+        .dropdown-section { padding: 14px 16px; border-bottom: 1px solid #efe4d0; background-color: #fffdfa; }
+        .dropdown-section-title { font-size: 0.72rem; font-weight: bold; color: #801a24; margin-bottom: 6px; }
+        .activity-text { font-size: 0.85rem; color: #5a4a47; line-height: 1.45; }
+
+        .dropdown-footer { padding: 12px; background-color: #fcf9f2; border-radius: 0 0 14px 14px; }
+        .btn-action {
+            width: 100%;
+            border: 1.5px solid transparent;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 25px;
+            text-align: center;
+            font-family: inherit;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .btn-action:focus-visible { outline: 2px solid #801a24; outline-offset: 2px; }
+        .btn-login-style { background-color: #801a24; color: #ffffff; }
+        .btn-login-style:hover { background-color: #651119; }
+        .btn-logout-style { background-color: transparent; color: #801a24; border-color: #d9c3bf; }
+        .btn-logout-style:hover { background-color: #f6ebe9; border-color: #801a24; }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #5a4a47;
+            padding: 3px 0;
+        }
+        .score-row strong { color: #801a24; white-space: nowrap; }
+
+        /* ==========================================================================
+           NOTIFICATION TOAST
+           ========================================================================== */
+        .toast-notification {
+            position: fixed; top: 25px; right: -400px; background-color: #fffdfa; color: #4a2c2a; padding: 14px 22px;
+            border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); border-left: 5px solid #801a24;
+            font-family: sans-serif; font-size: 0.9rem; font-weight: bold; z-index: 100001;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .toast-notification.toast-show { right: 25px; }
+
+        /* ==========================================================================
+           LOG IN / SIGN UP MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(48, 28, 26, 0.55);
+            backdrop-filter: blur(3px);
+            display: none; justify-content: center; align-items: center; z-index: 99999;
+            padding: 16px; box-sizing: border-box;
+        }
+        .modal-card {
+            background-color: #fffdfa;
+            padding: 0 36px 32px;
+            width: 420px; max-width: 100%;
+            max-height: 94vh; overflow-y: auto;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            position: relative; color: #4a2c2a; font-family: sans-serif;
+            border-top: 5px solid #801a24;
+            box-sizing: border-box;
+        }
+        .modal-brand { text-align: center; padding: 26px 0 6px; }
+        .modal-brand .brand-name { font-family: 'Georgia', serif; font-size: 1.35rem; font-weight: bold; color: #801a24; }
+        .modal-brand .brand-tag { font-size: 0.72rem; color: #8c7674; letter-spacing: 1px; margin-top: 2px; }
+
+        .modal-close-btn {
+            position: absolute; top: 14px; right: 14px;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: none; border: none; font-size: 22px; line-height: 1;
+            color: #8c7674; cursor: pointer; transition: background 0.2s, color 0.2s;
+        }
+        .modal-close-btn:hover { background-color: #f3e6e3; color: #801a24; }
+        .modal-close-btn:focus-visible { outline: 2px solid #801a24; outline-offset: 2px; }
+
+        .modal-card h2 { font-size: 1.45rem; margin: 18px 0 6px; color: #3b2321; text-align: center; }
+        .modal-subtitle { font-size: 0.88rem; color: #7d6b68; margin: 0 0 22px; text-align: center; line-height: 1.5; }
+
+        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; position: relative; }
+        .modal-input-group label { font-size: 0.82rem; font-weight: bold; margin-bottom: 6px; color: #4a2c2a; }
+        .modal-input-group input {
+            padding: 12px 14px; border: 1px solid #d9c9ad; border-radius: 10px; font-size: 0.95rem;
+            outline: none; background-color: #ffffff; width: 100%; box-sizing: border-box; font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .modal-input-group input::placeholder { color: #b3a7a3; }
+        .modal-input-group input:focus { border-color: #801a24; box-shadow: 0 0 0 3px rgba(128, 26, 36, 0.12); }
+
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 64px; }
+        .password-toggle-btn {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; font-size: 0.82rem; color: #801a24;
+            font-weight: bold; user-select: none; padding: 6px 8px; border-radius: 6px; font-family: inherit;
+        }
+        .password-toggle-btn:hover { background-color: #f3e6e3; }
+        .password-toggle-btn:focus-visible { outline: 2px solid #801a24; }
+
+        .forgot-password-link {
+            font-size: 0.82rem; color: #801a24; text-decoration: none; align-self: flex-end; margin-top: 8px; font-weight: bold;
+        }
+        .forgot-password-link:hover { text-decoration: underline; }
+
+        .modal-btn-submit {
+            width: 100%; padding: 13px; background-color: #801a24; color: white; border: none; border-radius: 25px;
+            font-size: 0.98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .modal-btn-submit:hover { background-color: #651119; box-shadow: 0 6px 16px rgba(128, 26, 36, 0.25); }
+        .modal-btn-submit:focus-visible { outline: 2px solid #801a24; outline-offset: 3px; }
+
+        .modal-switch-text { text-align: center; margin: 22px 0 0; font-size: 0.88rem; color: #70635f; }
+        .modal-switch-text a { color: #801a24; text-decoration: none; font-weight: bold; }
+        .modal-switch-text a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .modal-card { padding: 0 22px 26px; }
+            .profile-dropdown { width: 270px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite"></div>
+    <header>
+        <div class="logo">
+            <h2>LokalZine</h2>
+            <p>Basa. Isipin. Pahalagahan.</p>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="stories.html">Stories</a>
+            <a href="poems.html">Poems</a>
+            <a href="essays.html">Essays</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="activities.html">Activities</a>
+        </nav>
+        <div class="header-right">
+            <div class="search-bar search-bar-container">
+                <input type="text" id="searchInput" placeholder="Search for stories, poems..." oninput="liveSearch()" autocomplete="off">
+                <div class="search-results-dropdown" id="searchResults"></div>
+            </div>
+            <div class="profile-icon" onclick="toggleProfileMenu(event)" title="Account">
+                <span id="profileIconText">👤</span>
+                <div class="status-dot" id="statusDot"></div>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-header">
+                        <div class="dropdown-avatar">👤</div>
+                        <div class="user-info">
+                            <div class="user-title">Iyong Account</div>
+                            <div class="user-email" id="userEmailDisplay">Guest User</div>
+                        </div>
+                    </div>
+                    <div class="dropdown-section" id="activitySection">
+                        <div class="dropdown-section-title">Recent Activity</div>
+                        <div class="activity-text" id="recentActivityBox">No activities recorded yet.</div>
+                    </div>
+                    <div class="dropdown-section" id="scoresSection" style="display: none;">
+                        <div class="dropdown-section-title">My Best Scores</div>
+                        <div class="activity-text" id="myScoresBox">Play a quiz to set your first score.</div>
+                    </div>
+                    <div class="dropdown-footer">
+                        <button class="btn-action btn-login-style" id="loginActionBtn" onclick="buksanAuthModal(event)">Log In / Sign Up</button>
+                        <button class="btn-action btn-logout-style" id="logoutActionBtn" onclick="pindotLogOut(event)" style="display: none;">Log Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Discover the Beauty of Filipino Literature</h1>
+            <p>Explore stories, poems, and essays that reflect our culture, identity, and values. Learn, think, and be inspired — all in one place.</p>
+            <a href="about.html" class="btn-start" style="text-decoration: none; display: inline-block; text-align: center;">Discover Our Mission &rarr;</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/hero.png" alt="Filipino Literature Illustration" class="responsive-hero-img">
+        </div>
+    </section>
+
+    <section class="categories-row">
+        <a href="stories.html" style="text-decoration: none; color: inherit; flex: 1;">
+            <div class="category-card">
+                <div class="cat-icon">📖</div>
+                <h3>Filipino Stories</h3>
+                <p>Read and explore</p>
+            </div>
+        </a>
+        <a href="poems.html" style="text-decoration: none; color: inherit; flex: 1;">
+            <div class="category-card">
+                <div class="cat-icon">🪶</div>
+                <h3>Poems</h3>
+                <p>Feel the words</p>
+            </div>
+        </a>
+        <a href="essays.html" style="text-decoration: none; color: inherit; flex: 1;">
+            <div class="category-card">
+                <div class="cat-icon">📄</div>
+                <h3>Essays</h3>
+                <p>Think deeper</p>
+            </div>
+        </a>
+        <a href="quizzes.html" style="text-decoration: none; color: inherit; flex: 1;">
+            <div class="category-card">
+                <div class="cat-icon">📋</div>
+                <h3>Quizzes</h3>
+                <p>Test your understanding</p>
+            </div>
+        </a>
+        <a href="activities.html" style="text-decoration: none; color: inherit; flex: 1;">
+            <div class="category-card">
+                <div class="cat-icon">💡</div>
+                <h3>Interactive Activities</h3>
+                <p>Learn by doing</p>
+            </div>
+        </a>
+    </section>
+
+    <main class="main-content">
+        <!-- Clean dashboard framework -->
+    </main>
+
+    <footer>
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+        <div style="margin: 10px 0;">
+            <a href="about.html" style="color: #fffdf9; text-decoration: underline; font-family: 'Georgia', serif; font-size: 0.95rem;">About Us</a>
+        </div>
+        <div class="social-icons">
+            <a href="#">🌐</a>
+            <a href="#">📸</a>
+            <a href="#">🎥</a>
+        </div>
+    </footer>
+    <div id="authModalOverlay" class="modal-overlay">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button class="modal-close-btn" onclick="isaraAuthModal()" aria-label="Isara">&times;</button>
+
+            <div class="modal-brand">
+                <div class="brand-name">LokalZine</div>
+                <div class="brand-tag">Basa. Isipin. Pahalagahan.</div>
+            </div>
+
+            <!-- LOG IN VIEW -->
+            <div id="loginView">
+                <h2>Maligayang Pagbabalik</h2>
+                <p class="modal-subtitle">Mag-log in para ipagpatuloy ang pagbabasa at ma-save ang iyong progress.</p>
+                <div class="modal-form-element">
+                    <div class="modal-input-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="juan@email.com" autocomplete="off" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="loginPassword" placeholder="Ilagay ang iyong password" autocomplete="off" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('loginPassword', this)">Show</button>
+                        </div>
+                        <a href="javascript:void(0);" class="forgot-password-link" onclick="pindotForgot()">Nakalimutan ang password?</a>
+                    </div>
+                    <button type="button" class="modal-btn-submit" onclick="prosesoLogin()">Mag-Log In</button>
+                </div>
+                <p class="modal-switch-text">Wala pang account? <a href="javascript:void(0);" onclick="lipatForm('signupView', 'loginView')">Gumawa ng account</a></p>
+            </div>
+
+            <!-- SIGN UP VIEW -->
+            <div id="signupView" style="display: none;">
+                <h2>Gumawa ng Account</h2>
+                <p class="modal-subtitle">Libre at ilang segundo lang. Sumali para ma-save ang iyong scores at progress.</p>
+                <div class="modal-form-element">
+                    <div class="modal-input-group">
+                        <label for="signupName">Buong Pangalan</label>
+                        <input type="text" id="signupName" placeholder="Juan Dela Cruz" autocomplete="off" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="juan@email.com" autocomplete="off" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="signupPassword" placeholder="Gumawa ng password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePassword('signupPassword', this)">Show</button>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-btn-submit" onclick="prosesoRegister()">Gumawa ng Account</button>
+                </div>
+                <p class="modal-switch-text">May account na? <a href="javascript:void(0);" onclick="lipatForm('loginView', 'signupView')">Mag-log in dito</a></p>
+            </div>
+
+            <!-- FORGOT PASSWORD VIEW -->
+            <div id="forgotView" style="display: none;">
+                <h2>I-recover ang Account</h2>
+                <p class="modal-subtitle">I-type ang iyong email at padadalhan ka namin ng reset link.</p>
+                <div class="modal-form-element">
+                    <div class="modal-input-group">
+                        <label for="forgotEmail">Email Address</label>
+                        <input type="email" id="forgotEmail" placeholder="juan@email.com" autocomplete="off" required>
+                    </div>
+                    <button type="button" class="modal-btn-submit" onclick="prosesoForgot()">Ipadala ang Link</button>
+                </div>
+                <p class="modal-switch-text">Bumalik sa <a href="javascript:void(0);" onclick="lipatForm('loginView', 'forgotView')">Mag-log in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAKTONG KONEKSYON SA PANLABAS NA UTAK -->
+    <script src="script.js"></script>
+
+    <!-- Small usability helpers: Enter to submit, Esc / outside click to close -->
+    <script>
+        (function () {
+            var overlay = document.getElementById('authModalOverlay');
+
+            document.querySelectorAll('.modal-form-element').forEach(function (box) {
+                box.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                        e.preventDefault();
+                        var btn = box.querySelector('.modal-btn-submit');
+                        if (btn) btn.click();
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && overlay.style.display === 'flex' && typeof isaraAuthModal === 'function') {
+                    isaraAuthModal();
+                }
+            });
+
+            overlay.addEventListener('mousedown', function (e) {
+                if (e.target === overlay && typeof isaraAuthModal === 'function') {
+                    isaraAuthModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

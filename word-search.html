@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Word Search - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f7f1e3;
+            color: #2c1a11;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 { color: #801a24; margin-bottom: 5px; text-align: center; }
+        .subtitle { text-align: center; margin-bottom: 25px; max-width: 600px; color: #555; }
+        
+        .status-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            background-color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0d7c3;
+        }
+        .lives-display { color: #d63031; }
+
+        .controls-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 42px);
+            grid-template-rows: repeat(10, 42px);
+            gap: 6px;
+            background-color: #801a24;
+            padding: 15px;
+            border-radius: 12px;
+            user-select: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .cell {
+            background-color: #fffdf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.15s ease;
+            width: 42px;
+            height: 42px;
+            color: #2c1a11;
+        }
+        .cell:hover { background-color: #f1e7d0; }
+        .cell.selected { background-color: #ffda79; transform: scale(1.05); }
+        .cell.found { background-color: #2ecc71; color: white; }
+        
+        .word-list-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            min-width: 240px;
+            box-sizing: border-box;
+            border: 1px solid #e0d7c3;
+        }
+        .word-list-container h3 { margin-top: 0; color: #801a24; border-bottom: 2px solid #f7f1e3; padding-bottom: 8px; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li {
+            padding: 8px 0;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: #2c1a11;
+        }
+        li.crossed {
+            text-decoration: line-through;
+            color: #b2bec3;
+            font-style: italic;
+        }
+        
+        .btn {
+            background-color: #801a24;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #63131b; }
+        .btn-success { background-color: #2ecc71; }
+        .btn-success:hover { background-color: #27ae60; }
+        .btn-warning { background-color: #f39c12; }
+        .btn-warning:hover { background-color: #d35400; }
+        .btn-secondary { background-color: #7f8c8d; }
+        .btn-secondary:hover { background-color: #616a6b; }
+        .btn-container { margin-top: 30px; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #fffdf9;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 2px solid #801a24;
+            animation: popupAnim 0.3s ease-out;
+        }
+        .modal-content h2 { color: #801a24; margin-top: 0; }
+        .modal-content p { font-size: 1.1rem; color: #2c1a11; margin-bottom: 25px; }
+
+        @keyframes popupAnim {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Literature Word Search</h1>
+    <p class="subtitle">I-click ang mga titik para mabuo ang salita, pagkatapos ay pindutin ang "I-submit ang Salita".</p>
+    
+    <div class="status-container">
+        <div>Buhay: <span class="lives-display" id="livesDisplay">❤️❤️❤️</span></div>
+    </div>
+
+    <div class="controls-container">
+        <button class="btn btn-success" id="submitBtn">I-submit ang Salita (OK)</button>
+        <button class="btn btn-warning" id="resetSelectBtn">I-reset ang Pili</button>
+    </div>
+
+    <div class="container">
+        <div class="grid" id="wordSearchGrid"></div>
+
+        <div class="word-list-container">
+            <h3>Mga Hahanapin:</h3>
+            <ul id="wordList"></ul>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <a href="activities.html" class="btn btn-secondary">← Bumalik sa Activities</a>
+    </div>
+
+    <div class="modal" id="notificationModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Abiso</h2>
+            <p id="modalMessage">Mensahe dito...</p>
+            <button class="btn" id="modalBtn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+    <script>
+        const wordsToFind = ["RIZAL", "BALAGTAS", "FLORANTE", "LAURA", "NOLI", "FILI", "ADARNA"];
+        const foundWords = [];
+        let selectedCells = [];
+        let lives = 3;
+        let isGameOver = false;
+
+        const gridMatrix = [
+            ['B', 'A', 'L', 'A', 'G', 'T', 'A', 'S', 'X', 'P'],
+            ['F', 'L', 'O', 'R', 'A', 'N', 'T', 'E', 'O', 'Q'],
+            ['I', 'M', 'N', 'O', 'L', 'I', 'V', 'W', 'Z', 'A'],
+            ['L', 'A', 'U', 'R', 'A', 'K', 'Y', 'J', 'R', 'D'],
+            ['I', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'I', 'A'],
+            ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'Z', 'R'],
+            ['M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'A', 'N'],
+            ['U', 'V', 'W', 'X', 'Y', 'Z', 'A', 'B', 'L', 'A'],
+            ['A', 'D', 'A', 'R', 'N', 'A', 'C', 'D', 'E', 'F'],
+            ['G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P']
+        ];
+
+        const gridContainer = document.getElementById('wordSearchGrid');
+        const wordListContainer = document.getElementById('wordList');
+
+        function initGame() {
+            gridContainer.innerHTML = '';
+            wordListContainer.innerHTML = '';
+
+            wordsToFind.forEach(word => {
+                const li = document.createElement('li');
+                li.innerText = word;
+                li.id = `word-${word}`;
+                wordListContainer.appendChild(li);
+            });
+
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    cell.innerText = gridMatrix[r][c];
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+
+                    cell.addEventListener('click', () => handleCellClick(cell, r, c));
+                    gridContainer.appendChild(cell);
+                }
+            }
+            updateLivesDisplay();
+        }
+
+        function handleCellClick(cell, r, c) {
+            if (isGameOver || cell.classList.contains('found')) return;
+
+            if (cell.classList.contains('selected')) {
+                cell.classList.remove('selected');
+                selectedCells = selectedCells.filter(item => item.cell !== cell);
+            } else {
+                cell.classList.add('selected');
+                selectedCells.push({ cell, letter: cell.innerText, r, c });
+            }
+        }
+
+        function showCustomModal(title, message, forceReload = false) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            
+            const btn = document.getElementById('modalBtn');
+            if (forceReload) {
+                btn.innerText = "Maglaro Muli";
+                btn.onclick = () => location.reload();
+            } else {
+                btn.innerText = "OK";
+                btn.onclick = () => closeModal();
+            }
+            
+            document.getElementById('notificationModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('notificationModal').style.display = 'none';
+        }
+
+        function updateLivesDisplay() {
+            let hearts = "";
+            for (let i = 0; i < 3; i++) {
+                if (i < lives) {
+                    hearts += "❤️";
+                } else {
+                    hearts += "🖤";
+                }
+            }
+            if (lives === 0) hearts = "❌ Walang Buhay";
+            document.getElementById('livesDisplay').innerText = hearts;
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            if (isGameOver) return;
+
+            if (selectedCells.length === 0) {
+                showCustomModal('Paalala', 'Pumili muna ng mga titik sa grid bago mag-submit!');
+                return;
+            }
+
+            let formedWord = selectedCells.map(item => item.letter).join('');
+            let reversedWord = formedWord.split('').reverse().join('');
+            let isMatch = false;
+
+            wordsToFind.forEach(word => {
+                if ((formedWord === word || reversedWord === word) && !foundWords.includes(word)) {
+                    foundWords.push(word);
+                    isMatch = true;
+
+                    selectedCells.forEach(item => {
+                        item.cell.classList.remove('selected');
+                        item.cell.classList.add('found');
+                    });
+                    
+                    const listItem = document.getElementById(`word-${word}`);
+                    if (listItem) listItem.classList.add('crossed');
+                }
+            });
+
+            if (isMatch) {
+                selectedCells = [];
+                checkWinCondition();
+            } else {
+                lives--;
+                updateLivesDisplay();
+                
+                selectedCells.forEach(item => item.cell.classList.remove('selected'));
+                selectedCells = [];
+
+                if (lives <= 0) {
+                    isGameOver = true;
+                    showCustomModal('Game Over! 😭', `Naubos ang iyong pagkakataon! Nahanap mo ang ${foundWords.length} sa ${wordsToFind.length} na salita.`, true);
+                } else {
+                    showCustomModal('Maling Pili', `Maling salita ang nabuo. Nabawasan ka ng isang buhay! Mayroon ka na lang ${lives} na pagkakataon.`);
+                }
+            }
+        });
+
+        document.getElementById('resetSelectBtn').addEventListener('click', () => {
+            if (isGameOver) return;
+            selectedCells.forEach(item => {
+                item.cell.classList.remove('selected');
+            });
+            selectedCells = [];
+        });
+
+        function checkWinCondition() {
+            if (foundWords.length === wordsToFind.length) {
+                isGameOver = true;
+                setTimeout(() => {
+                    showCustomModal('Napakahusay! 🎉', 'Matagumpay mong nahanap ang lahat ng mga nakatagong salitang pampanitikan!', true);
+                }, 300);
+            }
+        }
+
+        window.onload = initGame;
+    </script>
+</body>
+</html>

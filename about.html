@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tungkol sa LokalZine</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f7f1e3;
+            color: #2c1a11;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid #e0d7c3;
+        }
+        header h1 {
+            color: #801a24;
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        .main-container {
+            max-width: 800px;
+            width: 90%;
+            margin: 40px 0;
+        }
+
+        .section-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 5px solid #801a24;
+        }
+
+        h2 {
+            color: #801a24;
+            margin-top: 0;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #f7f1e3;
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333333;
+        }
+
+        .guide-list {
+            margin-top: 20px;
+        }
+        .guide-item {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid #801a24;
+        }
+        .guide-item strong {
+            color: #801a24;
+            font-size: 1.15rem;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+        .info-list li {
+            padding: 8px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 5px;
+            border-bottom: 1px dashed #f1e7d0;
+        }
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+        .info-list strong {
+            color: #801a24;
+            min-width: 180px;
+            display: inline-block;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .btn-home {
+            display: inline-block;
+            background-color: #801a24;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-home:hover {
+            background-color: #63131b;
+        }
+        
+        footer {
+            margin-top: 20px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            text-align: center;
+            width: 100%;
+            border-top: 1px solid #e0d7c3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>LokalZine</h1>
+        <p>Basa. Isipin. Pahalagahan.</p>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="section-card">
+            <h2>Ang Aming Misyon</h2>
+            <p>
+                Ang <strong>LokalZine</strong> ay isang makabagong plataporma na naglalayong buhayin, 
+                pagyamanin, at ipagmalaki ang kagandahan ng Panitikang Pilipino. Sa pamamagitan ng 
+                teknolohiya, nais naming ilapit ang mga kwento, tula, at sanaysay ng ating mga tanyag 
+                na manunulat sa bagong henerasyon ng mga mambabasang Pilipino.
+            </p>
+        </div>
+
+        <div class="section-card">
+            <h2>Sino Kami?</h2>
+            <p>
+                Kami ay isang pangkat ng tatlong mag-aaral at tagapagtaguyod ng sining na nagnanais na 
+                maghatid ng madaling access sa mga klasikong akdang Pilipino gamit ang makabagong 
+                pamamaraan ng web development at interactive web design.
+            </p>
+        </div>
+
+        <div class="section-card">
+            <h2>Makipag-ugnayan sa Amin</h2>
+            <p>Kung mayroon kayong mga katanungan, suhestiyon, o nais na makipagtulungan sa aming proyekto, maaari ninyo kaming maabot sa mga sumusunod:</p>
+            
+            <ul class="info-list">
+                <li>
+                    <strong>👤 Marshie  :</strong>
+                    <div class="contact-details">
+                        <span>📧 bernistomarsha@gmail.com</span>
+                        <span>📞 +63 975 690 9133</span>
+                    </div>
+                </li>
+                <li>
+                    <strong>👤 queeny:</strong>
+                    <div class="contact-details">
+                        <span>📧 s.bato-on.queeny@cmu.edu.ph</span>
+                        <span>📞 +63 912 345 6790</span>
+                    </div>
+                </li>
+                <li>
+                    <strong>👤  maxille`:</strong>
+                    <div class="contact-details">
+                        <span>📧 s.bautista.maxillemae@cmu.edu.ph</span>
+                        <span>📞 +63 912 345 6791</span>
+                    </div>
+                </li>
+                <li style="margin-top: 10px; padding-top: 15px; border: none;">
+                    <strong>📍 Address:</strong>
+                    <span>Valencia City, Bukidnon, Philippines</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>Gabay sa Paggamit (Website Docs)</h2>
+            <p>Maligayang pagdating sa silid-aklatan ng LokalZine! Narito ang maikling gabay upang lubos mong ma-enjoy ang bawat bahagi ng aming website:</p>
+            
+            <div class="guide-list">
+                <div class="guide-item">
+                    <strong>📖 Pagbasa ng mga Akda (Stories/Poems/Essays)</strong>
+                    <p>Maglakbay sa kasaysayan sa pamamagitan ng pag-browse sa aming koleksyon ng mga tula at sanaysay. Buksan ang bawat pahina upang basahin ang mga orihinal at piling likha.</p>
+                </div>
+                
+                <div class="guide-item">
+                    <strong>📝 Pagsusulit (Quizzes)</strong>
+                    <p>Subukin ang iyong kaalaman! Pagkatapos magbasa, maaari mong sagutan ang mga inihandang maikling pagsusulit upang malaman kung gaano kalalim ang iyong naunawaan sa akda.</p>
+                </div>
+                
+                <div class="guide-item">
+                    <strong>🎮 Interactive Activities</strong>
+                    <p>Matuto sa pamamagitan ng paglalaro! Sa bahaging ito, maaari mong subukan ang <em>Authors Flashcards</em>, <em>Quote Completion</em>, at ang ating <em>Literature Word Search</em> kung saan mayroon kang limitadong buhay upang mahanap ang mga nakatagong salita.</p>
+                </div>
+            </div>
+        </div>
+
+        <center>
+            <a href="index.html" class="btn-home">← Bumalik sa Home</a>
+        </center>
+
+    </div>
+
+    <footer>
+        LokalZine | Filipino Literature for a Brighter Future
+    </footer>
+
+</body>
+</html>

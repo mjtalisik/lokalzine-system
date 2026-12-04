@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa Aking Mga Kababata - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif; /* Pormal na font para sa mga tula */
+            background-color: #f7efe5; /* Cream background */
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            position: relative;
+
+            /* PORMAL NA DISENYO SA GILID (Double Border at Padding Framework) */
+            border: 1px solid #7a1c31; /* Manipis na panlabas na linya */
+            outline: 3px double #7a1c31; /* Klasikong double border sa loob */
+            outline-offset: -12px; /* Nagbibigay ng eksaktong pormal na espasyo sa gilid */
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #a63a50;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-family: 'Segoe UI', sans-serif; /* Para sa UI elements */
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #7a1c31;
+            text-decoration: underline;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #7a1c31; /* Pormal na Maroon */
+            font-size: 2.6rem;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            font-style: italic;
+            color: #555555;
+            font-size: 1.05rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        /* Pormal na linyang pampalamuti sa ilalim ng titulo */
+        .meta-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background-color: #7a1c31;
+        }
+
+        .poem-content {
+            font-size: 1.25rem;
+            text-align: center;
+            margin: 45px auto;
+            max-width: 500px;
+            color: #222222;
+        }
+
+        .poem-content p {
+            margin-bottom: 35px;
+            text-align: left;
+            display: inline-block;
+            width: 100%;
+            padding-left: 15%; /* Naka-indent para sa pormal na porma ng tula */
+            box-sizing: border-box;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #777777;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="poems.html" class="back-link">← Bumalik sa mga Tula</a>
+
+        <header>
+            <h1>Sa Aking Mga Kababata</h1>
+            <div class="meta-info">Isang Tula ni Dr. Jose Rizal</div>
+        </header>
+
+        <article class="poem-content">
+            <p>
+                Kapagka ang baya’y sadyang umiibig<br>
+                Sa kanyang salitang kaloob ng langit,<br>
+                Sanlang kalayaan nasa ring masapit<br>
+                Katulad ng ibong nasa himpapawid.
+            </p>
+            <p>
+                Pagka’t ang salita’y isang kahatulan<br>
+                Sa bayan, sa nayo’t mga kaharian,<br>
+                At ang isang tao’y katulad, kabagay<br>
+                Ng alin mang likha noong kalayaan.
+            </p>
+            <p>
+                Ang hindi magmahal sa kanyang salita<br>
+                Mahigit sa hayop at malansang isda,<br>
+                Kaya ang marapat pagyamaning kusa<br>
+                Na tulad sa inang sa ami’y nagpala.
+            </p>
+            <p>
+                Ang wikang Tagalog tulad din sa Latin,<br>
+                Sa Ingles, Kastila at salitang anghel,<br>
+                Sapagka’t ang Poong maalam tumingin<br>
+                Ang siyang naggawad, nagbigay sa atin.
+            </p>
+            <p>
+                Ang salita nating tulad din sa iba<br>
+                May alfabeto at sariling letra,<br>
+                Na kaya nawala’y dinatnan ng sigwa<br>
+                Ang lunday sa lawa noong dakong una.
+            </p>
+        </article>
+
+        <footer>
+            LokalZine | Filipino Literature for a Brighter Future
+        </footer>
+    </div>
+
+</body>
+</html>

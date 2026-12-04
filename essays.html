@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essays - LokalZine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================================================
+           PROFESSIONAL TEXT-BASED EDITORIAL LAYOUT (REFINED)
+           ========================================================================== */
+        
+        .essays-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px; /* Bahagyang nilakihan ang agwat para makahinga ang mga cards */
+            margin-top: 40px;
+        }
+
+        .essay-editorial-card {
+            background: #ffffff;
+            border-top: 4px solid #8B263E; /* Pinalitan ng mas mayamang Wine Red/Maroon para sa premium look */
+            border-radius: 8px; /* Bahagyang mas bilugan para sa modernong anyo */
+            padding: 32px; /* Dinagdagan ang padding para magkaroon ng premium breathing room */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            
+            /* Pinalitan ang makapal na borders ng pino at banayad na linya na hindi masakit sa mata */
+            border-left: 1px solid #EAE2D8;
+            border-right: 1px solid #EAE2D8;
+            border-bottom: 1px solid #EAE2D8;
+            
+            /* Napakagaan na shadow para magmukhang professional at malalim ang card */
+            box-shadow: 0 4px 16px rgba(45, 41, 38, 0.03);
+            
+            height: 100%; 
+            box-sizing: border-box; 
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .essay-editorial-card:hover {
+            transform: translateY(-4px); /* Swabe at pino ang pag-angat */
+            box-shadow: 0 12px 24px rgba(139, 38, 62, 0.06); /* Eleganteng glow na nakabase sa kulay ng brand mo */
+            border-color: #CBD2CE;
+        }
+
+        .essay-body-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%; 
+            flex-grow: 1; 
+        }
+
+        .essay-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #A63A50; /* Pinanatili ang iyong orihinal na pinkish red para sa kategorya */
+            text-transform: uppercase;
+            letter-spacing: 1.8px; /* Mas malawak na tracking para sa editorial structure */
+            margin-bottom: 16px;
+        }
+
+        .essay-body-content h3 {
+            margin: 0 0 14px 0;
+            font-size: 24px; /* Bahagyang pinalaki para lumitaw ang hierarchy */
+            color: #1A1A1A; /* Malambot na itim para hindi nakakapagod basahin */
+            line-height: 1.35;
+            font-family: 'Georgia', 'Times New Roman', serif; 
+            font-weight: 700;
+        }
+
+        .essay-body-content p {
+            margin: 0 0 28px 0;
+            color: #5A5550; /* Neutral dark taupe para sa mas masarap na pagbasa ng mahabang text */
+            font-size: 14.5px;
+            line-height: 1.65; /* Dinagdagan ang line-height para sa mas malinis na blocks */
+        }
+
+        .btn-editorial-read {
+            color: #8B263E; /* Tugma sa top accent line ng card */
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: auto; 
+            width: fit-content;
+            transition: color 0.2s ease;
+        }
+
+        .btn-editorial-read:hover {
+            color: #5C1525; /* Mas madilim na kulay kapag tinutukan ng mouse */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2>LokalZine</h2>
+                <p>Basa. Isipin. Pahalagahan.</p>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="stories.html">Stories</a>
+            <a href="poems.html">Poems</a>
+            <a href="essays.html" class="active">Essays</a>
+            <a href="quizzes.html">Quizzes</a> 
+            <a href="activities.html">Activities</a>
+        </nav>
+        <!-- FIX: Tinatago ang search bar at icon pero pinapanatili ang space para hindi masira ang layout -->
+        <div class="header-right" style="visibility: hidden; pointer-events: none;">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="profile-icon">👤</div>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
+        <div class="featured-column" style="width: 100%;">
+            <div class="section-title-row" style="margin-bottom: 20px;">
+                <h2>Explore Filipino Essays</h2>
+                <p style="color: #666; margin-top: 5px;">Think deeper with analytical prose, cultural reflections, and historical commentaries.</p>
+            </div>
+
+            <!-- GRID AREA -->
+            <div class="essays-editorial-grid">
+                
+                <!-- Sanaysay 1 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Socio-Cultural</div>
+                            <h3>Ang Edukasyon sa Pilipinas</h3>
+                            <p>A profound reflection looking at the historical role of knowledge systems in building a resilient nation.</p>
+                        </div>
+                        <a href="edukasyon-sa-pilipinas.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Sanaysay 2 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Historical Defense</div>
+                            <h3>Sobre la Indolencia de los Filipinos</h3>
+                            <p>An exploratory historical defense examining the social structures and systemic roots of local labor behaviors.</p>
+                        </div>
+                        <a href="sobre-la-indolencia.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Sanaysay 3 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Modern Critique</div>
+                            <h3>Wika, Kultura, at Identidad</h3>
+                            <p>A contemporary critique tracking how modern language dynamics define modern cultural foundations.</p>
+                        </div>
+                        <a href="wika-kultura-identidad.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Sanaysay 4 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Socio-Political</div>
+                            <h3>The Philippines a Century Hence</h3>
+                            <p>Dr. José Rizal’s insightful socio-political essay forecasting the potential future and independence of the archipelago.</p>
+                        </div>
+                        <a href="the-philippines-century-hence.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Sanaysay 5 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Manifesto</div>
+                            <h3>Ang Dapat Mabatid ng mga Tagalog</h3>
+                            <p>Andres Bonifacio’s powerful manifesto detailing the history of pre-colonial abundance and waking up the national consciousness.</p>
+                        </div>
+                        <a href="ang-dapat-mabatid.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Sanaysay 6 -->
+                <div class="essay-editorial-card">
+                    <div class="essay-body-content">
+                        <div>
+                            <div class="essay-meta">Civic Principles</div>
+                            <h3>Kartilya ng Katipunan</h3>
+                            <p>Emilio Jacinto’s collection of moral and civic principles that guided the values of revolutionists during the war.</p>
+                        </div>
+                        <a href="kartilya-ng-katipunan.html" class="btn-editorial-read">Read Essay &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: 60px;">
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

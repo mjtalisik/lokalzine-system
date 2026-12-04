@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LokalZine - Pasok / Rehistro</title>
+    <link rel="stylesheet" href="login-style.css">
+    <!-- Pwede mong isama rito ang iyong Google Fonts (hal. Playfair Display o Inter) -->
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Kaliwang Bahagi: Branding / Welcome Message -->
+        <div class="brand-side">
+            <h1>LokalZine</h1>
+            <p class="tagline">Basa. Isipin. Pahalagahan.</p>
+            <p class="welcome-text">Ipagpatuloy ang pagtuklas sa kagandahan ng Panitikang Pilipino.</p>
+        </div>
+
+        <!-- Kanang Bahagi: Ang Form -->
+        <div class="form-side">
+            <!-- LOG IN FORM -->
+            <div id="login-form" class="auth-form">
+                <h2>Maligayang Pagbabalik!</h2>
+                <p class="form-subtitle">Ipasok ang iyong detalye para mag-log in.</p>
+                
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="juan@email.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+
+                    <div class="form-options">
+                        <label><input type="checkbox"> Tandaan ako</label>
+                        <a href="#" class="forgot-pass">Nalimutan ang password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Mag-Log In</button>
+                </form>
+
+                <p class="switch-form">Wala pang account? <a href="#" onclick="toggleForm('signup-form', 'login-form')">Mag-sign up dito</a></p>
+            </div>
+
+            <!-- SIGN UP FORM (Nakatago default gamit ang CSS) -->
+            <div id="signup-form" class="auth-form hidden">
+                <h2>Gumawa ng Account</h2>
+                <p class="form-subtitle">Sumali sa komunidad ng mga nagmamahal sa panitikan.</p>
+                
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <label for="signup-name">Buong Pangalan</label>
+                        <input type="text" id="signup-name" required placeholder="Juan Dela Cruz">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="juan@email.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required placeholder="Gumawa ng matibay na password">
+                    </div>
+
+                    <div class="form-options">
+                        <label><input type="checkbox" required> Sumasang-ayon ako sa Terms & Conditions</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Mag-Register</button>
+                </form>
+
+                <p class="switch-form">May account na? <a href="#" onclick="toggleForm('login-form', 'signup-form')">Mag-log in dito</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simpleng JavaScript para sa pag-switch ng Form -->
+    <script>
+        function toggleForm(showId, hideId) {
+            document.getElementById(showId).classList.remove('hidden');
+            document.getElementById(hideId).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

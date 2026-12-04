@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Último Adiós - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif; /* Pormal na font */
+            background-color: #f7efe5; /* Cream background */
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            position: relative;
+
+            /* Pormal na Double Border Frame sa Gilid */
+            border: 1px solid #7a1c31; 
+            outline: 3px double #7a1c31; 
+            outline-offset: -12px; 
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #a63a50;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #7a1c31;
+            text-decoration: underline;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #7a1c31;
+            font-size: 2.6rem;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            font-style: italic;
+            color: #555555;
+            font-size: 1.05rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .meta-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background-color: #7a1c31;
+        }
+
+        .poem-content {
+            font-size: 1.25rem;
+            text-align: center;
+            margin: 45px auto;
+            max-width: 550px;
+            color: #222222;
+        }
+
+        .poem-content p {
+            margin-bottom: 35px;
+            text-align: left;
+            display: inline-block;
+            width: 100%;
+            padding-left: 10%; /* Naka-indent para sa pormal na tula */
+            box-sizing: border-box;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #777777;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Button para bumalik sa listahan ng tula -->
+        <a href="poems.html" class="back-link">← Bumalik sa mga Tula</a>
+
+        <header>
+            <h1>Mi Último Adiós</h1>
+            <div class="meta-info">Huling Paalam ni Dr. Jose Rizal (Unang Tatlong Saknong)</div>
+        </header>
+
+        <article class="poem-content">
+            <p>
+                Pinipintang bayan na aking minahal,<br>
+                Sikat ng araw sa silangang dagat,<br>
+                Ihahandog ko sa iyo nang may galak<br>
+                Ang malungkot at lantang buhay na hubad.
+            </p>
+            <p>
+                Kung ito man ay mas sadyang maningning,<br>
+                Mas sariwa o hitik sa mga bulaklak,<br>
+                Iaalay ko pa rin sa iyong kapakanan<br>
+                Para sa iyong kagalingang hinahangad.
+            </p>
+            <p>
+                Ang iba ay nag-aalay ng kanilang buhay<br>
+                Sa mga larangan ng pakikidigma,<br>
+                Walang pag-aalinlangan, walang pag-iimbot,<br>
+                Sa pook na kung saan ay may pagpapakasakit.
+            </p>
+        </article>
+
+        <footer>
+            LokalZine | Filipino Literature for a Brighter Future
+        </footer>
+    </div>
+
+</body>
+</html>

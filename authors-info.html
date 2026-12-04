@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Tanyág na Manunulat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #F9F3EB;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .info-container {
+            background-color: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+        }
+        .back-link {
+            display: inline-block;
+            color: #A63A50;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .back-link:hover { color: #822B3D; }
+        
+        h2 { 
+            color: #A63A50; 
+            font-size: 28px; 
+            margin: 10px 0;
+        }
+        .instruction {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Accordion Professional Styling */
+        .accordion-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #E6DCD0;
+        }
+        
+        .accordion-header {
+            background-color: #A63A50;
+            color: white;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .accordion-header:hover {
+            background-color: #822B3D;
+        }
+
+        /* Pag-aayos sa loob ng Content Box */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #FFFDFB;
+            text-align: left;
+        }
+        
+        .content-body {
+            padding: 25px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            border-top: 1px solid #E6DCD0;
+        }
+
+        /* Placeholder para sa Mukha ng Manunulat */
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #F3EBE1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            border: 2px solid #E6DCD0;
+            min-width: 80px;
+        }
+
+        .author-details {
+            flex-grow: 1;
+        }
+        .author-details p {
+            margin: 0 0 15px 0;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #4A4A4A;
+        }
+        
+        /* Propesyonal na Highlight Bullets */
+        .meta-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #FCF8F2;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            border: 1px solid #F3E6D5;
+        }
+        .meta-info div span {
+            font-weight: bold;
+            color: #A63A50;
+        }
+
+        .arrow {
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+        .active .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="info-container">
+        <a href="activities.html" class="back-link">← Bumalik sa Activities</a>
+        <div style="clear: both;"></div>
+
+        <h2>Mga Tanyág na Manunulat ✒️</h2>
+        <p class="instruction">I-click ang pangalan ng bawat manunulat upang mabasa ang kanilang mahahalagang kontribusyon sa ating panitikan.</p>
+
+        <!-- Manunulat 1 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>Dr. José Rizal</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-body">
+                    <div class="author-avatar">👤</div>
+                    <div class="author-details">
+                        <p>Pambansang Bayani ng Pilipinas na sumulat ng mga pamosong nobelang Noli Me Tángere at El Filibusterismo, pati na rin ang huling tula na Mi Último Adiós na nagpaalab sa damdaming makayan ng mga Pilipino.</p>
+                        <div class="meta-info">
+                            <div><span>Kilalang Akda:</span> Noli Me Tángere</div>
+                            <div><span>Alyas:</span> Laong Laan / Dimasalang</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manunulat 2 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>Francisco Balagtas</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-body">
+                    <div class="author-avatar">✒️</div>
+                    <div class="author-details">
+                        <p>Kinikilala bilang "Ama ng Balagtasang Tagalog." Ang kanyang obra-maestra na Florante at Laura ay isang awit na naglalaman ng mga talinghaga tungkol sa kalupitan ng mga banyaga at maling pamamahala.</p>
+                        <div class="meta-info">
+                            <div><span>Kilalang Akda:</span> Florante at Laura</div>
+                            <div><span>Alyas:</span> Francisco Baltazar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manunulat 3 -->
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>Andres Bonifacio</span>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-body">
+                    <div class="author-avatar">⚔️</div>
+                    <div class="author-details">
+                        <p>Ang "Ama ng Himagsikang Pilipino" at Supremo ng Katipunan. Bukod sa pagiging pinuno ng rebolusyon, sumulat din siya ng mga makabayang sanaysay at tula tulad ng Pag-ibig sa Tinubuang Lupa.</p>
+                        <div class="meta-info">
+                            <div><span>Kilalang Akda:</span> Pag-ibig sa Tinubuang Lupa</div>
+                            <div><span>Alyas:</span> May Pagasa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = header.nextElementSibling;
+            
+            // Isara ang ibang nakabukas para malinis tingnan
+            document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                }
+            });
+
+            // Buksan o isara ang kasalukuyang kinlik
+            item.classList.toggle('active');
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        }
+    </script>
+</body>
+</html>

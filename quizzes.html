@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes - LokalZine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            display: flex;
+            width: 100%;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .game-arena {
+            flex: 2;
+            background-color: var(--card-bg, #ffffff);
+            border: 2px dashed #dbcaa9;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .sidebar-panel {
+            flex: 1;
+            background-color: var(--panel-bg, #ebdccb);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .scrambled-word-box {
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: var(--maroon, #9c3c49);
+            background-color: #fcf9f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px auto;
+            max-width: 400px;
+            border: 1px solid #dbcaa9;
+            text-transform: uppercase;
+        }
+        .game-input-row {
+            margin: 20px 0;
+        }
+        .game-input-row input {
+            padding: 12px 20px;
+            border: 1px solid #dbcaa9;
+            border-radius: 25px;
+            font-size: 16px;
+            width: 280px;
+            outline: none;
+            text-align: center;
+        }
+        .btn-game {
+            background-color: var(--green, #3d6447);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-game:hover { opacity: 0.9; }
+        .btn-skip { background-color: var(--text-muted, #70635f); margin-left: 10px; }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dbcaa9;
+            font-size: 14px;
+        }
+        #feedbackMessage, #triviaFeedbackMessage {
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        /* ==========================================================================
+           LOG IN / SIGN UP MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(48, 28, 26, 0.55);
+            backdrop-filter: blur(3px);
+            display: none; justify-content: center; align-items: center; z-index: 9999;
+            padding: 16px; box-sizing: border-box;
+        }
+        .modal-card {
+            background-color: #fffdfa;
+            padding: 0 36px 32px;
+            width: 420px; max-width: 100%;
+            max-height: 94vh; overflow-y: auto;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            position: relative; color: #4a2c2a; font-family: sans-serif;
+            border-top: 5px solid #9c3c49;
+            box-sizing: border-box;
+        }
+        .modal-brand { text-align: center; padding: 26px 0 6px; }
+        .modal-brand .brand-name { font-family: 'Georgia', serif; font-size: 1.35rem; font-weight: bold; color: #9c3c49; }
+        .modal-brand .brand-tag { font-size: 0.72rem; color: #8c7674; letter-spacing: 1px; margin-top: 2px; }
+
+        .modal-close-btn {
+            position: absolute; top: 14px; right: 14px;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: none; border: none; font-size: 22px; line-height: 1;
+            color: #8c7674; cursor: pointer; transition: background 0.2s, color 0.2s;
+        }
+        .modal-close-btn:hover { background-color: #f3e6e3; color: #9c3c49; }
+        .modal-close-btn:focus-visible { outline: 2px solid #9c3c49; outline-offset: 2px; }
+
+        .modal-card h2 { font-size: 1.45rem; margin: 18px 0 6px; color: #3b2321; text-align: center; }
+        .modal-subtitle { font-size: 0.88rem; color: #7d6b68; margin: 0 0 22px; text-align: center; line-height: 1.5; }
+
+        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; }
+        .modal-input-group label { font-size: 0.82rem; font-weight: bold; margin-bottom: 6px; color: #4a2c2a; }
+        .modal-input-group input {
+            padding: 12px 14px; border: 1px solid #d9c9ad; border-radius: 10px; font-size: 0.95rem;
+            outline: none; background-color: #ffffff; width: 100%; box-sizing: border-box; font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .modal-input-group input::placeholder { color: #b3a7a3; }
+        .modal-input-group input:focus { border-color: #9c3c49; box-shadow: 0 0 0 3px rgba(156, 60, 73, 0.14); }
+
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 64px; }
+        .password-toggle-btn {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; font-size: 0.82rem; color: #9c3c49;
+            font-weight: bold; user-select: none; padding: 6px 8px; border-radius: 6px; font-family: inherit;
+        }
+        .password-toggle-btn:hover { background-color: #f3e6e3; }
+        .password-toggle-btn:focus-visible { outline: 2px solid #9c3c49; }
+
+        .modal-btn-submit {
+            width: 100%; padding: 13px; background-color: #9c3c49; color: white; border: none; border-radius: 25px;
+            font-size: 0.98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .modal-btn-submit:hover { background-color: #7f2e39; box-shadow: 0 6px 16px rgba(156, 60, 73, 0.25); }
+        .modal-btn-submit:focus-visible { outline: 2px solid #9c3c49; outline-offset: 3px; }
+        .modal-btn-submit:disabled { opacity: 0.7; cursor: wait; }
+
+        .modal-switch-text { text-align: center; margin: 22px 0 0; font-size: 0.88rem; color: #70635f; }
+        .modal-switch-text a { color: #9c3c49; text-decoration: none; font-weight: bold; }
+        .modal-switch-text a:hover { text-decoration: underline; }
+
+        @media (max-width: 480px) {
+            .modal-card { padding: 0 22px 26px; }
+        }
+
+        /* ==========================================================================
+           NOTIFICATION TOAST
+           ========================================================================== */
+        .toast-notification {
+            position: fixed;
+            top: 25px;
+            right: -400px;
+            background-color: #fffdfa;
+            color: #4a2c2a;
+            padding: 14px 22px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+            border-left: 5px solid #9c3c49;
+            font-family: sans-serif;
+            font-size: 0.92rem;
+            font-weight: bold;
+            z-index: 10000;
+            transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .toast-notification.toast-show {
+            right: 25px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .toast-notification { transition: none; }
+        }
+
+        /* ==========================================================================
+           LEADERBOARD (compact sidebar)
+           ========================================================================== */
+        .main-content { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 28px; }
+        .main-content > div:first-child { flex: 1 1 600px; min-width: 0; }
+
+        .leaderboard-section { flex: 0 0 300px; margin: 0 0 40px; }
+        .leaderboard-section .section-title-row { display: block; margin-bottom: 12px !important; }
+        .leaderboard-section .section-title-row h2 { font-size: 1.2rem; margin: 0; }
+        .leaderboard-section .section-title-row p { font-size: 0.78rem; margin: 4px 0 0 !important; }
+        .leaderboard-card {
+            background: #ffffff; border: 1px solid #E6DCD0; border-radius: 12px;
+            padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .lb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .lb-tab {
+            padding: 4px 10px; border: 1px solid #dbcaa9; border-radius: 25px;
+            background: #fffdfa; color: #5a4a47; font-size: 0.75rem; font-weight: bold;
+            cursor: pointer; font-family: inherit;
+        }
+        .lb-tab:hover { border-color: #9c3c49; }
+        .lb-tab:focus-visible { outline: 2px solid #9c3c49; outline-offset: 2px; }
+        .lb-tab.active { background: #9c3c49; border-color: #9c3c49; color: #ffffff; }
+        .lb-top {
+            background: #fcf3ee; border: 1px solid #efd9cd; border-radius: 8px;
+            padding: 8px 10px; margin-bottom: 8px; font-size: 0.8rem; color: #4a2c2a;
+        }
+        .lb-list { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+        .lb-row {
+            display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center;
+            gap: 8px; padding: 7px 6px; border-bottom: 1px solid #f1e7d8; font-size: 0.8rem;
+        }
+        .lb-row:last-child { border-bottom: none; }
+        .lb-rank { font-weight: bold; color: #8c7674; text-align: center; }
+        .lb-name { font-weight: bold; color: #3b2321; word-break: break-word; }
+        .lb-you {
+            display: inline-block; margin-left: 4px; padding: 1px 6px; background: #9c3c49;
+            color: #ffffff; border-radius: 20px; font-size: 0.62rem; vertical-align: middle;
+        }
+        .lb-score { font-weight: bold; color: #9c3c49; white-space: nowrap; font-size: 0.75rem; }
+        .lb-date { display: none; }
+        .lb-row.is-me { background: #fdf6f4; border-radius: 8px; }
+        .lb-empty { text-align: center; color: #8c7674; padding: 18px 8px; font-size: 0.8rem; }
+        .lb-note { margin: 8px 0 0; font-size: 0.7rem; color: #8c7674; }
+
+        /* Small screens: leaderboard moves below the quizzes */
+        @media (max-width: 900px) {
+            .main-content > div:first-child,
+            .leaderboard-section { flex: 1 1 100%; }
+        }
+
+        /* ==========================================================================
+           PROFESSIONAL LAYOUT: vertical quiz list, leaderboard top right
+           ========================================================================== */
+        .main-content {
+            display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px;
+            align-items: start; max-width: 1200px; margin-left: auto; margin-right: auto;
+            width: 100%; box-sizing: border-box;
+        }
+        #quizSelectionView .section-title-row { display: block; margin-bottom: 20px !important; }
+        #quizSelectionView .section-title-row h2 { margin: 0; font-size: 1.6rem; }
+        #quizSelectionView .section-title-row p { margin: 6px 0 0 !important; font-size: 0.9rem; }
+
+        #quizSelectionView .readings-grid { display: flex; flex-direction: column; gap: 14px; }
+        #quizSelectionView .reading-card {
+            display: grid; grid-template-columns: 132px minmax(0, 1fr) auto;
+            grid-template-rows: auto auto; column-gap: 20px; align-items: center;
+            width: auto; box-sizing: border-box; margin: 0; padding: 14px 20px 14px 14px;
+            background: #ffffff; border: 1px solid #E6DCD0; border-radius: 12px; text-align: left;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        #quizSelectionView .reading-card:hover { border-color: #9c3c49; box-shadow: 0 6px 18px rgba(74,44,42,0.08); }
+        #quizSelectionView .card-img-placeholder {
+            grid-column: 1; grid-row: 1 / 3; position: relative;
+            width: 132px; height: 104px; margin: 0; border-radius: 8px;
+        }
+        #quizSelectionView .reading-card h3 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 6px; font-size: 1.05rem; }
+        #quizSelectionView .reading-card p { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 0.85rem; line-height: 1.5; }
+        #quizSelectionView .reading-card .btn-read {
+            grid-column: 3; grid-row: 1 / 3; margin: 0; white-space: nowrap;
+            font-size: 0.82rem; border-radius: 25px !important; padding: 9px 18px !important;
+        }
+
+        .leaderboard-section { margin: 0; position: sticky; top: 20px; }
+        .leaderboard-section .section-title-row h2 { font-size: 1.6rem; }
+
+        @media (max-width: 900px) {
+            .main-content { grid-template-columns: minmax(0, 1fr); }
+            .leaderboard-section { position: static; }
+        }
+        @media (max-width: 560px) {
+            #quizSelectionView .reading-card { grid-template-columns: 80px minmax(0, 1fr); padding: 12px; }
+            #quizSelectionView .card-img-placeholder { width: 80px; height: 80px; }
+            #quizSelectionView .reading-card .btn-read { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 10px; }
+        }
+
+        /* ==========================================================================
+           BALANCED LEADERBOARD: lines up with the top and bottom of the quiz list
+           ========================================================================== */
+        .main-content { align-items: stretch; }
+        #quizSelectionView .section-title-row,
+        .leaderboard-section .section-title-row { min-height: 64px; margin: 0 0 20px !important; }
+        .leaderboard-section { display: flex; flex-direction: column; position: static; }
+        .leaderboard-card { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+        .lb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 14px; background: #f5eddf; border-radius: 10px; }
+        .lb-tab { border: none; border-radius: 7px; background: transparent; padding: 8px 6px; }
+        .lb-tab:hover { background: #ffffff; }
+        .lb-tab.active:hover { background: #9c3c49; }
+        .lb-top { text-align: center; padding: 12px; margin-bottom: 10px; }
+        .lb-list { max-height: 220px; }
+        .lb-row { padding: 11px 8px; }
+        .lb-note { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1e7d8; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2>LokalZine</h2>
+                <p>Basa. Isipin. Pahalagahan.</p>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="stories.html">Stories</a>
+            <a href="poems.html">Poems</a>
+            <a href="essays.html">Essays</a>
+            <a href="quizzes.html" class="active">Quizzes</a>
+            <a href="activities.html">Activities</a>
+        </nav>
+        <!-- Search bar and icon are hidden here to keep the nav menu aligned -->
+        <div class="header-right" style="visibility: hidden; pointer-events: none;">
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="profile-icon">👤</div>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
+        <div style="width: 100%;">
+            
+            <div id="quizSelectionView">
+                <div class="section-title-row" style="margin-bottom: 30px;">
+                    <h2>Interactive Quizzes</h2>
+                    <p style="color: #666; margin-top: 5px;">Test your knowledge, analyze deep meanings, and master classical Filipino literature.</p>
+                </div>
+
+                <div class="readings-grid">
+                    <!-- Card 1: Easy -->
+                    <div class="reading-card">
+                        <div class="card-img-placeholder" style="background: linear-gradient(135deg, #9c3c49, #b54a57); display: flex; align-items: center; justify-content: center;">
+                            <span class="badge badge-story">Easy</span>
+                            <div style="font-size: 42px;">🏆</div>
+                        </div>
+                        <h3>Alamat at Pabula Trivia</h3>
+                        <p>Challenge your comprehension and memory on lessons from "Ang Pagong at ang Matsing" and popular folklore icons.</p>
+                        <a href="#" onclick="buksanPopUp('trivia.html'); return false;" class="btn-read" style="text-decoration: none; display: inline-block; background-color: #c05a5a; color: white; padding: 8px 16px; border-radius: 4px;">Start Quiz &rarr;</a>
+                    </div>
+
+                    <!-- Card 2: Medium -->
+                    <div class="reading-card">
+                        <div class="card-img-placeholder" style="background: linear-gradient(135deg, #3d6447, #4e7a59); display: flex; align-items: center; justify-content: center;">
+                            <span class="badge badge-poem">Medium</span>
+                            <div style="font-size: 42px;">✍️</div>
+                        </div>
+                        <h3>Wika Word Scramble</h3>
+                        <p>Can you fill in the missing rhyming words or un-jumble letters from timeless compositions?</p>
+                        <a href="#" onclick="buksanPopUp('scramble.html'); return false;" class="btn-read" style="text-decoration: none; display: inline-block; background-color: #16421a; color: white; padding: 8px 16px; border-radius: 4px;">Start Quiz &rarr;</a>
+                    </div>
+
+                    <!-- Card 3: Hard -->
+                    <div class="reading-card">      
+                        <div class="card-img-placeholder" style="background: linear-gradient(135deg, #ca792a, #df8b3a); display: flex; align-items: center; justify-content: center;">
+                            <span class="badge badge-essay">Hard</span>
+                            <div style="font-size: 42px;">🗺️</div>
+                        </div>
+                        <h3>Mitolohiya Matching Game</h3>
+                        <p>Connect legendary Philippine deities, epic regional heroes, and magical guardians to their historical domains.</p>
+                        <a href="#" onclick="buksanPopUp('mitolohiya-game.html'); return false;" class="btn-read" style="text-decoration: none; display: inline-block; background-color: #e08b3c; color: white; padding: 8px 16px; border-radius: 4px;">Start Quiz &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="leaderboard-section" id="leaderboard">
+            <div class="section-title-row" style="margin-bottom: 20px;">
+                <h2>Leaderboard</h2>
+                <p style="color: #666; margin-top: 5px;">Your best score in each quiz counts.</p>
+            </div>
+            <div class="leaderboard-card">
+                <div class="lb-tabs" id="lbTabs" role="tablist"></div>
+                <div id="lbTop"></div>
+                <ol class="lb-list" id="lbList"></ol>
+                <p class="lb-note">Scores are saved on this device.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    </footer>
+
+    <!-- Notification banner -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    <!-- LOG IN / SIGN UP POP-UP -->
+    <div id="authModalOverlay" class="modal-overlay">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button class="modal-close-btn" onclick="isaraPopUp()" aria-label="Close">&times;</button>
+
+            <div class="modal-brand">
+                <div class="brand-name">LokalZine</div>
+                <div class="brand-tag">Basa. Isipin. Pahalagahan.</div>
+            </div>
+
+            <!-- LOG IN VIEW -->
+            <div id="loginView">
+                <h2>Log in to play</h2>
+                <p class="modal-subtitle">Sign in to start the quiz and save your scores and progress.</p>
+                <form action="#" method="POST">
+                    <div class="modal-input-group">
+                        <label for="quizLoginEmail">Email address</label>
+                        <input type="email" id="quizLoginEmail" placeholder="you@email.com" autocomplete="email" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="quizLoginPassword">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="quizLoginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordField('quizLoginPassword', this)">Show</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="modal-btn-submit">Log in</button>
+                </form>
+                <p class="modal-switch-text">Don't have an account? <a href="#" onclick="lipatForm('signupView', 'loginView'); return false;">Sign up</a></p>
+            </div>
+
+            <!-- SIGN UP VIEW -->
+            <div id="signupView" style="display: none;">
+                <h2>Create your account</h2>
+                <p class="modal-subtitle">It's free and takes a few seconds. Save your games and track your progress.</p>
+                <form action="#" method="POST">
+                    <div class="modal-input-group">
+                        <label for="quizSignupName">Full name</label>
+                        <input type="text" id="quizSignupName" placeholder="Juan Dela Cruz" autocomplete="name" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="quizSignupEmail">Email address</label>
+                        <input type="email" id="quizSignupEmail" placeholder="you@email.com" autocomplete="email" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label for="quizSignupPassword">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="quizSignupPassword" placeholder="Create a password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordField('quizSignupPassword', this)">Show</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="modal-btn-submit">Create account</button>
+                </form>
+                <p class="modal-switch-text">Already have an account? <a href="#" onclick="lipatForm('loginView', 'signupView'); return false;">Log in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz the person clicked before being asked to log in
+        let pendingQuizUrl = null;
+
+        // Floating notification banner
+        function ipakitaToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.classList.add('toast-show');
+
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+            }, 3000);
+        }
+
+        function buksanPopUp(quizUrl) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                window.location.href = quizUrl;
+            } else {
+                pendingQuizUrl = quizUrl;
+                lipatForm('loginView', 'signupView');
+                document.getElementById('authModalOverlay').style.display = 'flex';
+                document.getElementById('quizLoginEmail').focus();
+            }
+        }
+
+        function isaraPopUp() {
+            document.getElementById('authModalOverlay').style.display = 'none';
+        }
+
+        function lipatForm(show, hide) {
+            document.getElementById(show).style.display = 'block';
+            document.getElementById(hide).style.display = 'none';
+        }
+
+        function togglePasswordField(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.textContent = showing ? 'Show' : 'Hide';
+        }
+
+        // Backend: registration
+        document.querySelector('#signupView form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.modal-btn-submit');
+            const inputs = e.target.querySelectorAll('input');
+            const name = inputs[0].value;
+            const email = inputs[1].value;
+            const password = inputs[2].value;
+
+            submitBtn.disabled = true;
+            try {
+                const response = await fetch('http://localhost:3000/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    ipakitaToast('✨ Account created! You can now log in.');
+                    setTimeout(() => {
+                        lipatForm('loginView', 'signupView');
+                    }, 1000);
+                } else {
+                    ipakitaToast('❌ Something went wrong: ' + result.message);
+                }
+            } catch (err) {
+                ipakitaToast('⚠️ Could not connect to the server. Please try again.');
+            }
+            submitBtn.disabled = false;
+        });
+
+        // Backend: log in
+        document.querySelector('#loginView form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.modal-btn-submit');
+            const inputs = e.target.querySelectorAll('input');
+            const email = inputs[0].value;
+            const password = inputs[1].value;
+
+            submitBtn.disabled = true;
+            try {
+                const response = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userEmail', email);
+
+                    ipakitaToast('🎉 Welcome back! Getting your quiz ready...');
+                    isaraPopUp();
+
+                    // Short wait so the banner can be seen, then open the quiz they chose
+                    setTimeout(() => {
+                        if (pendingQuizUrl) {
+                            window.location.href = pendingQuizUrl;
+                        } else {
+                            window.location.reload();
+                        }
+                    }, 1500);
+                } else {
+                    ipakitaToast('❌ Incorrect email or password.');
+                }
+            } catch (err) {
+                ipakitaToast('⚠️ Could not connect to the server. Please try again.');
+            }
+            submitBtn.disabled = false;
+        });
+
+        // Esc key or clicking outside the card closes the pop-up
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') isaraPopUp();
+        });
+        document.getElementById('authModalOverlay').addEventListener('mousedown', (e) => {
+            if (e.target.id === 'authModalOverlay') isaraPopUp();
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Leaderboard display
+        (function () {
+            const TABS = [
+                { key: 'all', label: 'Overall' },
+                { key: 'Alamat at Pabula Trivia', label: 'Trivia' },
+                { key: 'Wika Word Scramble', label: 'Word Scramble' },
+                { key: 'Mitolohiya Matching Game', label: 'Matching Game' }
+            ];
+            const MEDALS = ['🥇', '🥈', '🥉'];
+            let activeKey = 'all';
+
+            function renderTabs() {
+                const box = document.getElementById('lbTabs');
+                box.innerHTML = '';
+                TABS.forEach(tab => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'lb-tab' + (tab.key === activeKey ? ' active' : '');
+                    btn.textContent = tab.label;
+                    btn.addEventListener('click', () => { activeKey = tab.key; render(); });
+                    box.appendChild(btn);
+                });
+            }
+
+            function render() {
+                renderTabs();
+                const list = document.getElementById('lbList');
+                const top = document.getElementById('lbTop');
+                const me = (localStorage.getItem('userEmail') || '').toLowerCase();
+                const rows = getLeaderboard(activeKey).slice(0, 10);
+
+                list.innerHTML = '';
+                top.innerHTML = '';
+
+                if (rows.length === 0) {
+                    list.innerHTML = '<li class="lb-empty">No scores yet. Play a quiz to be the first on the board!</li>';
+                    return;
+                }
+
+                const first = rows[0];
+                const firstPoints = activeKey === 'all' ? first.score + ' pts' : first.score + ' / ' + first.max;
+                top.innerHTML = '<div class="lb-top">👑 Top scorer: <strong>' + escapeHtml(displayName(first.user)) +
+                    '</strong> with ' + firstPoints + '</div>';
+
+                rows.forEach((row, i) => {
+                    const li = document.createElement('li');
+                    li.className = 'lb-row' + (row.user === me ? ' is-me' : '');
+                    const scoreText = activeKey === 'all'
+                        ? row.score + ' pts · ' + row.games + (row.games === 1 ? ' game' : ' games')
+                        : row.score + ' / ' + row.max;
+                    li.innerHTML =
+                        '<span class="lb-rank">' + (MEDALS[i] || (i + 1)) + '</span>' +
+                        '<span class="lb-name">' + escapeHtml(displayName(row.user)) +
+                            (row.user === me ? '<span class="lb-you">You</span>' : '') + '</span>' +
+                        '<span class="lb-score">' + scoreText + '</span>' +
+                        '<span class="lb-date">' + new Date(row.time).toLocaleDateString() + '</span>';
+                    list.appendChild(li);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', render);
+        })();
+    </script>
+</body>
+</html>

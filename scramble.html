@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wika Word Scramble - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #F9F3EB;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .scramble-container {
+            background-color: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            border-top: 5px solid #3A604A;
+        }
+        .back-link {
+            display: inline-block;
+            color: #3A604A;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover { color: #274233; }
+        h2 { color: #3A604A; margin-top: 10px; }
+        
+        .scrambled-box {
+            background-color: #F3EBE1;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: #2F3E36;
+            margin: 20px 0;
+            font-family: 'Georgia', serif;
+        }
+        .hint {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            min-height: 45px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 14px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            border: 2px solid #E6DCD0;
+            border-radius: 8px;
+            text-transform: uppercase;
+            text-align: center;
+            outline: none;
+            transition: all 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: #3A604A;
+        }
+        /* Shake effect kapag mali ang sagot */
+        input[type="text"].wrong-shake {
+            border-color: #E63946 !important;
+            background-color: #FDF2F4;
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background-color: #FCF8F2;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #E6DCD0;
+            margin-bottom: 20px;
+        }
+        .lives { color: #E63946; }
+        .submit-btn {
+            background-color: #3A604A;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 95%;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background-color: #274233; }
+        
+        /* Modal Style para sa End Screen */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+        }
+        .modal-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scramble-container">
+        <a href="quizzes.html" class="back-link">← Bumalik sa Quizzes</a>
+        <div style="clear: both;"></div>
+
+        <h2>Wika Word Scramble ✍️</h2>
+        
+        <div class="dashboard">
+            <div>Score: <span id="score">0</span></div>
+            <div>Streak: <span id="streak">0</span></div>
+            <div class="lives">Buhay: <span id="lives">❤️ ❤️ ❤️</span></div>
+        </div>
+
+        <div id="game-box">
+            <div class="scrambled-box" id="scrambled">----</div>
+            <p class="hint" id="hint">Clue: </p>
+            <input type="text" id="user-input" placeholder="I-type ang iyong sagot dito..." autocomplete="off">
+            <button class="submit-btn" onclick="checkWord()">I-submit ang Sagot</button>
+        </div>
+    </div>
+
+    <!-- Success / Game Over Pop-up Card -->
+    <div id="result-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div id="modal-icon" style="font-size: 50px; margin-bottom: 10px;">🎉</div>
+            <h3 id="modal-title" style="color: #2E5A27; margin: 0 0 10px 0;">Magaling!</h3>
+            <p id="modal-message" style="color: #555; margin: 0 0 20px 0;">Natapos mo ang laro!</p>
+            <button class="submit-btn" onclick="location.reload()">Maglaro Muli</button>
+        </div>
+    </div>
+
+    <script>
+        // Single words only (letters A-Z). Letters are scrambled automatically each round.
+        const wordPool = [
+            // Wika at panitikan
+            { correct: "WIKA", hint: "Pambansang instrumento ng pagkakaisa." },
+            { correct: "BALAGTASAN", hint: "Isang tradisyunal na pagtatalong patula ng Pilipinas na ginagawa nang buhay sa harap ng madla." },
+            { correct: "PANITIKAN", hint: "Ito ang tawag sa literatura sa Tagalog." },
+            { correct: "EPIKO", hint: "Uri ng panitikan tungkol sa kabayanihan tulad ng Biag ni Lam-ang." },
+            { correct: "SANAYSAY", hint: "Akdang pampanitikan na naglalaman ng opinyon o kuru-kuro." },
+            { correct: "EDUKASYON", hint: "Susi sa pag-unlad ng bayan na tinatalakay sa mga sanaysay." },
+            { correct: "IDENTIDAD", hint: "Tumutukoy sa pagkakakilanlan ng kulturang Pilipino." },
+            { correct: "ALAMAT", hint: "Kuwentong nagpapaliwanag kung saan nagmula ang isang bagay, lugar, o pangalan." },
+            { correct: "PABULA", hint: "Kuwentong hayop ang mga tauhan at may aral sa wakas." },
+            { correct: "TULA", hint: "Akdang may sukat, tugma, at taludtod." },
+            { correct: "AWIT", hint: "Uri ng tulang may labindalawang pantig, tulad ng Florante at Laura." },
+
+            // Mga kuwento
+            { correct: "DIWATA", hint: "Mitolohikal na nilalang na nagbabantay sa kalikasan tulad ni Maria Makiling." },
+            { correct: "MAKILING", hint: "Bundok sa Laguna na binabantayan ng isang diwata." },
+            { correct: "ILOCOS", hint: "Rehiyong pinagmulan ng epikong Biag ni Lam-ang." },
+            { correct: "KANNOYAN", hint: "Apelyido ni Ines, ang minahal ni Lam-ang." },
+            { correct: "BERKAKAN", hint: "Higanteng isda na lumunok kay Lam-ang." },
+            { correct: "SAGING", hint: "Pinag-agawan nina Pagong at Matsing." },
+            { correct: "MATSING", hint: "Tusong hayop sa 'Ang Pagong at ang Matsing' at 'Ang Matsing at ang mga Buwaya'." },
+            { correct: "PAGONG", hint: "Mabagal ngunit masipag na hayop na nagtanim ng bahaging may ugat." },
+            { correct: "BUWAYA", hint: "Sila ang naging tulay ni Matsing sa ilog nang hindi nila namamalayan." },
+            { correct: "PINYA", hint: "Prutas na maraming 'mata' ayon sa isang alamat." },
+            { correct: "PINANG", hint: "Pangalan ng batang tamad sa alamat ng pinya." },
+            { correct: "KAWAYAN", hint: "Dito lumabas ang unang lalaki at babae ayon sa mitolohiya." },
+            { correct: "MALAKAS", hint: "Ang unang lalaki na lumabas sa biyak na kawayan." },
+            { correct: "MAGANDA", hint: "Ang unang babae na lumabas sa biyak na kawayan." },
+
+            // Mga tula at manunulat
+            { correct: "RIZAL", hint: "Bayani na sumulat ng Mi Ultimo Adios." },
+            { correct: "ESPANYOL", hint: "Wikang ginamit sa orihinal na Mi Ultimo Adios." },
+            { correct: "BALAGTAS", hint: "Apelyido ng sumulat ng Florante at Laura." },
+            { correct: "FLORANTE", hint: "Prinsipeng iniligtas ni Aladin sa gubat." },
+            { correct: "LAURA", hint: "Ang minamahal ni Florante." },
+            { correct: "ALBANYA", hint: "Kahariang setting ng Florante at Laura." },
+            { correct: "ADOLFO", hint: "Ang kontrabida sa Florante at Laura." },
+            { correct: "ALADIN", hint: "Moro na nagligtas kay Florante." },
+            { correct: "HERNANDEZ", hint: "Apelyido ng sumulat ng Isang Dipang Langit." },
+            { correct: "BILANGGUAN", hint: "Lugar kung saan isinulat ang Isang Dipang Langit." },
+            { correct: "KALAYAAN", hint: "Pangunahing tema ng Isang Dipang Langit." },
+            { correct: "BONIFACIO", hint: "Sumulat ng Pag-ibig sa Tinubuang Lupa at nagtatag ng Katipunan." },
+            { correct: "KATIPUNAN", hint: "Samahang itinatag ni Andres Bonifacio para sa kalayaan." },
+            { correct: "HUSENG", hint: "Unang bahagi ng sagisag-panulat ni Jose Corazon de Jesus (Huseng Batute)." }
+        ];
+
+        const ROUND_SIZE = 10;           // words per round
+        const POINTS_PER_WORD = 10;      // leaderboard points per correct word
+        const MAX_POINTS = ROUND_SIZE * POINTS_PER_WORD;
+
+        function shuffleArray(list) {
+            const copy = list.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Scramble the letters (never returns the original order) and space them out
+        function scrambleWord(word) {
+            let letters = word.split('');
+            let tries = 0;
+            do {
+                letters = shuffleArray(letters);
+                tries++;
+            } while (letters.join('') === word && tries < 30);
+            return letters.join(' ');
+        }
+
+        // A new random set of words every round
+        const shuffledWords = shuffleArray(wordPool).slice(0, ROUND_SIZE).map(item => ({
+            correct: item.correct,
+            hint: item.hint,
+            scrambled: scrambleWord(item.correct)
+        }));
+
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let lives = 3;
+
+        function updateDashboard() {
+            document.getElementById('score').innerText = score;
+            document.getElementById('streak').innerText = streak;
+            
+            let hearts = "";
+            for (let i = 0; i < lives; i++) hearts += "❤️ ";
+            if (lives === 0) hearts = "❌ Katapusan";
+            document.getElementById('lives').innerText = hearts;
+        }
+
+        function loadWord() {
+            if (lives <= 0) return;
+
+            if (currentIndex < shuffledWords.length) {
+                document.getElementById("scrambled").innerText = shuffledWords[currentIndex].scrambled;
+                document.getElementById("hint").innerText = "Clue: " + shuffledWords[currentIndex].hint;
+                document.getElementById("user-input").value = "";
+                document.getElementById("user-input").classList.remove("wrong-shake");
+            } else {
+                showEndModal(true);
+            }
+        }
+
+        function checkWord() {
+            if (lives <= 0) return;
+
+            const inputField = document.getElementById("user-input");
+            const userAnswer = inputField.value.trim().toUpperCase();
+            const correctAnswer = shuffledWords[currentIndex].correct;
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                streak++;
+                currentIndex++;
+                updateDashboard();
+                
+                if (currentIndex < shuffledWords.length) {
+                    loadWord();
+                } else {
+                    showEndModal(true);
+                }
+            } else {
+                // Pagpaparusa kapag mali ang sagot
+                streak = 0;
+                lives--;
+                updateDashboard();
+
+                inputField.classList.add("wrong-shake");
+                setTimeout(() => {
+                    inputField.classList.remove("wrong-shake");
+                }, 300);
+
+                if (lives <= 0) {
+                    showEndModal(false);
+                }
+            }
+        }
+
+        function showEndModal(isWin) {
+            const modal = document.getElementById('result-modal');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+            const icon = document.getElementById('modal-icon');
+
+            // Save the score for the leaderboard
+            const points = score * POINTS_PER_WORD;
+            const saved = typeof saveScore === 'function' && saveScore('Wika Word Scramble', points, MAX_POINTS);
+            const savedNote = saved ? ' Na-save sa leaderboard.' : '';
+
+            if (isWin) {
+                icon.innerText = "🎉";
+                title.innerText = "Napakahusay!";
+                title.style.color = "#2E5A27";
+                message.innerText = `Nakuha mo ang lahat ng mga salita! Kabuuang Iskor: ${score}. Puntos: ${points} / ${MAX_POINTS}.${savedNote}`;
+            } else {
+                icon.innerText = "💀";
+                title.innerText = "Game Over!";
+                title.style.color = "#E63946";
+                message.innerText = `Naubos ang iyong buhay. Huling Iskor: ${score}. Puntos: ${points} / ${MAX_POINTS}.${savedNote}`;
+            }
+            modal.style.display = 'flex';
+        }
+
+        // Simulan ang laro
+        window.onload = () => {
+            updateDashboard();
+            loadWord();
+        };
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

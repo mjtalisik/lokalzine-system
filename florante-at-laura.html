@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florante at Laura - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif; /* Pormal na font para sa panitikan */
+            background-color: #f7efe5; /* Cream background */
+            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            line-height: 2; /* Mas malawak na spacing para pormal tingnan */
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            position: relative;
+
+            /* Pormal na Double Border Frame sa Gilid */
+            border: 1px solid #7a1c31; 
+            outline: 3px double #7a1c31; 
+            outline-offset: -12px; 
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #a63a50;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #7a1c31;
+            text-decoration: underline;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: #7a1c31;
+            font-size: 2.6rem;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .meta-info {
+            font-style: italic;
+            color: #555555;
+            font-size: 1.05rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .meta-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 1px;
+            background-color: #7a1c31;
+        }
+
+        /* ANG TAMANG FORMAT NG TULA: Inilalagay ang buong bloke sa gitna */
+        .poem-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            margin: 40px 0;
+        }
+
+        /* Ang bawat saknong ay pantay sa kaliwa ang simula at may natural na dulo sa kanan */
+        .stanza {
+            font-size: 1.25rem;
+            color: #222222;
+            margin-bottom: 40px;
+            text-align: left; /* TULAD NG SABI MO: Hindi ito naka-justify */
+            width: fit-content; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Button para bumalik sa listahan ng tula -->
+        <a href="poems.html" class="back-link">← Bumalik sa mga Tula</a>
+
+        <header>
+            <h1>Florante at Laura</h1>
+            <div class="meta-info">Isang Obra Maestra ni Francisco Balagtas</div>
+        </header>
+
+        <!-- Heto ang totoong pormal na anyo ng tula -->
+        <div class="poem-container">
+            <div class="stanza">
+                Sa isang madilim, gubat na mapanglaw,<br>
+                dawag na matinik ay walang pagitan,<br>
+                halos naghihirap ang kay Febong silang<br>
+                dumalaw sa loob na lubhang masukal.
+            </div>
+
+            <div class="stanza">
+                Malalaking kahoy-ang inihahandog<br>
+                pabango ng manding sa puso'y panunod;<br>
+                bulaklak na lason sa nakalulubog<br>
+                ng munting matuwa sa sintang marubdob.
+            </div>
+
+            <div class="stanza">
+                Ang mga hayop pang dito'y gumagala,<br>
+                karamiha'y s'yenta't itong basilisko,<br>
+                hyena't tsakal na may ganid na pita<br>
+                sa taong magdaan na may dalang siphayo.
+            </div>
+        </div>
+
+        <footer>
+            <div style="text-align: center; margin-top: 60px; padding-top: 20px; font-size: 0.85rem; color: #777777; font-family: 'Segoe UI', sans-serif; letter-spacing: 1px; border-top: 1px solid #eeeeee;">
+                LokalZine | Filipino Literature for a Brighter Future
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

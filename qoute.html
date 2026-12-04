@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Game - LokalZine</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7efe5;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #7a1c31;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #a63a50;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: #7a1c31;
+            margin-top: 10px;
+            font-size: 2rem;
+            clear: both;
+        }
+
+        .instructions {
+            color: #666;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+
+        .quote-card {
+            background: #fdfaf6;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #e2d7cb;
+            margin-bottom: 25px;
+        }
+
+        .text-display {
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #2b2b2b;
+            margin: 0;
+        }
+
+        .btn-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .choice-btn {
+            background-color: #ffffff;
+            border: 2px solid #e2d7cb;
+            padding: 15px;
+            font-size: 1.05rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .choice-btn:hover {
+            border-color: #7a1c31;
+            background-color: #fff8f0;
+        }
+
+        .choice-btn.correct {
+            background-color: #e2f0d9;
+            border-color: #70ad47;
+            color: #385723;
+        }
+
+        .choice-btn.wrong {
+            background-color: #fce4d6;
+            border-color: #c65911;
+            color: #c65911;
+        }
+
+        .action-btn {
+            background-color: #7a1c31;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+            margin: 0 auto;
+        }
+
+        .action-btn:hover {
+            background-color: #a63a50;
+        }
+
+        /* PORMAL NA SCORE OVERLAY MODAL BOX */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .score-modal {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid #7a1c31;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-title {
+            color: #7a1c31;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+        .score-text {
+            font-size: 1.1rem;
+            color: #555555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #7a1c31;
+            margin: 15px 0;
+            font-family: 'Georgia', serif;
+        }
+
+        .restart-btn {
+            background-color: #7a1c31;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .restart-btn:hover {
+            background-color: #a63a50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="activities.html" class="back-link">← Bumalik sa Activities</a>
+
+        <h1>Sino ang Sumulat?</h1>
+        <p class="instructions">Basahin ang sikat na linya o kataga at piliin ang tamang manunulat na nag-akda nito!</p>
+
+        <div class="quote-card">
+            <p class="text-display" id="quote-display-box"></p>
+        </div>
+
+        <div class="btn-panel" id="choices-panel-box"></div>
+
+        <button class="action-btn" id="action-next-button" onclick="loadNextQuote()">Susunod &rarr;</button>
+    </div>
+
+    <!-- PORMAL NA DISPLAY NG RESULTA -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="score-modal">
+            <h2 class="score-title">Binabati kita!</h2>
+            <p class="score-text">Natapos mo nang matagumpay ang pagsusulit sa mga sikat na kataga.</p>
+            <p style="color: #666; font-size: 0.95rem; margin-bottom: 5px;">Ang iyong nakuhang iskor:</p>
+            <div class="final-score" id="display-final-score">0 / 0</div>
+            <button class="restart-btn" onclick="restartQuiz()">Ulitin ang Laro</button>
+        </div>
+    </div>
+
+    <script>
+        const quoteQuestions = [
+            {
+                text: "\"Ang hindi magmahal sa kanyang salita, mahigit sa hayop at malansang isda.\"",
+                choices: ["Dr. Jose Rizal", "Francisco Balagtas", "Andres Bonifacio", "Marcelo H. del Pilar"],
+                correct: "Dr. Jose Rizal"
+            },
+            {
+                text: "\"Sa isang madilim, gubat na mapanglaw, dawag na matinik ay walang pagitan...\"",
+                choices: ["Jose dela Cruz", "Francisco Balagtas", "Lope K. Santos", "Jose Corazon de Jesus"],
+                correct: "Francisco Balagtas"
+            },
+            {
+                text: "\"Aling pag-ibig pa ang hihigit kaya sa pagkadalisay at pagkadakila gaya ng pag-ibig sa tinubuang lupa?\"",
+                choices: ["Apolinario Mabini", "Emilio Jacinto", "Andres Bonifacio", "Dr. Jose Rizal"],
+                correct: "Andres Bonifacio"
+            }
+        ];
+
+        let indexPointer = 0;
+        let isDoneAnswering = false;
+        let userScore = 0;
+
+        function renderQuote() {
+            isDoneAnswering = false;
+            document.getElementById('action-next-button').style.display = 'none';
+            
+            const currentItem = quoteQuestions[indexPointer];
+            document.getElementById('quote-display-box').textContent = currentItem.text;
+            
+            const panel = document.getElementById('choices-panel-box');
+            panel.innerHTML = '';
+            
+            currentItem.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = choice;
+                btn.onclick = () => validateSelection(btn, choice);
+                panel.appendChild(btn);
+            });
+        }
+
+        function validateSelection(btnEl, selectedText) {
+            if (isDoneAnswering) return;
+            isDoneAnswering = true;
+            
+            const answerKey = quoteQuestions[indexPointer].correct;
+            const allButtons = document.querySelectorAll('.choice-btn');
+            
+            if (selectedText === answerKey) {
+                btnEl.classList.add('correct');
+                userScore++;
+            } else {
+                btnEl.classList.add('wrong');
+                allButtons.forEach(b => {
+                    if (b.textContent === answerKey) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+            document.getElementById('action-next-button').style.display = 'block';
+        }
+
+        function loadNextQuote() {
+            indexPointer++;
+            if (indexPointer < quoteQuestions.length) {
+                renderQuote();
+            } else {
+                // INAYOS: Tinanggal ang alert at ipapakita na ang pormal na modal framework sa screen
+                document.getElementById('display-final-score').textContent = userScore + " / " + quoteQuestions.length;
+                document.getElementById('result-modal').style.display = 'flex';
+            }
+        }
+
+        function restartQuiz() {
+            // Isasara ang modal at ire-restart ang laro
+            document.getElementById('result-modal').style.display = 'none';
+            indexPointer = 0;
+            userScore = 0;
+            renderQuote();
+        }
+
+        window.onload = renderQuote;
+    </script>
+</body>
+</html>

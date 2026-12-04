@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories - LokalZine</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .readings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .reading-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #E6DCD0;
+            padding-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .card-img-placeholder {
+            height: 180px;
+            width: 100%;
+            position: relative;
+            background-color: #EAE2D8;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .reading-card h3 {
+            font-size: 20px;
+            margin: 15px 20px 8px 20px;
+            color: #333;
+            text-align: left;
+        }
+        .reading-card p {
+            margin: 0 20px 20px 20px;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .btn-read {
+            margin-left: 20px;
+            align-self: flex-start;
+        }
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2>LokalZine</h2>
+                <p>Basa. Isipin. Pahalagahan.</p>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="stories.html" class="active">Stories</a>
+            <a href="poems.html">Poems</a>
+            <a href="essays.html">Essays</a>
+            <a href="quizzes.html">Quizzes</a>
+           <a href="activities.html">Activities</a>
+        </nav>
+        <!-- FIX: Tinago ang laman pero pinanatili ang spacing ng layout -->
+        <div class="header-right" style="visibility: hidden;">
+            <div class="search-bar"><input type="text"></div>
+            <div class="profile-icon">👤</div>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
+        <div class="featured-column" style="width: 100%;">
+            <div class="section-title-row" style="margin-bottom: 30px;">
+                <h2>Explore Filipino Stories</h2>
+                <p style="color: #666; margin-top: 5px;">Immerse yourself in timeless tales, regional epics, and classical prose.</p>
+            </div>
+
+            <div class="readings-grid">
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Epic</span>
+                        <img src="images/lam-ang.png" alt="Biag ni Lam-ang" class="card-img">
+                    </div>
+                    <h3>Biag ni Lam-ang</h3>
+                    <p>An epic tale of love, courage, and the struggle for freedom in the land of Ilocandia.</p>
+                    <a href="biag-ni-lam-ang.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Fable</span>
+                        <img src="images/pagong-matsing.png" alt="Ang Pagong at ang Matsing" class="card-img">
+                    </div>
+                    <h3>Ang Pagong at ang Matsing</h3>
+                    <p>A fable about patience, humility, and the value of hard work.</p>
+                    <a href="pagong-at-matsing.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Legend</span>
+                        <img src="images/maria.jpg" alt="Alamat ng Maria Makiling" class="card-img">
+                    </div>
+                    <h3>Alamat ni Maria Makiling</h3>
+                    <p>The mystical legend of the protective goddess safeguarding Mount Makiling's beautiful forests.</p>
+                    <a href="maria-makiling.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Legend</span>
+                        <img src="images/alamat-ng-pinya.png" alt="Alamat ng Pinya" class="card-img">
+                    </div>
+                    <h3>Alamat ng Pinya</h3>
+                    <p>A classic tale about a lazy girl named Pinang whose lack of initiative led to a strange transformation.</p>
+                    <a href="alamat-ng-pinya.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Mythology</span>
+                        <img src="images/malakas-at-maganda.png" alt="Si Malakas at si Maganda" class="card-img">
+                    </div>
+                    <h3>Si Malakas at si Maganda</h3>
+                    <p>The ancient creation myth of the Filipino people born from a single splitting bamboo stalk.</p>
+                    <a href="si-malakas-at-si-maganda.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+
+                <div class="reading-card">
+                    <div class="card-img-placeholder">
+                        <span class="badge badge-story">Fable</span>
+                        <img src="images/matsing-at-buwaya.png" alt="Ang Matsing at ang mga Buwaya" class="card-img">
+                    </div>
+                    <h3>Ang Matsing at ang mga Buwaya</h3>
+                    <p>An entertaining tale of a clever monkey outsmarting a row of crocodiles to cross a wide river.</p>
+                    <a href="matsing-at-buwaya.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

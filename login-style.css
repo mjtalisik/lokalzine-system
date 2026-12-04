@@ -1,0 +1,182 @@
+/* Reset at Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Palitan ng font mo */
+}
+
+body {
+    background-color: #f7ebd9; /* Ang cream background mula sa screenshot mo */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container Wrapper */
+.login-container {
+    display: flex;
+    background-color: #fffdfa;
+    width: 900px;
+    max-width: 100%;
+    height: 550px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Kaliwang Bahagi (Branding) */
+.brand-side {
+    flex: 1;
+    background-color: #9a3b3b; /* Ang dark red/maroon button color mo */
+    color: #f7ebd9;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.brand-side h1 {
+    font-size: 2.5rem;
+    font-family: serif; /* O kung anong gamit mo sa logo */
+    margin-bottom: 5px;
+}
+
+.brand-side .tagline {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.brand-side .welcome-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+/* Kanang Bahagi (Form) */
+.form-side {
+    flex: 1.2;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.auth-form h2 {
+    color: #4a2c2a; /* Deep brown text */
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: #8c7674;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a2c2a;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 1px solid #ddd3c7;
+    border-radius: 6px;
+    background-color: #fffdfa;
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #9a3b3b;
+    box-shadow: 0 0 0 3px rgba(154, 59, 59, 0.1);
+}
+
+/* Options & Buttons */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #665452;
+    margin-bottom: 25px;
+}
+
+.forgot-pass {
+    color: #9a3b3b;
+    text-decoration: none;
+}
+
+.forgot-pass:hover {
+    text-decoration: underline;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: #9a3b3b; /* Pareho sa 'Discover Our Mission' button mo */
+    color: white;
+    border: none;
+    border-radius: 25px; /* Rounded pill style para professional */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #7d2f2f;
+}
+
+.switch-form {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #665452;
+}
+
+.switch-form a {
+    color: #9a3b3b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Helper para sa pagtago ng form */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive para sa Mobile */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .brand-side {
+        padding: 30px;
+        align-items: center;
+        text-align: center;
+    }
+    .form-side {
+        padding: 30px 20px;
+    }
+}
