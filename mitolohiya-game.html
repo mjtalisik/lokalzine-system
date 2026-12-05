@@ -1,278 +1,431 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="fil">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mitolohiya Matching Game | LokalZine</title>
+    <title>Mitolohiya Matching Game - LokalZine</title>
     <style>
-        * { box-sizing: border-box; }
         body {
+            font-family: 'Georgia', serif;
+            background-color: #f7f1e3;
+            color: #2c1a11;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
             margin: 0;
-            padding: 20px 16px 60px;
-            background: #faf1ea;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #333;
+            padding: 20px;
+            box-sizing: border-box;
         }
-        .game-card {
-            max-width: 820px;
-            margin: 0 auto;
+        .game-container {
             background: #ffffff;
-            border-radius: 14px;
-            padding: 26px 26px 30px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            max-width: 760px;
+            width: 100%;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(128, 26, 36, 0.08);
+            border-top: 6px solid #ca792a;
+            box-sizing: border-box;
         }
         .back-link {
-            display: block;
-            text-align: center;
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: #d9822b;
+            display: inline-block;
+            color: #a85f1b;
             text-decoration: none;
-        }
-        .back-link:hover { text-decoration: underline; }
-        h1 {
-            margin: 22px 0 18px;
-            text-align: center;
-            font-size: 1.5rem;
-        }
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #fcf7f0;
-            border: 1px solid #ecdccc;
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-bottom: 18px;
-            font-size: 0.95rem;
             font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
         }
-        .lives { color: #e03a3e; letter-spacing: 2px; }
-        .lives span.hearts { letter-spacing: 3px; font-size: 1.1rem; }
-        .instructions {
-            text-align: center;
-            font-size: 0.85rem;
-            color: #70635f;
-            margin: 0 0 14px;
-        }
-        .columns {
+        .back-link:hover { color: #7d4410; }
+        h1 { color: #801a24; text-align: center; margin: 6px 0 4px; font-size: 2rem; }
+        .subtitle { text-align: center; color: #666; font-size: 0.95rem; margin: 0 0 18px; }
+
+        .status-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-        .column { display: flex; flex-direction: column; gap: 10px; }
-        .item {
-            width: 100%;
-            min-height: 50px;
-            padding: 10px 12px;
-            background: #ffffff;
-            border: 1px solid #ecdccc;
-            border-radius: 8px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            background: #fcf8f2;
+            border: 1px solid #e0d7c3;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: bold;
             font-size: 0.9rem;
-            font-family: inherit;
-            color: #333;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .status-row .mistakes { color: #c0392b; }
+
+        .progress-bar { height: 8px; background: #f1e7d0; border-radius: 20px; overflow: hidden; margin-bottom: 18px; }
+        .progress-fill { height: 100%; width: 0; background: #ca792a; transition: width 0.3s ease; }
+
+        .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .col { display: flex; flex-direction: column; gap: 10px; }
+        .col-title {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8c7674;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .card {
+            background: #fffdf9;
+            color: #2c1a11;
+            border: 2px solid #e0d7c3;
+            border-radius: 10px;
+            padding: 14px 12px;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            line-height: 1.4;
             cursor: pointer;
             text-align: center;
-            transition: background 0.15s, border-color 0.15s;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            box-sizing: border-box;
+            width: 100%;
         }
-        .item:hover:not(:disabled) { border-color: #d9822b; background: #fffaf4; }
-        .item:focus-visible { outline: 2px solid #d9822b; outline-offset: 2px; }
-        .item.selected { border: 2px solid #d9822b; background: #fff1e0; }
-        .item.matched {
-            background: #e3f3e6;
-            border-color: #5aa469;
-            color: #2b5d36;
-            cursor: default;
-        }
-        .item.wrong {
-            background: #fde4e4;
-            border-color: #e03a3e;
-            animation: shake 0.35s;
-        }
+        .card:hover:not(:disabled) { border-color: #ca792a; background: #fdf3e6; }
+        .card:focus-visible { outline: 3px solid #801a24; outline-offset: 2px; }
+        .card.selected { border-color: #801a24; background: #801a24; color: #ffffff; transform: scale(1.02); }
+        .card.matched { border-color: #2e7d46; background: #e7f4ea; color: #1f5a31; cursor: default; }
+        .card:disabled { cursor: default; }
+        .card.wrong-shake { border-color: #c0392b; background: #fdecea; animation: shake 0.3s ease-in-out; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
         }
-        @media (prefers-reduced-motion: reduce) { .item.wrong { animation: none; } }
-        .message {
-            min-height: 24px;
-            margin: 18px 0 0;
-            text-align: center;
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-        .message.good { color: #2b5d36; }
-        .message.bad { color: #c0292d; }
-        .btn-restart {
-            display: none;
-            margin: 14px auto 0;
-            padding: 11px 26px;
-            background: #d9822b;
+
+        .feedback { min-height: 28px; text-align: center; font-weight: bold; margin: 16px 0 4px; font-size: 0.95rem; }
+
+        .btn {
+            display: inline-block;
+            background: #3d6447;
             color: #fff;
             border: none;
-            border-radius: 25px;
-            font-size: 0.95rem;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
             font-weight: bold;
+            border-radius: 6px;
             cursor: pointer;
+            text-decoration: none;
+            margin: 5px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
-        .btn-restart:hover { opacity: 0.9; }
-        @media (max-width: 560px) {
-            .game-card { padding: 20px 14px; }
-            .item { font-size: 0.8rem; }
+        .btn:hover { background: #2b4732; }
+        .btn-gray { background: #7f8c8d; }
+        .btn-gray:hover { background: #616a6b; }
+
+        .result { text-align: center; padding: 20px 0; }
+        .result h2 { color: #801a24; margin-top: 0; }
+        .result p { font-size: 1.1rem; color: #555; line-height: 1.6; }
+
+        @media (max-width: 520px) {
+            .game-container { padding: 20px 14px; }
+            h1 { font-size: 1.5rem; }
+            .columns { gap: 10px; }
+            .card { font-size: 0.82rem; padding: 10px 8px; min-height: 58px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .card.wrong-shake { animation: none; }
         }
     </style>
 </head>
 <body>
-    <div class="game-card">
-        <a href="quizzes.html" class="back-link">&larr; Bumalik sa Quizzes</a>
+
+    <div class="game-container">
+        <a href="quizzes.html" class="back-link">← Bumalik sa Quizzes</a>
         <h1>Mitolohiya Matching Game 🗺️</h1>
+        <p class="subtitle">Pumili ng clue sa kaliwa, pagkatapos ay ang tamang sagot sa kanan.</p>
 
-        <div class="status-bar">
-            <div>Score: <span id="score">0</span> / <span id="total">8</span></div>
-            <div class="lives">Buhay: <span class="hearts" id="lives"></span></div>
+        <div id="gameView">
+            <div class="status-row">
+                <div>Pares: <span id="pairsDone">0</span> / <span id="pairsTotal">10</span></div>
+                <div>Pahina: <span id="pageNum">1</span> / <span id="pageTotal">2</span></div>
+                <div class="mistakes">Mali: <span id="mistakes">0</span></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+            <div class="columns">
+                <div class="col">
+                    <div class="col-title">Clue</div>
+                    <div class="col" id="leftCol"></div>
+                </div>
+                <div class="col">
+                    <div class="col-title">Sagot</div>
+                    <div class="col" id="rightCol"></div>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+            <div style="text-align:center;">
+                <a href="quizzes.html" class="btn btn-gray">Bumalik sa Quizzes</a>
+            </div>
         </div>
 
-        <p class="instructions">Pumili ng pangalan sa kaliwa, tapos ang tamang paglalarawan sa kanan.</p>
-
-        <div class="columns">
-            <div class="column" id="leftCol"></div>
-            <div class="column" id="rightCol"></div>
-        </div>
-
-        <p class="message" id="message" role="status" aria-live="polite"></p>
-        <button class="btn-restart" id="restartBtn" type="button">Maglaro Muli</button>
+        <div id="resultView" class="result" style="display:none;"></div>
     </div>
 
     <script>
-        const PAIRS = [
-            { id: 1, name: "Bathala",     desc: "Pinakamataas na Diyos at Lumikha" },
-            { id: 2, name: "Mayari",      desc: "Diyosa ng Buwan at Gabi" },
-            { id: 3, name: "Apolaki",     desc: "Diyos ng Araw at mga Mandirigma" },
-            { id: 4, name: "Tala",        desc: "Diyosa ng mga Bituin sa Langit" },
-            { id: 5, name: "Idiyanale",   desc: "Diyosa ng Pagsasaka at Paggawa" },
-            { id: 6, name: "Haliya",      desc: "Diyosa ng Buwan sa Mitolohiyang Bikolano" },
-            { id: 7, name: "Aman Sinaya", desc: "Sinaunang Diyosa ng Dagat at mga Isda" },
-            { id: 8, name: "Kan-Laon",    desc: "Sinaunang Diyos ng mga Bisaya" }
+        // ======================================================================
+        // PAIR POOL: 50 pairs [clue, answer] from the stories, poems and essays.
+        // Every clue and every answer is unique, so each match has one right
+        // answer. Only 10 pairs are used per play (shown 5 at a time), and the
+        // game avoids repeats until the whole pool has been used.
+        // ======================================================================
+        const pairPool = [
+            // ----- Biag ni Lam-ang -----
+            ["Ina ni Lam-ang", "Namongan"],
+            ["Babaeng pinakasalan ni Lam-ang", "Ines Kannoyan"],
+            ["Higanteng isda na lumunok kay Lam-ang", "Berkakan"],
+            ["Rehiyon na pinagmulan ng Biag ni Lam-ang", "Ilocos"],
+            ["Alagang ang tilaok ay nakatulong magpabalik ng buhay ni Lam-ang", "Tandang"],
+
+            // ----- Ang Pagong at ang Matsing -----
+            ["Bahaging kinuha ni Matsing", "Itaas na bahaging may dahon"],
+            ["Bahaging kinuha ni Pagong", "Ibabang bahaging may ugat"],
+            ["Inilagay ni Pagong para pigilan si Matsing", "Mga tinik"],
+            ["Pinag-agawan nina Pagong at Matsing", "Puno ng saging"],
+
+            // ----- Alamat ni Maria Makiling -----
+            ["Diwatang tagapag-alaga ng bundok sa Laguna", "Maria Makiling"],
+            ["Bigay ni Maria Makiling na nagiging ginto", "Luya"],
+            ["Lalawigang kinaroroonan ng Bundok Makiling", "Laguna"],
+
+            // ----- Alamat ng Pinya -----
+            ["Batang tamad sa alamat ng pinya", "Pinang"],
+            ["Ina ni Pinang", "Aling Rosa"],
+            ["Prutas na may maraming 'mata'", "Pinya"],
+
+            // ----- Si Malakas at si Maganda -----
+            ["Unang lalaki ayon sa mito", "Malakas"],
+            ["Unang babae ayon sa mito", "Maganda"],
+            ["Pinagmulan ng unang tao sa mito", "Biyak na kawayan"],
+            ["Nagtampuhan sa pinakaunang panahon", "Langit at dagat"],
+            ["Nabuo nang ibato ng langit ang mga bato sa dagat", "Mga pulo"],
+
+            // ----- Ang Matsing at ang mga Buwaya -----
+            ["Ginamit ni Matsing na tulay sa ilog", "Likod ng mga buwaya"],
+            ["Palusot ni Matsing para humanay ang mga buwaya", "Pagbibilang"],
+
+            // ----- Mga Tula -----
+            ["Sumulat ng Florante at Laura", "Francisco Balagtas"],
+            ["Kahariang tagpuan ng Florante at Laura", "Albanya"],
+            ["Taksil na umagaw ng trono sa Florante at Laura", "Konde Adolfo"],
+            ["Prinsipeng Persyano na nagligtas kay Florante", "Aladin"],
+            ["Minamahal ni Florante", "Laura"],
+            ["Uri ng tulang may labindalawang pantig", "Awit"],
+            ["Sumulat ng Isang Dipang Langit", "Amado V. Hernandez"],
+            ["Lugar kung saan isinulat ang Isang Dipang Langit", "Bilangguan"],
+            ["Pangunahing tema ng Isang Dipang Langit", "Pagnanais ng kalayaan at pag-asa"],
+            ["Sagisag-panulat ng sumulat ng Ang Pagbabalik", "Huseng Batute"],
+            ["Sumulat ng Ang Pagbabalik", "Jose Corazon de Jesus"],
+            ["Sumulat ng Pag-ibig sa Tinubuang Lupa", "Andres Bonifacio"],
+            ["Samahang itinatag ni Bonifacio", "Katipunan"],
+            ["Tulang isinulat bago bitayin si Rizal", "Mi Ultimo Adios"],
+            ["Wika ng orihinal na Mi Ultimo Adios", "Espanyol"],
+            ["Pinagtaguan ng tulang Mi Ultimo Adios", "Lutuang de-alkohol"],
+            ["Tulang iniuugnay kay Rizal tungkol sa sariling wika", "Sa Aking Mga Kabata"],
+            ["Kulungang pinagsulatan ng Mi Ultimo Adios", "Fort Santiago"],
+
+            // ----- Mga Sanaysay -----
+            ["Sumulat ng Sobre la Indolencia de los Filipinos", "Jose Rizal"],
+            ["Sanaysay ni Rizal na naghuhula sa kinabukasan ng bansa", "The Philippines a Century Hence"],
+            ["Ayon kay Rizal, ugat ng 'katamaran' ng mga Pilipino", "Sistemang kolonyal"],
+            ["Pahayagan sa Espanya na naglathala ng mga sanaysay ni Rizal", "La Solidaridad"],
+            ["Pahayagan ng Katipunan na naglathala ng Ang Dapat Mabatid ng mga Tagalog", "Kalayaan"],
+            ["Sumulat ng Kartilya ng Katipunan", "Emilio Jacinto"],
+            ["Palayaw ni Jacinto sa Katipunan", "Utak ng Katipunan"],
+            ["Nilalaman ng Kartilya ng Katipunan", "Mga alituntuning moral"],
+            ["Inilalarawan ni Bonifacio sa Ang Dapat Mabatid ng mga Tagalog", "Masaganang buhay bago ang pananakop"],
+            ["Tinatalakay ng Wika, Kultura, at Identidad", "Ugnayan ng wika at pagkakakilanlan"]
         ];
-        const MAX_LIVES = 3;
+
+        const ROUND_SIZE = 10;        // pairs per play
+        const PAGE_SIZE = 5;          // pairs shown at once
+        const POINTS_PER_PAIR = 10;   // leaderboard points per pair matched on the first try
+        const MAX_POINTS = ROUND_SIZE * POINTS_PER_PAIR;
+        const SEEN_KEY = 'lz_seen_matching';
+
+        function shuffleArray(list) {
+            const copy = list.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Pick `size` items, preferring ones this browser hasn't played recently.
+        // Once the whole pool has been used, the cycle starts again.
+        function pickRound(storageKey, pool, size, keyOf) {
+            let seen = [];
+            try { seen = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (e) { seen = []; }
+
+            const unseen = pool.filter(item => seen.indexOf(keyOf(item)) === -1);
+            let chosen;
+            if (unseen.length >= size) {
+                chosen = shuffleArray(unseen).slice(0, size);
+                seen = seen.concat(chosen.map(keyOf));
+            } else {
+                const others = shuffleArray(pool.filter(item => unseen.indexOf(item) === -1)).slice(0, size - unseen.length);
+                chosen = shuffleArray(unseen).concat(others);
+                seen = others.map(keyOf);   // a new cycle begins with the extra picks
+            }
+            try { localStorage.setItem(storageKey, JSON.stringify(seen)); } catch (e) {}
+            return shuffleArray(chosen);
+        }
+
+        let round = [];          // the 10 pairs for this play: { id, left, right }
+        let pageIndex = 0;
+        let selectedId = null;   // id of the clue currently selected
+        let matchedTotal = 0;
+        let firstTry = 0;
+        let mistakes = 0;
+        let failed = {};         // ids that had at least one wrong attempt
+        let matchedOnPage = 0;
+        let locked = false;
 
         const leftCol = document.getElementById('leftCol');
         const rightCol = document.getElementById('rightCol');
-        const scoreEl = document.getElementById('score');
-        const totalEl = document.getElementById('total');
-        const livesEl = document.getElementById('lives');
-        const messageEl = document.getElementById('message');
-        const restartBtn = document.getElementById('restartBtn');
+        const feedback = document.getElementById('feedback');
 
-        let score, lives, selectedLeft, locked;
+        function startGame() {
+            round = pickRound(SEEN_KEY, pairPool, ROUND_SIZE, p => p[0]).map((p, i) => ({ id: i, left: p[0], right: p[1] }));
+            pageIndex = 0;
+            selectedId = null;
+            matchedTotal = 0;
+            firstTry = 0;
+            mistakes = 0;
+            failed = {};
+            locked = false;
 
-        function shuffle(arr) {
-            const a = arr.slice();
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
+            document.getElementById('resultView').style.display = 'none';
+            document.getElementById('gameView').style.display = 'block';
+            document.getElementById('pairsTotal').textContent = round.length;
+            document.getElementById('pageTotal').textContent = Math.ceil(round.length / PAGE_SIZE);
+            renderPage();
         }
 
-        function makeItem(text, id, side) {
+        function updateStatus() {
+            document.getElementById('pairsDone').textContent = matchedTotal;
+            document.getElementById('pageNum').textContent = pageIndex + 1;
+            document.getElementById('mistakes').textContent = mistakes;
+            document.getElementById('progressFill').style.width = (matchedTotal / round.length * 100) + '%';
+        }
+
+        function makeCard(text, id, side) {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'item';
+            btn.className = 'card';
             btn.textContent = text;
             btn.dataset.id = id;
             btn.dataset.side = side;
-            btn.addEventListener('click', () => onPick(btn));
+            btn.addEventListener('click', () => side === 'left' ? onLeft(btn) : onRight(btn));
             return btn;
         }
 
-        function setMessage(text, type) {
-            messageEl.textContent = text;
-            messageEl.className = 'message' + (type ? ' ' + type : '');
-        }
-
-        function renderLives() {
-            livesEl.textContent = lives > 0 ? '❤️'.repeat(lives) : '💔';
-        }
-
-        function startGame() {
-            score = 0;
-            lives = MAX_LIVES;
-            selectedLeft = null;
-            locked = false;
-            totalEl.textContent = PAIRS.length;
-            scoreEl.textContent = score;
-            renderLives();
-            setMessage('', '');
-            restartBtn.style.display = 'none';
-
+        function renderPage() {
+            const pagePairs = round.slice(pageIndex * PAGE_SIZE, (pageIndex + 1) * PAGE_SIZE);
+            matchedOnPage = 0;
+            selectedId = null;
             leftCol.innerHTML = '';
             rightCol.innerHTML = '';
-            shuffle(PAIRS).forEach(p => leftCol.appendChild(makeItem(p.name, p.id, 'left')));
-            shuffle(PAIRS).forEach(p => rightCol.appendChild(makeItem(p.desc, p.id, 'right')));
+            feedback.textContent = '';
+
+            pagePairs.forEach(p => leftCol.appendChild(makeCard(p.left, p.id, 'left')));
+            shuffleArray(pagePairs).forEach(p => rightCol.appendChild(makeCard(p.right, p.id, 'right')));
+            updateStatus();
         }
 
-        function endGame(won) {
-            locked = true;
-            document.querySelectorAll('.item').forEach(b => { b.disabled = true; });
-            restartBtn.style.display = 'block';
-            const points = score * 10 + (won ? lives * 5 : 0);
-            const saved = typeof saveScore === 'function' && saveScore('Mitolohiya Matching Game', points, 95);
-            const savedNote = saved ? ' Na-save sa leaderboard.' : '';
-            if (won) {
-                setMessage('🎉 Magaling! Natapos mo ang lahat ng tamang pares. Puntos: ' + points + ' / 95.' + savedNote, 'good');
-            } else {
-                setMessage('💔 Naubos ang buhay mo. Puntos: ' + points + ' / 95.' + savedNote + ' Subukan muli!', 'bad');
-            }
-        }
-
-        function onPick(btn) {
+        function onLeft(btn) {
             if (locked || btn.classList.contains('matched')) return;
+            leftCol.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedId = btn.dataset.id;
+            feedback.textContent = '';
+        }
 
-            if (btn.dataset.side === 'left') {
-                document.querySelectorAll('#leftCol .item.selected').forEach(b => b.classList.remove('selected'));
-                btn.classList.add('selected');
-                selectedLeft = btn;
-                setMessage('', '');
+        function onRight(btn) {
+            if (locked || btn.classList.contains('matched')) return;
+            if (selectedId === null) {
+                feedback.style.color = '#8c7674';
+                feedback.textContent = 'Pumili muna ng clue sa kaliwa.';
                 return;
             }
 
-            // Right side clicked
-            if (!selectedLeft) {
-                setMessage('Pumili muna ng pangalan sa kaliwa.', 'bad');
-                return;
-            }
+            const leftBtn = leftCol.querySelector('.card[data-id="' + selectedId + '"]');
 
-            if (selectedLeft.dataset.id === btn.dataset.id) {
-                selectedLeft.classList.remove('selected');
-                selectedLeft.classList.add('matched');
-                btn.classList.add('matched');
-                selectedLeft = null;
-                score++;
-                scoreEl.textContent = score;
-                setMessage('✅ Tama!', 'good');
-                if (score === PAIRS.length) endGame(true);
+            if (btn.dataset.id === selectedId) {
+                // Correct match
+                if (!failed[selectedId]) firstTry++;
+                matchedTotal++;
+                matchedOnPage++;
+                [leftBtn, btn].forEach(c => {
+                    c.classList.remove('selected');
+                    c.classList.add('matched');
+                    c.disabled = true;
+                });
+                selectedId = null;
+                feedback.style.color = '#2e7d46';
+                feedback.textContent = '👍 Tama!';
+                updateStatus();
+
+                if (matchedOnPage === leftCol.children.length) {
+                    locked = true;
+                    setTimeout(nextPageOrFinish, 800);
+                }
             } else {
-                lives--;
-                renderLives();
-                const left = selectedLeft;
-                left.classList.remove('selected');
-                left.classList.add('wrong');
-                btn.classList.add('wrong');
-                selectedLeft = null;
-                setMessage('❌ Mali. Subukan muli!', 'bad');
-                setTimeout(() => {
-                    left.classList.remove('wrong');
-                    btn.classList.remove('wrong');
-                }, 400);
-                if (lives === 0) endGame(false);
+                // Wrong match
+                failed[selectedId] = true;
+                mistakes++;
+                updateStatus();
+                btn.classList.add('wrong-shake');
+                setTimeout(() => btn.classList.remove('wrong-shake'), 350);
+                leftBtn.classList.remove('selected');
+                selectedId = null;
+                feedback.style.color = '#c0392b';
+                feedback.textContent = '❌ Mali. Pumili ulit ng clue at sagot.';
             }
         }
 
-        restartBtn.addEventListener('click', startGame);
-        startGame();
+        function nextPageOrFinish() {
+            locked = false;
+            if ((pageIndex + 1) * PAGE_SIZE < round.length) {
+                pageIndex++;
+                renderPage();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            const points = firstTry * POINTS_PER_PAIR;
+
+            // Save the score for the leaderboard
+            const saved = typeof saveScore === 'function' && saveScore('Mitolohiya Matching Game', points, MAX_POINTS);
+            const savedNote = saved ? ' Na-save sa leaderboard.' : '';
+
+            document.getElementById('gameView').style.display = 'none';
+            const view = document.getElementById('resultView');
+            view.innerHTML =
+                '<h2>Tapos na ang Laro! 🎉</h2>' +
+                '<p>Tama sa unang subok: <strong>' + firstTry + ' sa ' + round.length + '</strong> na pares.<br>' +
+                'Mga mali: <strong>' + mistakes + '</strong><br>' +
+                'Puntos: <strong>' + points + ' / ' + MAX_POINTS + '</strong>.' + savedNote + '</p>' +
+                '<button class="btn" id="replayBtn">Maglaro Muli</button>' +
+                '<a href="quizzes.html" class="btn btn-gray">Bumalik sa Quizzes</a>';
+            view.style.display = 'block';
+            document.getElementById('replayBtn').addEventListener('click', startGame);
+        }
+
+        window.onload = startGame;
     </script>
+
     <script src="script.js"></script>
 </body>
 </html>
