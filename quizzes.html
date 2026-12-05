@@ -377,7 +377,7 @@
                 <div class="lb-tabs" id="lbTabs" role="tablist"></div>
                 <div id="lbTop"></div>
                 <ol class="lb-list" id="lbList"></ol>
-                <p class="lb-note">Scores are saved on this device.</p>
+                <p class="lb-note">Scores are shared with all LokalZine players.</p>
             </div>
         </section>
     </main>
@@ -500,13 +500,14 @@
 
             submitBtn.disabled = true;
             try {
-                const response = await fetch('http://localhost:3000/register', {
+                const response = await fetch('/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name, email, password })
                 });
                 const result = await response.json();
                 if (result.success) {
+                    saveName(email, name);
                     ipakitaToast('✨ Account created! You can now log in.');
                     setTimeout(() => {
                         lipatForm('loginView', 'signupView');
@@ -530,7 +531,7 @@
 
             submitBtn.disabled = true;
             try {
-                const response = await fetch('http://localhost:3000/login', {
+                const response = await fetch('/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password })
@@ -539,6 +540,7 @@
                 if (result.success) {
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('userEmail', email);
+                    saveName(email, result.name || (result.user && result.user.name));
 
                     ipakitaToast('🎉 Welcome back! Getting your quiz ready...');
                     isaraPopUp();
@@ -600,7 +602,7 @@
                 renderTabs();
                 const list = document.getElementById('lbList');
                 const top = document.getElementById('lbTop');
-                const me = (localStorage.getItem('userEmail') || '').toLowerCase();
+                const me = localStorage.getItem('userKey') || '';
                 const rows = getLeaderboard(activeKey).slice(0, 10);
 
                 list.innerHTML = '';
@@ -633,6 +635,7 @@
             }
 
             document.addEventListener('DOMContentLoaded', render);
+            window.addEventListener('lokalzine-scores-updated', render);
         })();
     </script>
 </body>
