@@ -46,9 +46,23 @@
             font-size: 0.95rem;
             color: #7f8c8d;
             font-weight: bold;
-            margin-bottom: 25px;
+            margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f1e7d0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #801a24;
+            transition: width 0.3s ease;
         }
 
         .question-box {
@@ -84,13 +98,17 @@
             box-sizing: border-box;
         }
 
-        .option-btn:hover {
+        .option-btn:hover:not(:disabled) {
             background-color: #801a24;
             color: #ffffff;
             border-color: #801a24;
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(128, 26, 36, 0.2);
         }
+        .option-btn:focus-visible { outline: 3px solid #801a24; outline-offset: 2px; }
+        .option-btn:disabled { cursor: default; }
+        .option-btn.correct { background-color: #2e7d46; border-color: #2e7d46; color: #fff; }
+        .option-btn.wrong { background-color: #c0392b; border-color: #c0392b; color: #fff; }
 
         .btn-back, .btn-retry {
             display: inline-block;
@@ -110,7 +128,7 @@
         }
 
         .btn-back:hover { background-color: #616a6b; }
-        
+
         .btn-retry { background-color: #3d6447; }
         .btn-retry:hover { background-color: #2b4732; }
 
@@ -120,6 +138,12 @@
             margin-top: 15px;
             min-height: 35px;
         }
+
+        @media (max-width: 480px) {
+            .quiz-container { padding: 28px 20px; }
+            h1 { font-size: 1.6rem; }
+            .question-box { font-size: 1.15rem; }
+        }
     </style>
 </head>
 <body>
@@ -127,67 +151,70 @@
     <div class="quiz-container">
         <h1>Alamat at Pabula Trivia 🏆</h1>
         <div class="progress-box" id="triviaProgress">Question 1 of 10</div>
-        
+        <div class="progress-bar"><div class="progress-fill" id="triviaBar"></div></div>
+
         <div class="question-box" id="triviaQuestionText">Loading Question...</div>
-        
+
         <div class="options-list" id="triviaOptionsContainer"></div>
 
-        <div class="feedback" id="triviaFeedbackMessage"></div>
-        
+        <div class="feedback" id="triviaFeedbackMessage" role="status" aria-live="polite"></div>
+
         <hr style="border: 0; border-top: 1px solid #e0d7c3; margin: 30px 0 20px 0;">
-        
+
         <div id="navigationControls">
             <a href="quizzes.html" class="btn-back">Bumalik sa Quizzes</a>
         </div>
     </div>
 
     <script>
-        // Each question: the correct answer first, then 3 wrong ones.
+        // ======================================================================
+        // QUESTION POOL: 50 questions (stories, poems, essays).
+        // Each question: the correct answer first (a), then 3 wrong ones (w).
         // Answers are shuffled every round, so position never gives it away.
+        // Only 10 are used per play, and the game avoids repeats until the
+        // whole pool has been used.
+        // ======================================================================
         const questionPool = [
-            // ----- Biag ni Lam-ang -----
+            // ----- Biag ni Lam-ang (5) -----
             { q: "Saang rehiyon nagmula ang epikong 'Biag ni Lam-ang'?", a: "Ilocos", w: ["Bikol", "Kabisayaan", "Mindanao"] },
             { q: "Sino ang minahal at pinakasalan ni Lam-ang?", a: "Ines Kannoyan", w: ["Laura", "Maria Makiling", "Maganda"] },
             { q: "Ano ang pangalan ng ina ni Lam-ang?", a: "Namongan", w: ["Ines", "Aling Rosa", "Flerida"] },
             { q: "Ano ang lumunok kay Lam-ang habang siya ay naliligo sa ilog?", a: "Isang higanteng isda (berkakan)", w: ["Isang buwaya", "Isang malaking sawa", "Isang pating"] },
             { q: "Aling mga alaga ni Lam-ang ang tumulong na maibalik ang kanyang buhay?", a: "Tandang at aso", w: ["Pusa at kalabaw", "Kalapati at pagong", "Kabayo at ibon"] },
 
-            // ----- Ang Pagong at ang Matsing -----
+            // ----- Ang Pagong at ang Matsing (5) -----
             { q: "Sino ang mapanlinlang at tusong hayop sa kilalang pabulang 'Ang Pagong at ang Matsing'?", a: "Matsing", w: ["Pagong", "Kuneho", "Buwaya"] },
             { q: "Ano ang pinag-agawan nina Pagong at Matsing sa pampang ng ilog?", a: "Puno ng saging", w: ["Puno ng mangga", "Bunga ng niyog", "Isang malaking isda"] },
             { q: "Aling bahagi ng saging ang pinili at kinuha ni Matsing dahil akala niya ay mas madali itong tutubo?", a: "Ang itaas na bahagi na may dahon", w: ["Ang ugat", "Ang gitnang katawan", "Ang mga buto"] },
-            { q: "Aling bahagi ng saging ang kinuha ni Pagong at tumubo nang maayos?", a: "Ang ibabang bahagi na may ugat", w: ["Ang mga dahon", "Ang bunga", "Ang balat"] },
             { q: "Bakit hindi tumubo ang itinanim ni Matsing?", a: "Walang ugat ang kanyang itinanim", w: ["Hindi ito nasikatan ng araw", "Kinain ito ng ibon", "Maling panahon ang pagtatanim"] },
             { q: "Ano ang inilagay ni Pagong sa puno ng saging para pigilan si Matsing?", a: "Mga tinik", w: ["Mga pako", "Putik", "Lubid"] },
 
-            // ----- Alamat ni Maria Makiling -----
+            // ----- Alamat ni Maria Makiling (4) -----
             { q: "Sino ang sikat na diwata na itinuturing na tagapangalaga ng isang tanyag na bundok sa Laguna?", a: "Maria Makiling", w: ["Maria Sinukuan", "Maria Cacao", "Maganda"] },
             { q: "Ano ang ginagawa ni Maria Makiling sa mga taong mabuti ang loob?", a: "Binibigyan niya sila ng prutas, gulay, at luya", w: ["Pinapalayas niya sila", "Ginagawa niya silang bato", "Itinatago niya sila sa yungib"] },
             { q: "Ano ang nangyayari sa luyang bigay ni Maria Makiling kapag dinala sa tahanan?", a: "Nagiging ginto", w: ["Nagiging bato", "Nabubulok", "Nawawala"] },
             { q: "Bakit unti-unting nawala sa paningin ng mga tao si Maria Makiling?", a: "Dahil sa pag-abuso ng mga tao sa kalikasan", w: ["Dahil lumipat siya sa ibang bundok", "Dahil nagkasakit siya", "Dahil nag-asawa siya"] },
-            { q: "Ayon sa alamat, paano raw ipinapakita ni Maria Makiling ang kanyang galit o paalala?", a: "Sa pamamagitan ng malakas na bagyo o ulan", w: ["Sa pamamagitan ng lindol", "Sa pamamagitan ng apoy", "Sa pamamagitan ng pagkawala ng araw"] },
 
-            // ----- Alamat ng Pinya -----
+            // ----- Alamat ng Pinya (5) -----
             { q: "Ano ang pangalan ng batang tamad sa 'Alamat ng Pinya'?", a: "Pinang", w: ["Rosa", "Laura", "Ines"] },
             { q: "Sino ang ina ni Pinang sa alamat?", a: "Aling Rosa", w: ["Aling Maria", "Namongan", "Aling Flerida"] },
             { q: "Ano ang nasabi ni Aling Rosa na nagkatotoo kay Pinang?", a: "Sana raw ay magkaroon siya ng maraming mata", w: ["Sana raw ay maging ibon siya", "Sana raw ay maging bato siya", "Sana raw ay mawala siya"] },
             { q: "Ano ang tumubo sa bakuran nang mawala si Pinang?", a: "Pinya na maraming 'mata'", w: ["Saging na maraming bunga", "Niyog na matayog", "Mangga na matamis"] },
             { q: "Anong aral ang hatid ng 'Alamat ng Pinya'?", a: "Maging masipag at matutong tumayo sa sariling paa", w: ["Maging mayaman at tanyag", "Huwag magtiwala sa kapwa", "Laging sumunod sa hari"] },
 
-            // ----- Si Malakas at si Maganda -----
+            // ----- Si Malakas at si Maganda (4) -----
             { q: "Saan lumabas sina Malakas at Maganda?", a: "Sa biyak na kawayan", w: ["Sa isang itlog", "Sa loob ng bulaklak", "Sa isang bato"] },
             { q: "Ano ang tumuka sa kawayan hanggang sa ito ay mabiyak?", a: "Isang maliit na ibon", w: ["Isang malaking isda", "Isang ahas", "Isang unggoy"] },
             { q: "Sino ang nagtampuhan sa pinakaunang panahon ayon sa mito?", a: "Ang langit at ang dagat", w: ["Ang araw at ang buwan", "Ang bundok at ang ilog", "Ang lupa at ang apoy"] },
             { q: "Ano ang nabuo nang ibato ng langit ang mga bato sa dagat?", a: "Ang mga pulo", w: ["Ang mga bundok na yelo", "Ang mga ulap", "Ang mga bituin"] },
-            { q: "Ano ang simbolo nina Malakas at Maganda sa mitolohiya?", a: "Ang pinagmulan ng mga Pilipino", w: ["Ang pinagmulan ng mga hayop", "Ang pinagmulan ng araw", "Ang pinagmulan ng ulan"] },
 
-            // ----- Ang Matsing at ang mga Buwaya -----
+            // ----- Ang Matsing at ang mga Buwaya (4) -----
             { q: "Ano ang ginamit ni Matsing na tulay para makatawid sa ilog?", a: "Ang likod ng mga buwaya", w: ["Isang malaking troso", "Isang bangka", "Mga bato sa ilog"] },
             { q: "Ano ang sinabi ni Matsing sa mga buwaya para humanay sila?", a: "Bibilangin daw niya sila para sa handaan ng hari ng gubat", w: ["Lalaruin daw nila ang isang laro", "Papaliguan daw niya sila", "Bibigyan daw niya sila ng pagkain"] },
             { q: "Bakit gustong tumawid ni Matsing sa kabilang pampang?", a: "Dahil naroon ang mga hinog na saging", w: ["Dahil naroon ang kanyang pamilya", "Dahil may paligsahan doon", "Dahil may bagyong paparating"] },
             { q: "Anong aral ang hatid ng 'Ang Matsing at ang mga Buwaya'?", a: "Ang talino ay mas makapangyarihan kaysa lakas", w: ["Ang lakas ay laging nananalo", "Huwag lumapit sa ilog", "Laging maniwala sa sinasabi ng iba"] },
 
-            // ----- Mga Tula -----
+            // ----- Mga Tula (18) -----
             { q: "Sino ang sumulat ng 'Mi Ultimo Adios'?", a: "Dr. Jose Rizal", w: ["Andres Bonifacio", "Francisco Balagtas", "Amado V. Hernandez"] },
             { q: "Saan isinulat ni Rizal ang 'Mi Ultimo Adios'?", a: "Sa Fort Santiago", w: ["Sa Bilibid", "Sa Muntinlupa", "Sa Cavite"] },
             { q: "Sa anong wika orihinal na isinulat ang 'Mi Ultimo Adios'?", a: "Espanyol", w: ["Tagalog", "Ingles", "Latin"] },
@@ -205,12 +232,20 @@
             { q: "Sino ang sumulat ng 'Ang Pagbabalik'?", a: "Jose Corazon de Jesus", w: ["Jose Rizal", "Amado V. Hernandez", "Emilio Jacinto"] },
             { q: "Ano ang sagisag-panulat ni Jose Corazon de Jesus?", a: "Huseng Batute", w: ["Laong Laan", "Agapito Bagumbayan", "Dimasalang"] },
             { q: "Sino ang sumulat ng 'Pag-ibig sa Tinubuang Lupa'?", a: "Andres Bonifacio", w: ["Jose Rizal", "Francisco Balagtas", "Jose Corazon de Jesus"] },
-            { q: "Anong samahan ang itinatag at pinamunuan ni Andres Bonifacio?", a: "Katipunan", w: ["La Liga Filipina", "Propaganda Movement", "Kataas-taasang Hukuman"] }
+            { q: "Anong samahan ang itinatag at pinamunuan ni Andres Bonifacio?", a: "Katipunan", w: ["La Liga Filipina", "Propaganda Movement", "Kataas-taasang Hukuman"] },
+
+            // ----- Mga Sanaysay (5) -----
+            { q: "Sino ang sumulat ng sanaysay na 'Sobre la Indolencia de los Filipinos'?", a: "Dr. Jose Rizal", w: ["Andres Bonifacio", "Emilio Jacinto", "Marcelo H. del Pilar"] },
+            { q: "Ayon kay Rizal sa 'Sobre la Indolencia de los Filipinos', ano ang ugat ng tinatawag na 'katamaran' ng mga Pilipino?", a: "Ang mapang-aping sistemang kolonyal", w: ["Likas na ugali ng mga Pilipino", "Kakulangan ng mga paaralan", "Labis na yaman ng bansa"] },
+            { q: "Ano ang tinatalakay ni Rizal sa sanaysay na 'The Philippines a Century Hence'?", a: "Ang posibleng kinabukasan at paglaya ng Pilipinas", w: ["Ang pinagmulan ng wikang Tagalog", "Ang mga tuntunin ng Katipunan", "Ang kasaysayan ng Espanya"] },
+            { q: "Sino ang sumulat ng 'Ang Dapat Mabatid ng mga Tagalog'?", a: "Andres Bonifacio", w: ["Jose Rizal", "Emilio Jacinto", "Apolinario Mabini"] },
+            { q: "Sino ang sumulat ng 'Kartilya ng Katipunan', ang gabay-moral ng mga Katipunero?", a: "Emilio Jacinto", w: ["Andres Bonifacio", "Jose Rizal", "Graciano Lopez Jaena"] }
         ];
 
         const ROUND_SIZE = 10;           // questions per round
         const POINTS_PER_ANSWER = 10;    // leaderboard points per correct answer
         const MAX_POINTS = ROUND_SIZE * POINTS_PER_ANSWER;
+        const SEEN_KEY = 'lz_seen_trivia';
 
         function shuffleArray(list) {
             const copy = list.slice();
@@ -221,10 +256,29 @@
             return copy;
         }
 
-        // Pick a fresh random set of questions with shuffled answers
+        // Pick `size` items, preferring ones this browser hasn't played recently.
+        // Once the whole pool has been used, the cycle starts again.
+        function pickRound(storageKey, pool, size, keyOf) {
+            let seen = [];
+            try { seen = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (e) { seen = []; }
+
+            const unseen = pool.filter(item => seen.indexOf(keyOf(item)) === -1);
+            let chosen;
+            if (unseen.length >= size) {
+                chosen = shuffleArray(unseen).slice(0, size);
+                seen = seen.concat(chosen.map(keyOf));
+            } else {
+                const others = shuffleArray(pool.filter(item => unseen.indexOf(item) === -1)).slice(0, size - unseen.length);
+                chosen = shuffleArray(unseen).concat(others);
+                seen = others.map(keyOf);   // a new cycle begins with the extra picks
+            }
+            try { localStorage.setItem(storageKey, JSON.stringify(seen)); } catch (e) {}
+            return shuffleArray(chosen);
+        }
+
         let triviaDatabase = [];
         function newRound() {
-            triviaDatabase = shuffleArray(questionPool).slice(0, ROUND_SIZE).map(item => {
+            triviaDatabase = pickRound(SEEN_KEY, questionPool, ROUND_SIZE, item => item.q).map(item => {
                 const options = shuffleArray([item.a].concat(item.w));
                 return { question: item.q, options: options, correct: options.indexOf(item.a) };
             });
@@ -237,18 +291,20 @@
             const questionText = document.getElementById('triviaQuestionText');
             const optionsContainer = document.getElementById('triviaOptionsContainer');
             const progressText = document.getElementById('triviaProgress');
+            const progressBar = document.getElementById('triviaBar');
             const feedback = document.getElementById('triviaFeedbackMessage');
             const navControls = document.getElementById('navigationControls');
-            
+
             if (!questionText || !optionsContainer) return;
             if (feedback) feedback.textContent = "";
-            
+
             if (triviaIndex < triviaDatabase.length) {
                 const currentData = triviaDatabase[triviaIndex];
                 progressText.textContent = `Question ${triviaIndex + 1} of ${triviaDatabase.length}`;
+                progressBar.style.width = (triviaIndex / triviaDatabase.length * 100) + '%';
                 questionText.textContent = currentData.question;
                 optionsContainer.innerHTML = "";
-                
+
                 currentData.options.forEach((option, index) => {
                     const btn = document.createElement('button');
                     btn.className = 'option-btn';
@@ -256,7 +312,7 @@
                     btn.addEventListener('click', () => handleTriviaSelection(index));
                     optionsContainer.appendChild(btn);
                 });
-                
+
                 navControls.innerHTML = '<a href="quizzes.html" class="btn-back">Bumalik sa Quizzes</a>';
             } else {
                 // Quiz finished: save the score for the leaderboard
@@ -265,9 +321,10 @@
                 const savedNote = saved ? ' Na-save sa leaderboard.' : '';
 
                 progressText.textContent = "Quiz Complete!";
+                progressBar.style.width = '100%';
                 questionText.innerHTML = `Tapos na ang Pagsusulit! 🎉<br><br><span style='font-size: 1.1rem; color: #555;'>Nakuha mo ang <strong>${triviaScore} out of ${triviaDatabase.length}</strong> na tamang sagot.<br>Puntos: <strong>${points} / ${MAX_POINTS}</strong>.${savedNote}</span>`;
                 optionsContainer.innerHTML = "";
-                
+
                 navControls.innerHTML = `
                     <button class="btn-retry" onclick="restartQuiz()">Ulitin ang Quiz</button>
                     <a href="quizzes.html" class="btn-back">Bumalik sa Quizzes</a>
@@ -279,22 +336,20 @@
             const feedback = document.getElementById('triviaFeedbackMessage');
             const correctIndex = triviaDatabase[triviaIndex].correct;
             const buttons = document.querySelectorAll('#triviaOptionsContainer button');
-            
-            buttons.forEach(btn => btn.style.pointerEvents = 'none');
-            
+
+            buttons.forEach(btn => btn.disabled = true);
+            buttons[correctIndex].classList.add('correct');
+
             if (selectedIndex === correctIndex) {
                 triviaScore++;
-                if (feedback) {
-                    feedback.textContent = "👍 Tama! Napakahusay.";
-                    feedback.style.color = "#2ecc71";
-                }
+                feedback.textContent = "👍 Tama! Napakahusay.";
+                feedback.style.color = "#2e7d46";
             } else {
-                if (feedback) {
-                    feedback.textContent = `❌ Mali! Ang tamang sagot ay: ${triviaDatabase[triviaIndex].options[correctIndex]}`;
-                    feedback.style.color = "#e74c3c";
-                }
+                buttons[selectedIndex].classList.add('wrong');
+                feedback.textContent = `❌ Mali! Ang tamang sagot ay: ${triviaDatabase[triviaIndex].options[correctIndex]}`;
+                feedback.style.color = "#c0392b";
             }
-            
+
             triviaIndex++;
             setTimeout(loadTriviaQuestion, 1500);
         }
