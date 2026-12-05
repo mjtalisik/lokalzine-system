@@ -142,37 +142,106 @@ function showRecentActivity(recentBox, email) {
     }
 }
 // ========================================================
-// SCORES AND LEADERBOARD (saved in this browser)
+// SCORES AND LEADERBOARD (shared online with Firebase)
+// The browser keeps a copy (SCORE_KEY) so pages load fast and
+// still work if Firebase can't be reached.
 // ========================================================
 const SCORE_KEY = 'lokalzineScores';
+
+// Loads firebase-scores.js only when needed. Returns null if it fails.
+let cloudPromise = null;
+function getCloud() {
+    if (!cloudPromise) {
+        cloudPromise = import('./firebase-scores.js').catch(err => {
+            console.warn('Firebase is not available:', err);
+            return null;
+        });
+    }
+    return cloudPromise;
+}
+
+// Emails are never sent to the database. Each person gets a short
+// anonymous ID made from their email instead.
+async function hashEmail(email) {
+    const data = new TextEncoder().encode((email || '').toLowerCase().trim());
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+
+// Returns the logged-in person's anonymous ID ('' if not logged in).
+async function ensureUserKey() {
+    const email = (localStorage.getItem('userEmail') || '').toLowerCase();
+    if (localStorage.getItem('isLoggedIn') !== 'true' || !email) return '';
+    if (localStorage.getItem('userKeyFor') !== email || !localStorage.getItem('userKey')) {
+        try {
+            localStorage.setItem('userKey', await hashEmail(email));
+            localStorage.setItem('userKeyFor', email);
+        } catch (err) { return ''; }
+    }
+    return localStorage.getItem('userKey');
+}
 
 function loadScores() {
     try { return JSON.parse(localStorage.getItem(SCORE_KEY)) || []; } catch (err) { return []; }
 }
 
 // Call saveScore('Game name', points, maxPoints) when a game ends.
-// Keeps each person's BEST score per game. Returns true if saved.
+// Keeps each person's BEST score per game. Returns true right away;
+// the online save finishes in the background.
 function saveScore(game, score, max) {
     if (localStorage.getItem('isLoggedIn') !== 'true') return false;
     const email = localStorage.getItem('userEmail');
     if (!email || !game || typeof score !== 'number') return false;
 
-    const user = email.toLowerCase();
-    const scores = loadScores();
-    const existing = scores.find(s => s.user === user && s.game === game);
+    const name = displayName(email);
 
-    if (!existing) {
-        scores.push({ user: user, game: game, score: score, max: max, time: Date.now(), plays: 1 });
-    } else {
-        existing.plays = (existing.plays || 1) + 1;
-        if (score > existing.score) {
-            existing.score = score;
-            existing.max = max;
-            existing.time = Date.now();
+    (async () => {
+        const user = await ensureUserKey();
+        if (!user) return;
+
+        // 1) Save in this browser straight away
+        const scores = loadScores();
+        const existing = scores.find(s => s.user === user && s.game === game);
+        if (!existing) {
+            scores.push({ user: user, name: name, game: game, score: score, max: max, time: Date.now(), plays: 1 });
+        } else {
+            existing.plays = (existing.plays || 1) + 1;
+            if (score > existing.score) {
+                existing.score = score;
+                existing.max = max;
+                existing.time = Date.now();
+            }
+        }
+        localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
+        localStorage.setItem('userName_' + user, name);
+
+        // 2) Save online so everyone can see it
+        const cloud = await getCloud();
+        if (cloud) {
+            try { await cloud.saveScoreOnline({ user, name, game, score, max }); }
+            catch (err) { console.warn('Could not save score online:', err); }
+        }
+    })();
+
+    return true;
+}
+
+// Gets the latest scores from Firebase into this browser, then tells the
+// page to redraw. Skips if it already refreshed in the last 20 seconds.
+async function refreshScores() {
+    const last = Number(sessionStorage.getItem('scoresRefreshedAt') || 0);
+    if (Date.now() - last > 20000) {
+        const cloud = await getCloud();
+        if (cloud) {
+            try {
+                const rows = await cloud.fetchAllScores();
+                localStorage.setItem(SCORE_KEY, JSON.stringify(rows));
+                rows.forEach(r => { if (r.name) localStorage.setItem('userName_' + r.user, r.name); });
+                sessionStorage.setItem('scoresRefreshedAt', String(Date.now()));
+            } catch (err) { console.warn('Could not load scores online:', err); }
         }
     }
-    localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
-    return true;
+    window.dispatchEvent(new Event('lokalzine-scores-updated'));
 }
 
 // Remembers each account's name in this browser.
@@ -180,9 +249,10 @@ function saveName(email, name) {
     if (email && name) localStorage.setItem('userName_' + email.toLowerCase(), name.trim());
 }
 
-// Shows the person's name. If none is saved, shows the part before @.
+// Shows the person's name. Works with emails and with anonymous IDs.
 function displayName(user) {
-    return localStorage.getItem('userName_' + (user || '').toLowerCase()) || (user || '').split('@')[0];
+    const key = (user || '').toLowerCase();
+    return localStorage.getItem('userName_' + key) || (key.indexOf('@') > -1 ? key.split('@')[0] : 'Player');
 }
 
 // game = 'all' for overall totals, or a game name for that game's board.
@@ -206,12 +276,13 @@ function getLeaderboard(game) {
 }
 
 // "My Best Scores" list inside the profile dropdown
-function showMyScores(email) {
+async function showMyScores() {
     const section = document.getElementById('scoresSection');
     const box = document.getElementById('myScoresBox');
     if (!section || !box) return;
 
-    const mine = loadScores().filter(s => s.user === (email || '').toLowerCase());
+    const key = await ensureUserKey();
+    const mine = loadScores().filter(s => s.user === key);
     section.style.display = 'block';
 
     if (mine.length === 0) {
@@ -248,6 +319,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentPage = window.location.pathname.split('/').pop();
     if (GAME_PAGES[currentPage]) recordActivity(GAME_PAGES[currentPage], 'Played');
 
+    // Pages that show scores (quizzes page + account menu) load the latest from Firebase
+    if (document.getElementById('leaderboard') || document.getElementById('myScoresBox')) {
+        ensureUserKey().then(refreshScores);
+    }
+
     const emailDisplay = document.getElementById('userEmailDisplay');
     const statusDot = document.getElementById('statusDot');
     const loginBtn = document.getElementById('loginActionBtn');
@@ -266,7 +342,8 @@ document.addEventListener("DOMContentLoaded", () => {
         logoutBtn.style.display = "block";
         activitySection.style.display = "block";
         showRecentActivity(recentBox, userEmail);
-        showMyScores(userEmail);
+        showMyScores();
+        window.addEventListener('lokalzine-scores-updated', showMyScores);
     } else {
         emailDisplay.textContent = "Guest User";
         statusDot.classList.remove('online');
@@ -365,6 +442,8 @@ function pindotLogOut(e) {
     if (e) e.stopPropagation();
     localStorage.removeItem('isLoggedIn'); 
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('userKey');
+    localStorage.removeItem('userKeyFor');
     document.getElementById('profileDropdown').classList.remove('show-menu');
     ipakitaToast('👋 Naka-Log Out ka na, boi!');
     setTimeout(() => { window.location.reload(); }, 1500);
