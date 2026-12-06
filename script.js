@@ -75,9 +75,66 @@ const TOAST_TITLES = { success: 'Success', error: 'Something went wrong', warnin
 const TOAST_PENDING_KEY = 'lokalzinePendingToast';
 let toastTimer = null;
 
+// The toast carries its own styles, so it looks right on every page
+// even if the page's CSS does not include toast rules.
+function injectToastStyles() {
+    if (document.getElementById('toastStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'toastStyles';
+    style.textContent = `
+#toastNotification.toast-notification {
+    --toast-accent: #801a24; --toast-duration: 3500ms;
+    position: fixed; top: 24px; left: 50%; right: auto; bottom: auto; z-index: 100001;
+    display: flex; align-items: center; gap: 14px; box-sizing: border-box;
+    width: min(420px, calc(100vw - 24px)); padding: 16px 14px 19px 16px;
+    background: var(--paper, #fffdf9); color: var(--ink, #3b2321);
+    border: 1px solid var(--line, #e6d9c2); border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(0,0,0,.20), 0 2px 8px rgba(0,0,0,.08);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem; font-weight: 400; line-height: 1.4; text-align: left;
+    overflow: hidden; opacity: 0; pointer-events: none;
+    transform: translate(-50%, -30px);
+    transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+}
+#toastNotification.toast-notification.toast-show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); right: auto; }
+#toastNotification.toast-notification::before { content: none; }
+#toastNotification.toast-success { --toast-accent: #1e8a4c; }
+#toastNotification.toast-error   { --toast-accent: #c0392b; }
+#toastNotification.toast-warning { --toast-accent: #c98a1a; }
+#toastNotification.toast-info    { --toast-accent: #801a24; }
+#toastNotification .toast-icon {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; background: var(--toast-accent); box-shadow: 0 4px 10px rgba(0,0,0,.18);
+}
+#toastNotification .toast-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#toastNotification .toast-icon svg circle { fill: currentColor; stroke-width: 1.6; }
+#toastNotification .toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#toastNotification .toast-title { display: block; font-size: .98rem; font-weight: 700; color: var(--ink, #3b2321); }
+#toastNotification .toast-message { display: block; font-size: .88rem; font-weight: 400; color: var(--ink-soft, #5a4a47); word-break: break-word; }
+#toastNotification .toast-close {
+    flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%;
+    background: transparent; color: var(--muted, #7d6b68); font-size: 1.35rem; line-height: 1; cursor: pointer;
+    transition: background .2s, color .2s;
+}
+#toastNotification .toast-close:hover { background: var(--maroon-soft, #f3e6e3); color: var(--maroon, #801a24); }
+#toastNotification.toast-notification::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+    background: var(--toast-accent); transform-origin: left; transform: scaleX(0);
+}
+#toastNotification.toast-show::after { animation: toastTimer var(--toast-duration) linear forwards; }
+@keyframes toastTimer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+    #toastNotification.toast-notification { transition: opacity .2s; }
+    #toastNotification.toast-show::after { animation: none; }
+}`;
+    document.head.appendChild(style);
+}
+
 function ipakitaToast(message, type, title, duration) {
     const toast = document.getElementById('toastNotification');
     if (!toast) return;
+    injectToastStyles();
 
     if (!TOAST_ICONS[type]) type = 'info';
     const ms = duration || (type === 'error' ? 5000 : 3500);
@@ -572,7 +629,7 @@ async function prosesoRegister() {
         
         if (result.success) {
             saveName(email, name);
-            ipakitaToast('Your account is ready. You can now log in below.', 'success', 'Account created', 4500);
+            ipakitaToast('Welcome to LokalZine! You can now log in with your new account.', 'success', 'Account created', 4500);
             
             document.getElementById('signupName').value = "";
             document.getElementById('signupEmail').value = "";
@@ -611,7 +668,7 @@ async function prosesoLogin() {
 
             // Show the welcome message on the reloaded page so it is never cut off
             const who = displayName(email);
-            queueToast('Welcome back, ' + who + '. Your progress and scores are now being saved.', 'success', 'Login successful', 4000);
+            queueToast("You're logged in, and your scores and progress will now be saved.", 'success', 'Welcome back, ' + who + '!', 4000);
             isaraAuthModal();
             window.location.reload();
         } else { 
@@ -644,7 +701,7 @@ function pindotLogOut(e) {
     localStorage.removeItem('userKeyFor');
     document.getElementById('profileDropdown').classList.remove('show-menu');
 
-    queueToast('You have been logged out safely. See you again soon.', 'info', 'Logged out', 3500);
+    queueToast('Come back anytime to keep reading and playing.', 'info', "You've been logged out", 3500);
     window.location.reload();
 }
 
