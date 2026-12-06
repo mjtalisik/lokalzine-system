@@ -53,12 +53,96 @@ document.addEventListener("click", function(e) {
     if (dropdown && e.target !== dropdown && e.target !== input) { dropdown.style.display = "none"; }
 });
 
-function ipakitaToast(mensahe) {
+// ========================================================
+// TOAST NOTIFICATIONS
+//
+// Usage:
+//   ipakitaToast('Message');                              -> info
+//   ipakitaToast('Message', 'success', 'Title');
+//   ipakitaToast('Message', 'error', 'Title', 6000);      -> custom duration (ms)
+// Types: 'success' | 'error' | 'warning' | 'info'
+//
+// queueToast(...) takes the same arguments but shows the toast on the
+// NEXT page load (used before a reload so the message is not cut off).
+// ========================================================
+const TOAST_ICONS = {
+    success: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    error:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    warning: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6.5"/><circle cx="12" cy="17.2" r="0.6"/></svg>',
+    info:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6"/><circle cx="12" cy="7.6" r="0.6"/></svg>'
+};
+const TOAST_TITLES = { success: 'Success', error: 'Something went wrong', warning: 'Please check', info: 'Notice' };
+const TOAST_PENDING_KEY = 'lokalzinePendingToast';
+let toastTimer = null;
+
+function ipakitaToast(message, type, title, duration) {
     const toast = document.getElementById('toastNotification');
     if (!toast) return;
-    toast.textContent = mensahe;
+
+    if (!TOAST_ICONS[type]) type = 'info';
+    const ms = duration || (type === 'error' ? 5000 : 3500);
+
+    // Build the content (message is set with textContent, so it is always safe)
+    toast.innerHTML = '';
+    const icon = document.createElement('span');
+    icon.className = 'toast-icon';
+    icon.innerHTML = TOAST_ICONS[type];
+
+    const body = document.createElement('div');
+    body.className = 'toast-body';
+    const titleEl = document.createElement('strong');
+    titleEl.className = 'toast-title';
+    titleEl.textContent = title || TOAST_TITLES[type];
+    const msgEl = document.createElement('span');
+    msgEl.className = 'toast-message';
+    msgEl.textContent = message;
+    body.appendChild(titleEl);
+    body.appendChild(msgEl);
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'toast-close';
+    close.setAttribute('aria-label', 'Dismiss notification');
+    close.innerHTML = '&times;';
+    close.onclick = hideToast;
+
+    toast.appendChild(icon);
+    toast.appendChild(body);
+    toast.appendChild(close);
+
+    toast.className = 'toast-notification toast-' + type;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.style.setProperty('--toast-duration', ms + 'ms');
+
+    // Restart the show animation and progress bar if a toast is already visible
+    void toast.offsetWidth;
     toast.classList.add('toast-show');
-    setTimeout(() => { toast.classList.remove('toast-show'); }, 3000);
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, ms);
+}
+
+function hideToast() {
+    const toast = document.getElementById('toastNotification');
+    clearTimeout(toastTimer);
+    if (toast) toast.classList.remove('toast-show');
+}
+
+function queueToast(message, type, title, duration) {
+    try {
+        sessionStorage.setItem(TOAST_PENDING_KEY, JSON.stringify({ message, type, title, duration }));
+    } catch (err) {}
+}
+
+function showPendingToast() {
+    let data = null;
+    try {
+        data = JSON.parse(sessionStorage.getItem(TOAST_PENDING_KEY));
+        sessionStorage.removeItem(TOAST_PENDING_KEY);
+    } catch (err) { data = null; }
+    if (data && data.message) {
+        setTimeout(() => ipakitaToast(data.message, data.type, data.title, data.duration), 250);
+    }
 }
 
 function buksanAuthModal(e) {
@@ -414,6 +498,9 @@ function togglePassword(inputId, btnElement) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Show a toast that was queued before a page reload (login / logout)
+    showPendingToast();
+
     const nakaLogIn = localStorage.getItem('isLoggedIn');
 
     // If this is a game page, log it as the person's latest activity
@@ -464,14 +551,14 @@ function toggleProfileMenu(e) {
     document.getElementById('profileDropdown').classList.toggle('show-menu'); 
 }
 
-// HANDLER PARA SA REGISTER: WALANG AUTO-CLOSE AT WALANG LIPAT VIEW
+// REGISTER HANDLER (stays on the form so the user can switch to Log In)
 async function prosesoRegister() {
-    const name = document.getElementById('signupName').value;
-    const email = document.getElementById('signupEmail').value;
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
     const password = document.getElementById('signupPassword').value;
 
     if (!name || !email || !password) {
-        ipakitaToast('⚠️ Pakisagutan ang lahat ng fields, boi!');
+        ipakitaToast('Please fill in your name, email, and password.', 'warning', 'Missing information');
         return;
     }
 
@@ -485,26 +572,26 @@ async function prosesoRegister() {
         
         if (result.success) {
             saveName(email, name);
-            ipakitaToast('✨ Rehistrado ka na, boi! Pwede mo nang pindutin ang Mag-log in dito sa ilalim.');
+            ipakitaToast('Your account is ready. You can now log in below.', 'success', 'Account created', 4500);
             
             document.getElementById('signupName').value = "";
             document.getElementById('signupEmail').value = "";
             document.getElementById('signupPassword').value = "";
         } else { 
-            ipakitaToast('❌ Error: ' + result.message); 
+            ipakitaToast(result.message || 'We could not create your account. Please try again.', 'error', 'Sign up failed');
         }
     } catch (err) { 
-        ipakitaToast('⚠️ Hindi makakonekta sa backend server!'); 
+        ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
     }
 }
 
-// HANDLER PARA SA LOGIN
+// LOGIN HANDLER
 async function prosesoLogin() {
-    const email = document.getElementById('loginEmail').value;
+    const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
 
     if (!email || !password) {
-        ipakitaToast('⚠️ Pakisulat ang iyong email at password, boi!');
+        ipakitaToast('Please enter your email and password.', 'warning', 'Missing information');
         return;
     }
 
@@ -521,25 +608,28 @@ async function prosesoLogin() {
             localStorage.setItem('userEmail', email);
             saveName(email, result.name || (result.user && result.user.name));
             await ensureUserKey(); // ready the anonymous ID right at login
-            ipakitaToast('🎉 Pasok ka, boi! Welcome sa LokalZine.');
+
+            // Show the welcome message on the reloaded page so it is never cut off
+            const who = displayName(email);
+            queueToast('Welcome back, ' + who + '. Your progress and scores are now being saved.', 'success', 'Login successful', 4000);
             isaraAuthModal();
-            setTimeout(() => { window.location.reload(); }, 1500);
+            window.location.reload();
         } else { 
-            ipakitaToast('❌ Maling email o password, boi!'); 
+            ipakitaToast('The email or password you entered is incorrect.', 'error', 'Login failed');
         }
     } catch (err) { 
-        ipakitaToast('⚠️ Hindi makakonekta sa server!'); 
+        ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
     }
 }
 
-// HANDLER PARA SA FORGOT PASSWORD
+// FORGOT PASSWORD HANDLER
 function prosesoForgot() {
-    const email = document.getElementById('forgotEmail').value;
+    const email = document.getElementById('forgotEmail').value.trim();
     if (!email) {
-        ipakitaToast('⚠️ Isulat mo muna ang email mo, boi!');
+        ipakitaToast('Please enter the email address linked to your account.', 'warning', 'Email required');
         return;
     }
-    ipakitaToast('📧 Reset link sent to ' + email + ', boi!');
+    ipakitaToast('If an account exists for ' + email + ', a reset link has been sent.', 'info', 'Check your inbox', 4500);
     document.getElementById('forgotEmail').value = "";
     setTimeout(() => { lipatForm('loginView', 'forgotView'); }, 2000);
 }
@@ -553,8 +643,9 @@ function pindotLogOut(e) {
     localStorage.removeItem('userKey');
     localStorage.removeItem('userKeyFor');
     document.getElementById('profileDropdown').classList.remove('show-menu');
-    ipakitaToast('👋 Naka-Log Out ka na, boi!');
-    setTimeout(() => { window.location.reload(); }, 1500);
+
+    queueToast('You have been logged out safely. See you again soon.', 'info', 'Logged out', 3500);
+    window.location.reload();
 }
 
 // CLICK CONTROLLER: close the profile menu when clicking outside it
