@@ -145,8 +145,19 @@ function showRecentActivity(recentBox, email) {
 // SCORES AND LEADERBOARD (shared online with Firebase)
 // The browser keeps a copy (SCORE_KEY) so pages load fast and
 // still work if Firebase can't be reached.
+//
+// DAILY RESET: every score is stamped with today's date
+// (Philippine time). The leaderboard only shows today's scores,
+// so it starts fresh every midnight. Older days are kept in
+// Firebase and shown as "Past Champions" (see getHistory).
 // ========================================================
 const SCORE_KEY = 'lokalzineScores';
+
+// Today's date in the Philippines (UTC+8) as YYYY-MM-DD.
+// The leaderboard resets when this changes.
+function todayKey() {
+    return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+}
 
 // Loads firebase-scores.js only when needed. Returns null if it fails.
 let cloudPromise = null;
@@ -181,12 +192,17 @@ async function ensureUserKey() {
     return localStorage.getItem('userKey');
 }
 
+// Only returns TODAY's scores (older days are ignored).
 function loadScores() {
-    try { return JSON.parse(localStorage.getItem(SCORE_KEY)) || []; } catch (err) { return []; }
+    try {
+        const all = JSON.parse(localStorage.getItem(SCORE_KEY)) || [];
+        const today = todayKey();
+        return all.filter(s => s.day === today);
+    } catch (err) { return []; }
 }
 
 // Call saveScore('Game name', points, maxPoints) when a game ends.
-// Keeps each person's BEST score per game. Returns true right away;
+// Keeps each person's BEST score per game for today. Returns true right away;
 // the online save finishes in the background.
 function saveScore(game, score, max) {
     if (localStorage.getItem('isLoggedIn') !== 'true') return false;
@@ -203,7 +219,7 @@ function saveScore(game, score, max) {
         const scores = loadScores();
         const existing = scores.find(s => s.user === user && s.game === game);
         if (!existing) {
-            scores.push({ user: user, name: name, game: game, score: score, max: max, time: Date.now(), plays: 1 });
+            scores.push({ user: user, name: name, game: game, score: score, max: max, day: todayKey(), time: Date.now(), plays: 1 });
         } else {
             existing.plays = (existing.plays || 1) + 1;
             if (score > existing.score) {
@@ -226,7 +242,7 @@ function saveScore(game, score, max) {
     return true;
 }
 
-// Gets the latest scores from Firebase into this browser, then tells the
+// Gets today's latest scores from Firebase into this browser, then tells the
 // page to redraw. Skips if it already refreshed in the last 20 seconds.
 async function refreshScores() {
     const last = Number(sessionStorage.getItem('scoresRefreshedAt') || 0);
@@ -242,6 +258,14 @@ async function refreshScores() {
         }
     }
     window.dispatchEvent(new Event('lokalzine-scores-updated'));
+}
+
+// Top 3 of each previous day (not including today). Returns [] if it fails.
+async function getHistory(days) {
+    const cloud = await getCloud();
+    if (!cloud) return [];
+    try { return await cloud.fetchHistory(days || 7); }
+    catch (err) { console.warn('Could not load history:', err); return []; }
 }
 
 // Remembers each account's name in this browser.
