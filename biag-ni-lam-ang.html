@@ -1,126 +1,515 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biag ni Lam-ang - LokalZine</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
+    <script>
+        /* Apply saved reading theme before paint to avoid a flash */
+        try { var t = localStorage.getItem('lz-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
     <style>
-        /* Standard design na katulad ng iyong website */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f7efe5; /* Cream background */
-            color: #333333;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
+        :root {
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-soft: #f3e6e3; --accent: #801a24; --gold: #c9a24a;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --body: #4a3633; --muted: #7d6b68; --line: #e6d9c2;
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --read-size: 1.15rem;
         }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        :root[data-theme="sepia"] {
+            --cream: #efe3c8; --paper: #f6ecd4; --ink: #3a2a1a; --body: #4a3826; --muted: #7a6650; --line: #dccaa4; --maroon-soft: #ead7ba;
         }
-
-        .back-link {
-            display: inline-block;
-            color: #a63a50; /* Maroon color */
-            text-decoration: none;
-            font-weight: bold;
-            margin-bottom: 20px;
+        :root[data-theme="dark"] {
+            --cream: #1b1413; --paper: #251b1a; --ink: #f4e9d6; --body: #e2d5c0; --muted: #b9a98c; --line: #3b2d2a;
+            --maroon: #a52b38; --maroon-dark: #8a1f2b; --accent: #e58a94; --maroon-soft: #3a2326;
         }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; transition: background .3s, color .3s; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
-        .back-link:hover {
-            text-decoration: underline;
+        /* ===== READING PROGRESS ===== */
+        #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--gold), var(--maroon)); z-index: 100000; transition: width .1s linear; }
+
+        /* ===== HEADER ===== */
+        header { position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .logo a { text-decoration: none; }
+        .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--accent); line-height: 1.1; }
+        .logo p { margin: 0; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+        nav { display: flex; gap: 4px; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--body); padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a:hover { background: var(--maroon-soft); color: var(--accent); }
+        nav a.active { background: var(--maroon); color: #fff; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .search-bar-container { position: relative; display: inline-block; }
+        .search-bar input { width: 230px; padding: 10px 16px 10px 38px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center / 16px; font: inherit; font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s, width .25s; }
+        .search-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(128, 26, 36, .15); width: 270px; }
+        .search-results-dropdown { display: none; position: absolute; top: 112%; left: 0; width: 100%; min-width: 290px; background: var(--paper); border: 1px solid var(--maroon); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .2); z-index: 2000; max-height: 320px; overflow-y: auto; font-family: var(--serif); }
+        .search-results-dropdown .result-item { padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+        .search-results-dropdown .result-item:last-child { border-bottom: none; }
+        .search-results-dropdown .result-item:hover { background: var(--cream); }
+        .search-results-dropdown .result-title { font-weight: bold; color: var(--accent); font-size: 1rem; }
+        .search-results-dropdown .result-type { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-family: var(--sans); }
+        .search-results-dropdown .no-results { padding: 16px; text-align: center; color: var(--muted); font-style: italic; font-size: .95rem; }
+
+        /* ===== STORY HERO ===== */
+        .story-hero { position: relative; min-height: 440px; display: flex; align-items: flex-end; color: #fff; background: #2a1618 center / cover no-repeat; background-image: url('images/lam-angs.png'); }
+        .story-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(30, 10, 12, .92) 0%, rgba(30, 10, 12, .55) 45%, rgba(30, 10, 12, .15) 100%); }
+        .hero-inner { position: relative; padding: 70px 0 40px; width: min(820px, 100% - 40px); margin-inline: auto; }
+        .back-link { display: inline-flex; align-items: center; gap: 6px; color: #f0d9a0; text-decoration: none; font-weight: 700; font-size: .9rem; margin-bottom: 22px; }
+        .back-link:hover { text-decoration: underline; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .tag { font-size: .72rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, .25); }
+        .tag.gold { background: var(--gold); border-color: var(--gold); color: #3b2321; }
+        .story-hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.1; margin: 0 0 10px; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
+        .story-hero .subtitle { margin: 0; font-size: 1.1rem; font-style: italic; color: #f1e7d0; max-width: 560px; }
+
+        /* ===== READER TOOLBAR ===== */
+        .reader-bar { width: min(720px, 100% - 40px); margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--muted); }
+        .reader-bar .group { display: flex; align-items: center; gap: 6px; }
+        .reader-bar button { font: inherit; font-weight: 700; font-size: .82rem; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+        .reader-bar button:hover { background: var(--maroon-soft); border-color: var(--accent); }
+        .reader-bar button[aria-pressed="true"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+
+        /* ===== ARTICLE ===== */
+        .story-content { width: min(680px, 100% - 40px); margin: 44px auto 0; font-family: var(--serif); font-size: var(--read-size); line-height: 1.95; color: var(--body); }
+        .chapter { margin-bottom: 44px; }
+        .chapter h2 { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 1.35rem; color: var(--accent); margin: 0 0 16px; }
+        .chapter h2 .num { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); color: var(--accent); font-size: .95rem; font-weight: bold; }
+        .chapter p { margin: 0; }
+        .chapter strong { color: var(--ink); }
+        /* Drop cap on the very first paragraph */
+        .chapter:first-child p::first-letter { float: left; font-size: 4.2em; line-height: .85; padding: 6px 12px 0 0; color: var(--accent); font-weight: bold; }
+        .divider { text-align: center; color: var(--gold); letter-spacing: 12px; margin: -10px 0 34px; user-select: none; }
+        .the-end { text-align: center; font-style: italic; color: var(--muted); margin: 10px 0 0; }
+
+        /* ===== EXTRA SECTIONS ===== */
+        .wide { width: min(980px, 100% - 40px); margin: 70px auto 0; }
+        .section-head { text-align: center; margin-bottom: 26px; }
+        .section-head .kicker { font-size: .76rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+        .section-head h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); margin: 6px 0 0; }
+        .characters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .char-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; text-align: center; transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .char-card:hover { transform: translateY(-5px); border-color: var(--maroon); box-shadow: 0 14px 28px rgba(0, 0, 0, .12); }
+        .char-avatar { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 12px; background: var(--maroon); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.3rem; font-weight: bold; }
+        .char-card h3 { font-family: var(--serif); margin: 0 0 6px; font-size: 1.05rem; }
+        .char-card p { margin: 0; font-size: .86rem; color: var(--muted); line-height: 1.55; }
+        .themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .theme-chip { font-size: .9rem; font-weight: 600; color: var(--accent); background: var(--maroon-soft); padding: 8px 18px; border-radius: 999px; }
+        .cta-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 32px 36px; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #801a24, #a8333f); }
+        .cta-banner h3 { font-family: var(--serif); margin: 0 0 4px; font-size: 1.45rem; }
+        .cta-banner p { margin: 0; color: #f1e0d6; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: .95rem; padding: 13px 28px; border-radius: 999px; transition: transform .2s, background .2s; }
+        .btn-light { background: #fff; color: #801a24; }
+        .btn-light:hover { transform: translateY(-2px); background: #fdf3ea; }
+        .next-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 28px; transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .next-link:hover { transform: translateY(-4px); border-color: var(--maroon); box-shadow: 0 14px 28px rgba(0, 0, 0, .12); }
+        .next-link small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+        .next-link strong { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+        .next-link .arrow { font-size: 1.6rem; color: var(--accent); }
+        .all-stories { text-align: center; margin-top: 18px; }
+        .all-stories a { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .all-stories a:hover { text-decoration: underline; }
+
+        /* ===== FRIENDLY REFRESH ===== */
+        .back-link { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: 7px 16px; border-radius: 999px; font-size: .92rem; transition: background .2s; }
+        .back-link:hover { background: rgba(255,255,255,.25); text-decoration: none; }
+        .tag { font-size: .8rem; padding: 6px 16px; }
+        .hero-en { margin: 12px 0 24px; max-width: 540px; color: #f8efdc; font-size: 1.05rem; line-height: 1.55; }
+        .hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: #3b2321; font-weight: 700; text-decoration: none; padding: 12px 26px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,.3); transition: transform .2s; }
+        .hero-cta:hover { transform: translateY(-2px); }
+
+        .glance { width: min(680px, 100% - 40px); margin: 32px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 24px 28px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
+        .glance .kicker { font-size: .76rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+        .glance h2 { font-family: var(--serif); font-size: 1.4rem; margin: 4px 0 4px; color: var(--ink); }
+        .glance > p { margin: 0 0 16px; color: var(--muted); font-size: .95rem; }
+        .glance-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .glance-item { background: var(--cream); border-radius: 16px; padding: 14px 16px; font-size: .9rem; color: var(--body); line-height: 1.5; }
+        .glance-item .ico { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .glance-item b { display: block; color: var(--ink); font-size: .95rem; }
+
+        .reader-bar { margin-top: 20px; }
+        .story-content { margin-top: 26px; line-height: 1.85; }
+        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
+        .chapter h2 { font-size: 1.4rem; }
+        .gist { display: none; margin-top: 16px; padding: 12px 16px; background: var(--maroon-soft); border-radius: 14px; font-family: var(--sans); font-size: .92rem; line-height: 1.55; color: var(--body); }
+        .gist::before { content: "In English: "; font-weight: 700; color: var(--accent); }
+        .show-gist .gist { display: block; }
+
+        .fact { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 18px; padding: 22px 26px; }
+        .fact-icon { font-size: 1.8rem; line-height: 1; }
+        .fact h3 { font-family: var(--serif); margin: 0 0 4px; font-size: 1.15rem; }
+        .fact p { margin: 0; color: var(--body); font-size: .95rem; line-height: 1.6; }
+        .gloss { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .gloss div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; text-align: center; }
+        .gloss dt { font-family: var(--serif); font-weight: bold; color: var(--accent); font-size: 1.05rem; }
+        .gloss dd { margin: 2px 0 0; font-size: .86rem; color: var(--muted); }
+        .gloss { margin: 0; }
+
+        @media (max-width: 1000px) { .gloss { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) {
+            .glance-grid { grid-template-columns: 1fr; }
+            .chapter { padding: 20px 20px 22px; }
+            .fact { flex-direction: column; }
         }
+        @media print { .glance, .gist { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
 
-        h1 {
-            color: #7a1c31; /* Mas madilim na maroon para sa titulo */
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+        /* ===== BACK TO TOP ===== */
+        #toTop { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--maroon); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2500; }
+        #toTop.show { opacity: 1; pointer-events: auto; }
+        #toTop:hover { transform: translateY(-3px); }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 80px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
+        footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        footer .links a { color: #d9c9ad; text-decoration: none; font-size: .9rem; }
+        footer .links a:hover { color: #fff; text-decoration: underline; }
+        footer p { margin: 0; font-size: .85rem; color: #b9a98c; }
+
+        .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+
+        /* ===== PROFILE DROPDOWN ===== */
+        .profile-icon { position: relative; width: 42px; height: 42px; cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+        .profile-icon:hover { border-color: var(--accent); }
+        #profileIconText { font-size: 1.15rem; line-height: 1; }
+        .status-dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: #a7a09a; border: 2px solid var(--paper); border-radius: 50%; }
+        .status-dot.online { background: #27ae60; }
+        .profile-dropdown { position: absolute; top: 54px; right: 0; background: var(--paper); width: 290px; box-shadow: 0 14px 36px rgba(0, 0, 0, .2); border-radius: 14px; border: 1px solid var(--line); display: none; z-index: 10000; text-align: left; font-family: var(--sans); cursor: default; }
+        .profile-dropdown::before { content: ""; position: absolute; top: -7px; right: 14px; width: 12px; height: 12px; background: var(--paper); border-top: 1px solid var(--line); border-left: 1px solid var(--line); transform: rotate(45deg); }
+        .profile-dropdown.show-menu { display: block; animation: dropIn .18s ease-out; }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .dropdown-header { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; }
+        .dropdown-avatar { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--maroon-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+        .dropdown-header .user-info { min-width: 0; }
+        .dropdown-header .user-title { font-size: .72rem; color: var(--muted); margin-bottom: 2px; font-weight: bold; }
+        .dropdown-header .user-email { font-size: .9rem; color: var(--ink); font-weight: bold; word-break: break-all; }
+        .dropdown-section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+        .dropdown-section-title { font-size: .72rem; font-weight: bold; color: var(--accent); margin-bottom: 6px; }
+        .activity-text { font-size: .85rem; color: var(--body); line-height: 1.45; }
+        .dropdown-footer { padding: 12px; background: var(--cream); border-radius: 0 0 14px 14px; }
+        .btn-action { width: 100%; border: 1.5px solid transparent; padding: 10px 12px; font-size: .9rem; font-weight: bold; cursor: pointer; border-radius: 25px; text-align: center; font-family: inherit; }
+        .btn-login-style { background: var(--maroon); color: #fff; }
+        .btn-login-style:hover { background: var(--maroon-dark); }
+        .btn-logout-style { background: transparent; color: var(--accent); border-color: var(--line); }
+        .btn-logout-style:hover { background: var(--maroon-soft); border-color: var(--accent); }
+        .score-row { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--body); padding: 3px 0; }
+        .score-row strong { color: var(--accent); white-space: nowrap; }
+
+        /* ===== TOAST ===== */
+        .toast-notification { position: fixed; top: 25px; right: -400px; background: var(--paper); color: var(--ink); padding: 14px 22px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); border-left: 5px solid var(--maroon); font-family: var(--sans); font-size: .9rem; font-weight: bold; z-index: 100001; transition: right .4s cubic-bezier(.175, .885, .32, 1.275); }
+        .toast-notification.toast-show { right: 25px; }
+
+        /* ===== AUTH MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(48, 28, 26, .6); backdrop-filter: blur(3px); display: none; justify-content: center; align-items: center; z-index: 99999; padding: 16px; }
+        .modal-card { background: var(--paper); padding: 0 36px 32px; width: 420px; max-width: 100%; max-height: 94vh; overflow-y: auto; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); position: relative; color: var(--ink); font-family: var(--sans); border-top: 5px solid var(--maroon); }
+        .modal-brand { text-align: center; padding: 26px 0 6px; }
+        .modal-brand .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: bold; color: var(--accent); }
+        .modal-brand .brand-tag { font-size: .72rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+        .modal-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+        .modal-close-btn:hover { background: var(--maroon-soft); color: var(--accent); }
+        .modal-card h2 { font-size: 1.45rem; margin: 18px 0 6px; color: var(--ink); text-align: center; font-family: var(--serif); }
+        .modal-subtitle { font-size: .88rem; color: var(--muted); margin: 0 0 22px; text-align: center; line-height: 1.5; }
+        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; position: relative; }
+        .modal-input-group label { font-size: .82rem; font-weight: bold; margin-bottom: 6px; }
+        .modal-input-group input { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: .95rem; outline: none; background: var(--cream); color: var(--ink); width: 100%; font-family: inherit; }
+        .modal-input-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(128, 26, 36, .15); }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 64px; }
+        .password-toggle-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: .82rem; color: var(--accent); font-weight: bold; padding: 6px 8px; font-family: inherit; }
+        .forgot-password-link { font-size: .82rem; color: var(--accent); text-decoration: none; align-self: flex-end; margin-top: 8px; font-weight: bold; }
+        .modal-btn-submit { width: 100%; padding: 13px; background: var(--maroon); color: #fff; border: none; border-radius: 25px; font-size: .98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit; }
+        .modal-btn-submit:hover { background: var(--maroon-dark); }
+        .modal-switch-text { text-align: center; margin: 22px 0 0; font-size: .88rem; color: var(--muted); }
+        .modal-switch-text a { color: var(--accent); text-decoration: none; font-weight: bold; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            header { flex-wrap: wrap; }
+            nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { white-space: nowrap; }
+            .characters { grid-template-columns: repeat(2, 1fr); }
         }
-
-        .meta-info {
-            font-style: italic;
-            color: #666;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #f7efe5;
-            padding-bottom: 15px;
+        @media (max-width: 600px) {
+            .story-hero { min-height: 380px; }
+            .reader-bar { border-radius: 20px; justify-content: center; }
+            .characters { grid-template-columns: 1fr; }
+            .cta-banner { padding: 26px 22px; }
+            .search-bar input, .search-bar input:focus { width: 160px; }
+            .modal-card { padding: 0 22px 26px; }
+            .profile-dropdown { width: 270px; }
         }
-
-        .story-image {
-            width: 100%;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 6px;
-            margin-bottom: 30px;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            body, #progress, .char-card, .next-link, .btn, #toTop { transition: none; }
+            .profile-dropdown.show-menu { animation: none; }
+            .toast-notification { transition: none; }
         }
-
-        .story-content p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eeeeee;
-            font-size: 0.9rem;
-            color: #777;
+        @media print {
+            header, .reader-bar, .wide, footer, #toTop, #progress { display: none; }
+            body { background: #fff; color: #000; }
+            .story-hero { min-height: 0; color: #000; background: none !important; }
+            .story-hero::before { display: none; }
+            .story-content { color: #000; }
         }
     </style>
 </head>
 <body>
+    <div id="progress" aria-hidden="true"></div>
 
-    <div class="container">
-        <!-- Button para bumalik sa listahan ng kwento -->
-        <a href="stories.html" class="back-link">← Bumalik sa mga Kwento</a>
 
-        <header>
+    <!-- ============ STORY HERO ============ -->
+    <section class="story-hero" role="img" aria-label="Biag ni Lam-ang">
+        <div class="hero-inner">
+            <a href="stories.html" class="back-link">&larr; Back to Stories</a>
+            <div class="tag-row">
+                <span class="tag gold">Epic</span>
+                <span class="tag">Ilocos Region</span>
+                <span class="tag" id="readTime">Short read</span>
+            </div>
             <h1>Biag ni Lam-ang</h1>
-            <div class="meta-info">Isang Epiko mula sa Rehiyon ng Ilocos</div>
-        </header>
+            <p class="subtitle">Isang Epiko mula sa Rehiyon ng Ilocos</p>
+            <p class="hero-en">A hero who could talk the moment he was born, and a love strong enough to bring him back from the sea.</p>
+            <a href="#storyText" class="hero-cta">Start reading &darr;</a>
+        </div>
+    </section>
 
-        <!-- Tinuturo nito ang dati mo nang imahe sa iyong images folder -->
-        <img src="images/lam-angs.png" alt="Biag ni Lam-ang" class="story-image">
+    <!-- ============ STORY AT A GLANCE ============ -->
+    <section class="glance" aria-label="Story at a glance">
+        <div class="kicker">Before you begin</div>
+        <h2>Story at a glance</h2>
+        <p>New to this epic? Here is the quick version.</p>
+        <div class="glance-grid">
+            <div class="glance-item"><span class="ico">&#128205;</span><b>Where</b>Nalbuan, in the Ilocos Region</div>
+            <div class="glance-item"><span class="ico">&#129464;</span><b>Hero</b>Lam-ang, a boy born with strength and a voice</div>
+            <div class="glance-item"><span class="ico">&#128161;</span><b>Big idea</b>Courage and loyalty can overcome even the deepest sea</div>
+        </div>
+    </section>
 
-        <article class="story-content">
-            <p>
-                Sa lambak ng Nalbuan, isinilang ang isang pambihirang sanggol na pinangalanang <strong>Lam-ang</strong>. 
-                Kakaiba si Lam-ang dahil sa sandali pa lamang ng kanyang pagsilang ay may kakayahan na siyang magsalita 
-                at siya na mismo ang pumili ng kanyang sariling pangalan.
-            </p>
-            <p>
-                Nang mawala ang kanyang amang si Don Juan upang makipaglaban sa mga Igorot, nagpasya ang bata pang si Lam-ang 
-                na hanapin ito. Sa tulong ng kanyang mahiwagang alagang manok at aso, natunton niya ang kuta ng mga kaaway. 
-                Doon ay natuklasan niya ang kalunos-lunos na sapilitang pagpatay sa kanyang ama. Dahil sa galit, 
-                mag-isa niyang tinalo ang buong pangkat ng mga Igorot gamit ang kanyang taglay na lakas at agimat.
-            </p>
-            <p>
-                Pagkatapos ng kanyang tagumpay, umibig si Lam-ang sa isang magandang dalaga na si <strong>Ines Kannoyan</strong>. 
-                Upang mapatunayan ang kanyang pag-ibig, nagdala si Lam-ang ng dalawang barkong puno ng ginto bilang dote para 
-                sa pamilya ni Ines. Sila ay ikinasal sa isang marangyang pagdiriwang.
-            </p>
-            <p>
-                Ngunit ayon sa tradisyon, kailangang sumisid si Lam-ang sa dagat upang manghuli ng isdang rarang. Sa kasamaang palad, 
-                siya ay kinain ng isang dambuhalang isda na tinatawag na Berkakan. 
-            </p>
-            <p>
-                Sa kabila ng trahedya, hindi sumuko si Ines. Sa tulong ng mahiwagang tandang at aso ni Lam-ang, ipinaahon nila 
-                ang mga buto nito mula sa ilalim ng dagat. May kakaibang kapangyarihan ang mga alagang hayop; nang tumilaok ang manok 
-                at kumahol ang aso, muling nabuo ang mga buto at milagrong nabuhay muli si Lam-ang. Mula noon, namuhay sila nang 
-                masaya at matahimik sa piling ng isa't isa.
-            </p>
-        </article>
-
-        <footer>
-            LokalZine | Filipino Literature for a Brighter Future
-        </footer>
+    <!-- ============ READER CONTROLS ============ -->
+    <div class="reader-bar" role="toolbar" aria-label="Reading options">
+        <div class="group">
+            <span>Text size</span>
+            <button type="button" id="sizeDown" aria-label="Smaller text">A&minus;</button>
+            <button type="button" id="sizeUp" aria-label="Larger text">A+</button>
+        </div>
+        <div class="group">
+            <span>Help</span>
+            <button type="button" id="gistBtn" aria-pressed="false">English hints</button>
+        </div>
+        <div class="group">
+            <span>Theme</span>
+            <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+            <button type="button" data-theme-btn="sepia" aria-pressed="false">Sepia</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+        </div>
     </div>
 
+    <!-- ============ STORY TEXT (Tagalog, unchanged) ============ -->
+    <article class="story-content" id="storyText" lang="tl">
+        <section class="chapter">
+            <h2><span class="num">1</span>Ang Pagsilang</h2>
+            <p>
+                Sa lambak ng Nalbuan, isinilang ang isang pambihirang sanggol na pinangalanang <strong>Lam-ang</strong>.
+                Kakaiba si Lam-ang dahil sa sandali pa lamang ng kanyang pagsilang ay may kakayahan na siyang magsalita
+                at siya na mismo ang pumili ng kanyang sariling pangalan.
+            </p>
+            <div class="gist">A baby is born in the Nalbuan valley, and he can already talk! He even chooses his own name.</div>
+        </section>
+
+        <section class="chapter">
+            <h2><span class="num">2</span>Ang Paghahanap sa Ama</h2>
+            <p>
+                Nang mawala ang kanyang amang si Don Juan upang makipaglaban sa mga Igorot, nagpasya ang bata pang si Lam-ang
+                na hanapin ito. Sa tulong ng kanyang mahiwagang alagang manok at aso, natunton niya ang kuta ng mga kaaway.
+                Doon ay natuklasan niya ang kalunos-lunos na sapilitang pagpatay sa kanyang ama. Dahil sa galit,
+                mag-isa niyang tinalo ang buong pangkat ng mga Igorot gamit ang kanyang taglay na lakas at agimat.
+            </p>
+            <div class="gist">His father, Don Juan, goes off to fight and does not return, so Lam-ang sets out to find him. With his magical rooster and dog he finds the enemy camp and defeats the whole group on his own.</div>
+        </section>
+
+        <section class="chapter">
+            <h2><span class="num">3</span>Si Ines Kannoyan</h2>
+            <p>
+                Pagkatapos ng kanyang tagumpay, umibig si Lam-ang sa isang magandang dalaga na si <strong>Ines Kannoyan</strong>.
+                Upang mapatunayan ang kanyang pag-ibig, nagdala si Lam-ang ng dalawang barkong puno ng ginto bilang dote para
+                sa pamilya ni Ines. Sila ay ikinasal sa isang marangyang pagdiriwang.
+            </p>
+            <div class="gist">Lam-ang falls in love with Ines Kannoyan and brings two ships of gold as a wedding gift. They are married in a grand celebration.</div>
+        </section>
+
+        <section class="chapter">
+            <h2><span class="num">4</span>Ang Berkakan</h2>
+            <p>
+                Ngunit ayon sa tradisyon, kailangang sumisid si Lam-ang sa dagat upang manghuli ng isdang rarang. Sa kasamaang palad,
+                siya ay kinain ng isang dambuhalang isda na tinatawag na Berkakan.
+            </p>
+            <div class="gist">Tradition says he must dive for a fish called rarang. Sadly, a giant fish called the Berkakan swallows him.</div>
+        </section>
+
+        <section class="chapter">
+            <h2><span class="num">5</span>Ang Muling Pagkabuhay</h2>
+            <p>
+                Sa kabila ng trahedya, hindi sumuko si Ines. Sa tulong ng mahiwagang tandang at aso ni Lam-ang, ipinaahon nila
+                ang mga buto nito mula sa ilalim ng dagat. May kakaibang kapangyarihan ang mga alagang hayop; nang tumilaok ang manok
+                at kumahol ang aso, muling nabuo ang mga buto at milagrong nabuhay muli si Lam-ang. Mula noon, namuhay sila nang
+                masaya at matahimik sa piling ng isa't isa.
+            </p>
+            <div class="gist">Ines does not give up. With the magical rooster and dog, they bring his bones up from the sea. The rooster crows, the dog barks, and Lam-ang comes back to life. They live happily ever after.</div>
+        </section>
+
+        <div class="divider" aria-hidden="true">&#10086; &#10086; &#10086;</div>
+        <p class="the-end">Wakas</p>
+    </article>
+
+    <!-- ============ CHARACTERS ============ -->
+    <section class="wide">
+        <div class="section-head">
+            <div class="kicker">Meet the Characters</div>
+            <h2>Sino-sino ang nasa kuwento?</h2>
+        </div>
+        <div class="characters" lang="tl">
+            <div class="char-card"><div class="char-avatar">L</div><h3>Lam-ang</h3><p>Ang bayaning isinilang na marunong nang magsalita at may taglay na lakas at agimat.</p></div>
+            <div class="char-card"><div class="char-avatar">I</div><h3>Ines Kannoyan</h3><p>Ang magandang dalagang iniibig ni Lam-ang, na hindi sumuko sa kabila ng trahedya.</p></div>
+            <div class="char-card"><div class="char-avatar">J</div><h3>Don Juan</h3><p>Ang ama ni Lam-ang na namatay sa pakikipaglaban sa mga Igorot.</p></div>
+            <div class="char-card"><div class="char-avatar">B</div><h3>Berkakan</h3><p>Ang dambuhalang isda na kumain kay Lam-ang sa ilalim ng dagat.</p></div>
+        </div>
+    </section>
+
+    <!-- ============ THEMES ============ -->
+    <section class="wide" style="margin-top: 54px;">
+        <div class="section-head">
+            <div class="kicker">Themes</div>
+            <h2>What this story teaches us</h2>
+        </div>
+        <div class="themes">
+            <span class="theme-chip">Courage</span>
+            <span class="theme-chip">Love</span>
+            <span class="theme-chip">Family</span>
+            <span class="theme-chip">Loyalty</span>
+            <span class="theme-chip">Perseverance</span>
+        </div>
+    </section>
+
+    <!-- ============ FUN FACT + WORD HELPER ============ -->
+    <section class="wide" style="margin-top: 54px;">
+        <div class="fact">
+            <div class="fact-icon">&#128161;</div>
+            <div>
+                <h3>Did you know?</h3>
+                <p>Biag ni Lam-ang is an Ilocano epic that was traditionally told by singers and chanters, and passed down by voice from generation to generation. What you just read is a short retelling; the full epic has many more adventures.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="wide" style="margin-top: 54px;">
+        <div class="section-head">
+            <div class="kicker">Word helper</div>
+            <h2>Words you may want to know</h2>
+        </div>
+        <dl class="gloss">
+            <div><dt>Epiko</dt><dd>epic</dd></div>
+            <div><dt>Agimat</dt><dd>magic charm</dd></div>
+            <div><dt>Dote</dt><dd>dowry, wedding gift</dd></div>
+            <div><dt>Kuta</dt><dd>fort, stronghold</dd></div>
+            <div><dt>Tandang</dt><dd>rooster</dd></div>
+            <div><dt>Sumisid</dt><dd>to dive</dd></div>
+            <div><dt>Sapilitan</dt><dd>forced</dd></div>
+            <div><dt>Wakas</dt><dd>the end</dd></div>
+        </dl>
+    </section>
+
+    <!-- ============ QUIZ CTA + NEXT STORY ============ -->
+    <section class="wide" style="margin-top: 54px;">
+        <div class="cta-banner">
+            <div>
+                <h3>You made it to the end! &#127881;</h3>
+                <p>Ready to see what stuck? Take a quick, friendly quiz and save your score.</p>
+            </div>
+            <a href="quizzes.html" class="btn btn-light">Take a Quiz &rarr;</a>
+        </div>
+    </section>
+
+    <section class="wide" style="margin-top: 22px;">
+        <a href="pagong-at-matsing.html" class="next-link">
+            <span><small>Next story</small><strong>Ang Pagong at ang Matsing</strong></span>
+            <span class="arrow">&rarr;</span>
+        </a>
+        <div class="all-stories"><a href="stories.html">Browse all stories</a></div>
+    </section>
+
+    <button id="toTop" aria-label="Back to top">&uarr;</button>
+
+    <footer>
+        <div class="container">
+            <div class="footer-brand">LokalZine</div>
+            <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var story = document.getElementById('storyText');
+
+            /* Estimated reading time from the actual word count (~180 wpm for Filipino prose) */
+            var words = Array.prototype.map.call(story.querySelectorAll('.chapter p'), function (p) { return p.textContent; }).join(' ').trim().split(/\s+/).length;
+            var mins = Math.max(1, Math.round(words / 180));
+            document.getElementById('readTime').textContent = mins + ' min read';
+
+            /* Reading progress bar + back-to-top */
+            var bar = document.getElementById('progress');
+            var toTop = document.getElementById('toTop');
+            function onScroll() {
+                var h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+                toTop.classList.toggle('show', window.scrollY > 500);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+            /* Theme buttons (saved in this browser only) */
+            var themeBtns = document.querySelectorAll('[data-theme-btn]');
+            function setTheme(name) {
+                root.setAttribute('data-theme', name);
+                themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === name)); });
+                try { localStorage.setItem('lz-theme', name); } catch (e) {}
+            }
+            themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-btn')); }); });
+            setTheme(root.getAttribute('data-theme') || 'light');
+
+            /* Text size (saved in this browser only) */
+            var size = 1.15;
+            try { var s = parseFloat(localStorage.getItem('lz-size')); if (s >= 0.95 && s <= 1.65) size = s; } catch (e) {}
+            function applySize() {
+                root.style.setProperty('--read-size', size + 'rem');
+                try { localStorage.setItem('lz-size', String(size)); } catch (e) {}
+            }
+            applySize();
+            document.getElementById('sizeUp').addEventListener('click', function () { size = Math.min(1.65, +(size + 0.1).toFixed(2)); applySize(); });
+            document.getElementById('sizeDown').addEventListener('click', function () { size = Math.max(0.95, +(size - 0.1).toFixed(2)); applySize(); });
+
+            /* English hints toggle (saved in this browser only) */
+            var gistBtn = document.getElementById('gistBtn');
+            function setGist(on) {
+                story.classList.toggle('show-gist', on);
+                gistBtn.setAttribute('aria-pressed', String(on));
+                try { localStorage.setItem('lz-gist', on ? '1' : '0'); } catch (e) {}
+            }
+            var gistOn = false;
+            try { gistOn = localStorage.getItem('lz-gist') === '1'; } catch (e) {}
+            setGist(gistOn);
+            gistBtn.addEventListener('click', function () { setGist(!story.classList.contains('show-gist')); });
+
+        })();
+    </script>
 </body>
 </html>
