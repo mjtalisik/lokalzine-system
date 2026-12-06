@@ -1,134 +1,149 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="tl" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre la Indolencia de los Filipinos - LokalZine</title>
-    <style>
-        body {
-            font-family: 'Georgia', 'Times New Roman', Times, serif; /* Pormal na font */
-            background-color: #f7efe5; /* Cream background */
-            color: #2b2b2b;
-            margin: 0;
-            padding: 0;
-            line-height: 1.8;
-        }
-
-        .container {
-            max-width: 750px;
-            margin: 50px auto;
-            background: #ffffff;
-            padding: 50px;
-            border-radius: 4px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            position: relative;
-
-            /* Pormal na Double Border Frame sa Gilid */
-            border: 1px solid #7a1c31; 
-            outline: 3px double #7a1c31; 
-            outline-offset: -12px; 
-        }
-
-        .back-link {
-            display: inline-block;
-            color: #a63a50;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: bold;
-            margin-bottom: 25px;
-            font-family: 'Segoe UI', sans-serif;
-            transition: color 0.2s ease;
-        }
-
-        .back-link:hover {
-            color: #7a1c31;
-            text-decoration: underline;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        h1 {
-            color: #7a1c31;
-            font-size: 2.4rem;
-            margin: 0 0 10px 0;
-            font-weight: normal;
-            letter-spacing: 1px;
-            line-height: 1.3;
-        }
-
-        .meta-info {
-            font-style: italic;
-            color: #555555;
-            font-size: 1.05rem;
-            display: inline-block;
-            padding-bottom: 10px;
-            position: relative;
-        }
-
-        .meta-info::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 25%;
-            width: 50%;
-            height: 1px;
-            background-color: #7a1c31;
-        }
-
-        .essay-content {
-            font-size: 1.15rem;
-            color: #222222;
-            margin-top: 30px;
-        }
-
-        .essay-content p {
-            margin-bottom: 25px;
-            text-align: justify; /* Pormal na naka-justify o pantay ang magkabilang gilid */
-            text-indent: 50px; /* Pasok o tab ng unang linya sa talata */
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            padding-top: 20px;
-            font-size: 0.85rem;
-            color: #777777;
-            font-family: 'Segoe UI', sans-serif;
-            letter-spacing: 1px;
-            border-top: 1px solid #eeeeee;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre la Indolencia de los Filipinos - LokalZine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7a1c31;--gold:#c9a24a;--bg:#f4efe6;--paper:#fffdf9;--ink:#25201f;--muted:#7a6e6a;--line:#e3d8c6;--accent:#7a1c31;--soft:#f3e6e3;
+--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Figtree','Segoe UI',system-ui,sans-serif;--size:1.22rem}
+[data-theme=sepia]{--bg:#e8dcc3;--paper:#f6ecd6;--ink:#3b2f22;--muted:#7d6b52;--line:#d6c5a2;--soft:#ecdcb8}
+[data-theme=dark]{--bg:#140f11;--paper:#211a1c;--ink:#efe4dc;--muted:#a9979a;--line:#3a2d31;--accent:#e8a9b5;--soft:#2c2326}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.5rem;font-weight:500;color:var(--accent);text-decoration:none}
+.back{font-family:var(--sans);font-size:.92rem;font-weight:500;text-decoration:none;color:var(--accent);padding:8px 16px;border:1px solid var(--line);border-radius:999px;transition:background .2s}
+.back:hover{background:var(--soft)}
+.head{position:relative;max-width:1120px;margin:0 auto;padding:30px 24px 48px;overflow:hidden}
+.head::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.28),transparent 68%);pointer-events:none}
+.head-in{position:relative;z-index:1;max-width:840px;padding-left:28px;border-left:6px solid var(--maroon)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.tag{background:var(--maroon);color:#fff;padding:5px 14px;border-radius:999px;font-weight:500}
+.head h1{font-weight:500;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.02em;margin:18px 0 14px}
+.sub{font-style:italic;font-size:1.3rem;color:var(--muted);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}
+.rail{position:sticky;top:24px;align-self:start;font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.rail h4{margin:0 0 10px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.track{height:90px;width:6px;border-radius:6px;background:var(--line);overflow:hidden;flex:none}
+.fill{width:100%;height:0;background:var(--maroon);border-radius:6px}
+.pct{font-size:1.5rem;font-weight:600;color:var(--accent)}
+.outline{list-style:none;margin:0 0 24px;padding:0;border-left:2px solid var(--line)}
+.outline a{display:block;text-decoration:none;padding:7px 0 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);transition:color .2s,border-color .2s}
+.outline a:hover{color:var(--ink)}
+.outline a.on{color:var(--accent);border-left-color:var(--maroon);font-weight:600}
+.row{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.rail button{font:inherit;font-weight:600;min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--accent);cursor:pointer;transition:background .2s}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-pressed=true]{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(26px,6vw,64px);transition:background .3s;min-width:0}
+.brief{background:var(--soft);border-left:4px solid var(--gold);padding:18px 22px;border-radius:0 8px 8px 0;margin:0 0 36px;font-family:var(--sans);font-size:.98rem;line-height:1.65}
+.brief b{display:block;margin-bottom:4px;color:var(--accent)}
+.tl{display:grid;margin:0 0 48px;padding:0;list-style:none;font-family:var(--sans);position:relative}
+.tl::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:13px;height:2px;background:var(--line)}
+.tl li{position:relative;text-align:center;padding:0 6px;font-size:.88rem;line-height:1.35}
+.tl li::before{content:"";display:block;width:14px;height:14px;margin:7px auto 12px;border-radius:50%;background:var(--paper);border:3px solid var(--maroon);position:relative}
+.tl li:last-child::before{background:var(--gold);border-color:var(--gold)}
+.tl b{display:block;color:var(--ink)}.tl span{color:var(--muted);font-size:.8rem}
+.cards{display:grid;gap:12px;margin:0 0 48px;font-family:var(--sans)}
+.cards-t{grid-column:1/-1;margin:0;font-weight:600;color:var(--accent);font-size:.9rem}
+.body{font-size:var(--size);line-height:1.9;max-width:680px}
+.sec{scroll-margin-top:24px}
+.lab{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--gold);margin:0 0 8px}
+.body p{margin:0 0 1.5em;hyphens:auto}
+.sec:first-of-type .lab+p::first-letter{float:left;font-size:4em;line-height:.8;padding:.06em .1em 0 0;color:var(--accent);font-weight:500}
+.pull{margin:2.2em 0;padding:6px 0 6px 26px;border-left:3px solid var(--maroon);font-size:1.6em;line-height:1.35;font-style:italic;color:var(--accent)}
+.note{font-family:var(--sans);font-size:.88rem;color:var(--muted);font-style:italic;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.terms{margin-top:44px;font-family:var(--sans)}
+.terms h2,.reflect h2{margin:0 0 14px;font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--accent)}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.term{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.term b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--accent);margin-bottom:2px}
+.term span{font-size:.9rem;color:var(--muted);line-height:1.5}
+.reflect{margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:12px;font-family:var(--sans)}
+.reflect p.l{margin:-6px 0 14px;color:var(--muted);font-size:.92rem}
+.reflect ol{margin:0;padding-left:20px;line-height:1.7;font-size:1rem}.reflect li{margin-bottom:8px}
+.end{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-family:var(--sans)}
+.end span{color:var(--muted);font-size:.88rem}
+.end a{font-weight:600;color:#fff;background:var(--maroon);padding:12px 24px;border-radius:999px;text-decoration:none;transition:opacity .2s}.end a:hover{opacity:.88}
+footer{text-align:center;font-family:var(--sans);font-size:.85rem;color:var(--muted);padding:12px 24px 48px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:16px}
+  .rail{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .rail h4,.outline,.pct{display:none}.prog{margin:0;flex:1 0 100%}.track{height:6px;width:100%}.fill{height:100%;width:0}
+  .row{margin:0}.head-in{padding-left:18px}
+  .tgrid{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(2,1fr)!important;row-gap:18px}.tl::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.rail,.reflect,.end{display:none}.wrap{display:block}.article{border:0}}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <!-- Button para bumalik sa listahan ng mga sanaysay -->
-        <a href="essays.html" class="back-link">← Bumalik sa mga Sanaysay</a>
-
-        <header>
-            <h1>Sobre la Indolencia de los Filipinos</h1>
-            <div class="meta-info">Isang Sanaysay ni Dr. Jose Rizal hinggil sa Katamaran ng mga Pilipino</div>
-        </header>
-
-        <article class="essay-content">
-            <p>
-                Ang sanaysay na "Sobre la Indolencia de los Filipinos" ay isinulat ni Dr. Jose Rizal upang suriin at pabulaanan ang maling paratang ng mga mananakop na Espanyol na ang mga Pilipino ay likas na katutubong tamad. Ayon kay Rizal, mayroong malalim na panlipunan at pampolitikang dahilan kung bakit tila nawalan ng sigla sa paggawa ang mga Pilipino noong panahon ng kolonyalismo.
-            </p>
-            <p>
-                Ipinaliwanag ni Rizal na bago pa man dumating ang mga Espanyol, ang mga Pilipino ay aktibo na sa pakikipagkalakalan, pagsasaka, at pagmamanupaktura. Ang tila "katamaran" na naobserbahan sa ilalim ng pamumunong Espanyol ay bunga ng iba't ibang salik tulad ng sapilitang paggawa (polo y servicio), mabibigat na buwis, talamak na korapsyon, at kawalan ng proteksyon sa mga ari-arian at ani ng mga magsasaka mula sa mga tulisan.
-            </p>
-            <p>
-                Bukod dito, binigyang-diin din niya ang kakulangan sa pambansang edukasyon at ang kawalan ng kalayaan na siyang pumapatay sa motibasyon ng mga mamamayan na magsumikap. Sa huli, naniniwala si Rizal na ang tunay na solusyon upang mapuksa ang suliraning ito ay ang pagbibigay ng wastong edukasyon at kalayaan sa mga Pilipino upang muling mag-alab ang kanilang sipag at pagmamahal sa bayan.
-            </p>
-        </article>
-
-        <footer>
-            LokalZine | Filipino Literature for a Brighter Future
-        </footer>
-    </div>
-
+<header class="top"><a class="brand" href="index.html">LokalZine</a><a class="back" href="essays.html">← All essays</a></header>
+<section class="head"><div class="head-in">
+<div class="meta"><span class="tag">Historical defense</span><span>Essay</span><span>·</span><span id="rt">3 min read</span></div>
+<h1>Sobre la Indolencia de los Filipinos</h1>
+<p class="sub">Isang Sanaysay ni Dr. Jose Rizal hinggil sa Katamaran ng mga Pilipino</p>
+</div></section>
+<div class="wrap">
+<aside class="rail" aria-label="Reading tools">
+<h4>Progress</h4>
+<div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct">0%</div></div>
+<h4>In this essay</h4>
+<ul class="outline" id="outline"><li><a href="#s1" class=on>Ang paratang</a></li><li><a href="#s2">Ang mga dahilan</a></li><li><a href="#s3">Ang lunas</a></li><li><a href="#terms">Key terms</a></li></ul>
+<h4>Text size</h4>
+<div class="row"><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></div>
+<h4>Page color</h4>
+<div class="row" role="group" aria-label="Page color"><button data-t="light" aria-pressed="true">Light</button><button data-t="sepia" aria-pressed="false">Sepia</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+</aside>
+<main class="article" id="article">
+<div class="brief"><b>In brief</b>Rizal answers the Spanish claim that Filipinos are naturally lazy. He says the apparent laziness came from forced labor, heavy taxes, corruption and a lack of freedom and education, and that proper education and liberty would bring back the people's diligence.</div>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><p class="cards-t">Mga salik na binanggit ni Rizal</p><div class="term"><b>Sapilitang paggawa</b><span>Polo y servicio</span></div><div class="term"><b>Mabibigat na buwis</b></div><div class="term"><b>Talamak na korapsyon</b></div><div class="term"><b>Kawalan ng proteksyon</b><span>Sa ari-arian at ani ng magsasaka</span></div></div>
+<div class="body">
+<section class="sec" id="s1"><p class="lab">Ang paratang</p>
+<p>Ang sanaysay na "Sobre la Indolencia de los Filipinos" ay isinulat ni Dr. Jose Rizal upang suriin at pabulaanan ang maling paratang ng mga mananakop na Espanyol na ang mga Pilipino ay likas na katutubong tamad. Ayon kay Rizal, mayroong malalim na panlipunan at pampolitikang dahilan kung bakit tila nawalan ng sigla sa paggawa ang mga Pilipino noong panahon ng kolonyalismo.</p></section>
+<section class="sec" id="s2"><p class="lab">Ang mga dahilan</p>
+<p>Ipinaliwanag ni Rizal na bago pa man dumating ang mga Espanyol, ang mga Pilipino ay aktibo na sa pakikipagkalakalan, pagsasaka, at pagmamanupaktura. Ang tila "katamaran" na naobserbahan sa ilalim ng pamumunong Espanyol ay bunga ng iba't ibang salik tulad ng sapilitang paggawa (polo y servicio), mabibigat na buwis, talamak na korapsyon, at kawalan ng proteksyon sa mga ari-arian at ani ng mga magsasaka mula sa mga tulisan.</p></section>
+<blockquote class="pull">Ipinaliwanag ni Rizal na bago pa man dumating ang mga Espanyol, ang mga Pilipino ay aktibo na sa pakikipagkalakalan, pagsasaka, at pagmamanupaktura.</blockquote>
+<section class="sec" id="s3"><p class="lab">Ang lunas</p>
+<p>Bukod dito, binigyang-diin din niya ang kakulangan sa pambansang edukasyon at ang kawalan ng kalayaan na siyang pumapatay sa motibasyon ng mga mamamayan na magsumikap. Sa huli, naniniwala si Rizal na ang tunay na solusyon upang mapuksa ang suliraning ito ay ang pagbibigay ng wastong edukasyon at kalayaan sa mga Pilipino upang muling mag-alab ang kanilang sipag at pagmamahal sa bayan.</p></section>
+</div>
+<section class="terms" id="terms"><h2>Key terms</h2><div class="tgrid"><div class="term"><b>Indolencia</b><span>Spanish for laziness. The label Rizal argues against.</span></div><div class="term"><b>Polo y servicio</b><span>Forced labor required of Filipino men under Spanish rule.</span></div><div class="term"><b>Kolonyalismo</b><span>Rule of one country over another land and its people.</span></div><div class="term"><b>Korapsyon</b><span>Dishonest use of power for personal gain.</span></div></div></section>
+<section class="reflect"><h2>Reflect</h2><p class="l">Think about these as you finish reading.</p><ol><li>What evidence does Rizal give that Filipinos were hardworking before the Spanish came?</li><li>Which causes of the so-called laziness still matter in work and school today?</li><li>Why does Rizal think education and freedom are the real solution?</li></ol></section>
+<div class="end"><span>Part of the LokalZine essay collection</span><a href="essays.html">Read more essays</a></div>
+</main>
+</div>
+<footer>LokalZine · Filipino Literature for a Brighter Future</footer>
+<script>
+(function(){
+  var root=document.documentElement,art=document.getElementById('article'),fill=document.getElementById('fill'),pct=document.getElementById('pct');
+  var links=[].slice.call(document.querySelectorAll('#outline a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function upd(){
+    var m=innerWidth<=860,r=art.getBoundingClientRect(),total=r.height-innerHeight*.6;
+    var done=Math.min(Math.max(-r.top+innerHeight*.3,0),total),p=total>0?Math.round(done/total*100):0;
+    if(m){fill.style.width=p+'%';fill.style.height='100%'}else{fill.style.height=p+'%';fill.style.width='100%'}
+    pct.textContent=p+'%';
+    var cur=0;ids.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  var words=document.querySelector('.body').innerText.trim().split(/\s+/).length;
+  document.getElementById('rt').textContent=Math.max(1,Math.ceil(words/180))+' min read';
+  var size=1.22;function set(v){size=Math.min(1.7,Math.max(1,v));root.style.setProperty('--size',size+'rem')}
+  document.getElementById('larger').onclick=function(){set(size+.08)};
+  document.getElementById('smaller').onclick=function(){set(size-.08)};
+  var bs=document.querySelectorAll('[data-t]');
+  function theme(t){root.setAttribute('data-theme',t);bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});try{localStorage.setItem('lz-theme',t)}catch(e){}}
+  bs.forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
+  try{var s=localStorage.getItem('lz-theme');if(s)theme(s)}catch(e){}
+})();
+</script>
 </body>
 </html>
