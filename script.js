@@ -135,8 +135,11 @@ function showRecentActivity(recentBox, email) {
     try { activity = JSON.parse(localStorage.getItem(activityKey(email))); } catch (err) { activity = null; }
 
     if (activity && activity.game && activity.time) {
-        recentBox.innerHTML = "📝 " + escapeHtml(activity.verb || 'Played') + " <strong>" + escapeHtml(activity.game) + "</strong><br>" +
-            "<small style='color: #8c7674;'>" + timeAgo(activity.time) + "</small>";
+        const verb = activity.verb || 'Played';
+        recentBox.innerHTML =
+            '<div class="act-item"><span class="act-ico" aria-hidden="true">' + (verb === 'Read' ? '📖' : '🎮') + '</span>' +
+            '<div class="act-txt">' + escapeHtml(verb) + ' <strong>' + escapeHtml(activity.game) + '</strong>' +
+            '<small>' + timeAgo(activity.time) + '</small></div></div>';
     } else {
         recentBox.textContent = "No activities recorded yet.";
     }
@@ -310,12 +313,14 @@ async function showMyScores() {
     section.style.display = 'block';
 
     if (mine.length === 0) {
-        box.textContent = 'Play a quiz to set your first score.';
+        box.innerHTML = '<div class="sc-empty">No scores yet today.<br><a href="quizzes.html">Play a quiz &rarr;</a></div>';
         return;
     }
-    box.innerHTML = mine.map(s =>
-        '<div class="score-row"><span>' + escapeHtml(s.game) + '</span><strong>' + s.score + ' / ' + s.max + '</strong></div>'
-    ).join('');
+    box.innerHTML = mine.map(s => {
+        const pct = s.max ? Math.max(0, Math.min(100, Math.round(s.score / s.max * 100))) : 0;
+        return '<div class="sc-item"><div class="sc-top"><span>' + escapeHtml(s.game) + '</span><strong>' + s.score + ' / ' + s.max + '</strong></div>' +
+               '<div class="sc-bar"><i style="width:' + pct + '%"></i></div></div>';
+    }).join('');
 }
 
 function hideMyScores() {
