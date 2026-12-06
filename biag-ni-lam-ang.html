@@ -82,7 +82,7 @@
         .chapter p { margin: 0; }
         .chapter strong { color: var(--ink); }
         /* Drop cap on the very first paragraph */
-        .chapter:first-child p::first-letter { float: left; font-size: 4.2em; line-height: .85; padding: 6px 12px 0 0; color: var(--accent); font-weight: bold; }
+        .chapter:first-child p:first-of-type::first-letter { float: left; font-size: 4.2em; line-height: .85; padding: 6px 12px 0 0; color: var(--accent); font-weight: bold; }
         .divider { text-align: center; color: var(--gold); letter-spacing: 12px; margin: -10px 0 34px; user-select: none; }
         .the-end { text-align: center; font-style: italic; color: var(--muted); margin: 10px 0 0; }
 
@@ -133,11 +133,22 @@
 
         .reader-bar { margin-top: 20px; }
         .story-content { margin-top: 26px; line-height: 1.85; }
-        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
-        .chapter h2 { font-size: 1.4rem; }
+        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); scroll-margin-top: 90px; }
+        .chapter h2 { font-size: 1.4rem; line-height: 1.3; }
+        /* Longer chapters now have more than one paragraph */
+        .chapter p + p { margin-top: 1.1em; }
         .gist { display: none; margin-top: 16px; padding: 12px 16px; background: var(--maroon-soft); border-radius: 14px; font-family: var(--sans); font-size: .92rem; line-height: 1.55; color: var(--body); }
         .gist::before { content: "In English: "; font-weight: 700; color: var(--accent); }
         .show-gist .gist { display: block; }
+
+        /* ===== CHAPTER LIST (jump links for the longer read) ===== */
+        .toc { width: min(720px, 100% - 40px); margin: 16px auto 0; text-align: center; }
+        .toc-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .toc-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .toc-list a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: .82rem; font-weight: 600; color: var(--accent); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px 5px 6px; transition: background .2s, border-color .2s; }
+        .toc-list a:hover { background: var(--maroon-soft); border-color: var(--accent); }
+        .toc-list .n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--maroon-soft); font-size: .72rem; font-weight: 700; }
+        .toc-list a:hover .n { background: var(--paper); }
 
         .fact { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 18px; padding: 22px 26px; }
         .fact-icon { font-size: 1.8rem; line-height: 1; }
@@ -155,7 +166,7 @@
             .chapter { padding: 20px 20px 22px; }
             .fact { flex-direction: column; }
         }
-        @media print { .glance, .gist { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
+        @media print { .glance, .gist, .toc { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
 
         /* ===== BACK TO TOP ===== */
         #toTop { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--maroon); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2500; }
@@ -310,57 +321,322 @@
         </div>
     </div>
 
-    <!-- ============ STORY TEXT (Tagalog, unchanged) ============ -->
+    <!-- ============ CHAPTER LIST ============ -->
+    <nav class="toc" aria-label="Chapters">
+        <span class="toc-label">Jump to a chapter</span>
+        <div class="toc-list" lang="tl">
+            <a href="#ch1"><span class="n">1</span>Ang Mag-asawa sa Nalbuan</a>
+            <a href="#ch2"><span class="n">2</span>Ang Pagsilang ni Lam-ang</a>
+            <a href="#ch3"><span class="n">3</span>Ang Panaginip</a>
+            <a href="#ch4"><span class="n">4</span>Ang Daan sa Kabundukan</a>
+            <a href="#ch5"><span class="n">5</span>Ang Kuta ng mga Igorot</a>
+            <a href="#ch6"><span class="n">6</span>Ang Pag-uwi at ang Ilog</a>
+            <a href="#ch7"><span class="n">7</span>Ang Panaginip kay Ines</a>
+            <a href="#ch8"><span class="n">8</span>Ang Paglalakbay</a>
+            <a href="#ch9"><span class="n">9</span>Si Sumarang</a>
+            <a href="#ch10"><span class="n">10</span>Ang Dote at ang Kasal</a>
+            <a href="#ch11"><span class="n">11</span>Ang Berkakan</a>
+            <a href="#ch12"><span class="n">12</span>Ang Muling Pagkabuhay</a>
+        </div>
+    </nav>
+
+    <!-- ============ STORY TEXT (Tagalog, full retelling) ============ -->
     <article class="story-content" id="storyText" lang="tl">
-        <section class="chapter">
-            <h2><span class="num">1</span>Ang Pagsilang</h2>
+        <section class="chapter" id="ch1">
+            <h2><span class="num">1</span>Ang Mag-asawa sa Nalbuan</h2>
             <p>
-                Sa lambak ng Nalbuan, isinilang ang isang pambihirang sanggol na pinangalanang <strong>Lam-ang</strong>.
-                Kakaiba si Lam-ang dahil sa sandali pa lamang ng kanyang pagsilang ay may kakayahan na siyang magsalita
-                at siya na mismo ang pumili ng kanyang sariling pangalan.
+                Noong unang panahon, sa isang payapang lambak ng Nalbuan sa Ilocos, nakatira ang mag-asawang
+                <strong>Don Juan Panganiban</strong> at <strong>Namongan</strong>. Kilala si Don Juan sa buong pook bilang isang
+                matapang at marangal na lalaki, at mahal siya ng kanyang mga kababayan dahil sa kanyang kabutihan. Si Namongan naman
+                ay mapagmahal na asawa na nag-aalaga sa kanilang tahanan, at sa bawat umaga ay naghahanda siya ng pagkain at
+                nagbubukas ng bintana upang salubungin ang sikat ng araw.
             </p>
-            <div class="gist">A baby is born in the Nalbuan valley, and he can already talk! He even chooses his own name.</div>
+            <p>
+                Isang araw, nalaman ni Namongan na magkakaanak na sila. Tuwang-tuwa si Don Juan sa balita, at agad niya itong
+                ibinalita sa mga kaibigan at kamag-anak. Ngunit sa mismong mga araw ding iyon, dumating ang masamang balita mula sa
+                kabundukan: muling nagkakagulo ang mga Igorot, at nanganganib ang mga nayon sa paligid.
+            </p>
+            <p>
+                Hindi mapalagay si Don Juan. Bilang kilalang tao sa kanilang pook, pakiramdam niya ay tungkulin niyang
+                makipaglaban upang ipagtanggol ang mga kababayan. Nang malaman ito ni Namongan, nagmakaawa siya sa asawa na huwag
+                munang umalis, dahil malapit na siyang manganak. Ngunit mabigat ang tungkuling nakaatang sa balikat ni Don Juan.
+                Niyakap niya ang kanyang asawa, nangako na babalik agad, at saka umalis papunta sa kabundukan.
+            </p>
+            <p>
+                Araw-araw, tumatayo si Namongan sa tabi ng bintana at nakatanaw sa daan. Lumipas ang mga linggo at buwan, ngunit
+                walang Don Juan na bumalik, at wala ring balitang dumating.
+            </p>
+            <div class="gist">Don Juan and Namongan live happily in the Nalbuan valley. When Namongan learns she is expecting a child, trouble with the Igorots breaks out in the mountains. Don Juan goes to fight, promising to return, but weeks and months pass with no news.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">2</span>Ang Paghahanap sa Ama</h2>
+        <section class="chapter" id="ch2">
+            <h2><span class="num">2</span>Ang Pagsilang ni Lam-ang</h2>
             <p>
-                Nang mawala ang kanyang amang si Don Juan upang makipaglaban sa mga Igorot, nagpasya ang bata pang si Lam-ang
-                na hanapin ito. Sa tulong ng kanyang mahiwagang alagang manok at aso, natunton niya ang kuta ng mga kaaway.
-                Doon ay natuklasan niya ang kalunos-lunos na sapilitang pagpatay sa kanyang ama. Dahil sa galit,
-                mag-isa niyang tinalo ang buong pangkat ng mga Igorot gamit ang kanyang taglay na lakas at agimat.
+                Nang dumating ang takdang araw, isinilang ni Namongan ang isang sanggol na lalaki. Ngunit hindi ito ordinaryong
+                sanggol. Sa sandali pa lamang ng kanyang pagsilang, dumilat siya at nagsalita nang malinaw, na parang matanda.
+                Nagulat at nanginig sa takot ang mga kasamang kababaihan. Ang ilan ay napaatras, at ang iba ay napapikit na lamang
+                sa pagkamangha.
             </p>
-            <div class="gist">His father, Don Juan, goes off to fight and does not return, so Lam-ang sets out to find him. With his magical rooster and dog he finds the enemy camp and defeats the whole group on his own.</div>
+            <p>
+                Sinabi ng sanggol na siya na ang pipili ng kanyang pangalan, at pinangalanan niya ang sarili na
+                <strong>Lam-ang</strong>. Pinili rin niya ang kanyang magiging ninong at ninang, na para bang matagal na niya
+                itong pinag-isipan. Nang matapos siya, lumingon siya sa kanyang ina at itinanong kung nasaan ang kanyang ama.
+            </p>
+            <p>
+                Nahirapang sumagot si Namongan. Sa huli, sinabi niya na umalis si Don Juan upang makipaglaban sa mga Igorot at hindi
+                na bumalik. Hindi na muling nagtanong ang sanggol, ngunit nakita ng ina ang kakaibang pagtitig sa kanyang mga
+                mata, isang tingin na hindi pang-sanggol.
+            </p>
+            <p>
+                Mabilis lumaki si Lam-ang, mas mabilis pa kaysa sa inaasahan ng sinuman. Sa loob lamang ng siyam na buwan, malaki at
+                matipuno na siya, at kayang-kaya niyang buhatin ang mga bagay na hindi kayang buhatin ng ibang bata. Humanga at
+                natakot din sa kanya ang mga taga-Nalbuan. Palagi siyang kasama ng kanyang mahiwagang tandang at aso, na hindi
+                humihiwalay sa kanya saan man siya magpunta.
+            </p>
+            <div class="gist">Namongan gives birth to a baby who opens his eyes and speaks right away. He names himself Lam-ang, picks his own godparents, and asks where his father is. By nine months old he is big and strong, always with his magical rooster and dog.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">3</span>Si Ines Kannoyan</h2>
+        <section class="chapter" id="ch3">
+            <h2><span class="num">3</span>Ang Panaginip</h2>
             <p>
-                Pagkatapos ng kanyang tagumpay, umibig si Lam-ang sa isang magandang dalaga na si <strong>Ines Kannoyan</strong>.
-                Upang mapatunayan ang kanyang pag-ibig, nagdala si Lam-ang ng dalawang barkong puno ng ginto bilang dote para
-                sa pamilya ni Ines. Sila ay ikinasal sa isang marangyang pagdiriwang.
+                Isang gabi, habang natutulog si Lam-ang, nanaginip siya ng isang nakakakilabot na tagpo. Nakita niya ang kanyang ama
+                sa kabundukan, napapaligiran ng mga mandirigmang Igorot, at wala itong kalaban-laban. Naririnig niya ang tinig ni
+                Don Juan na tumatawag sa kanya, ngunit hindi niya ito maabot. Biglang nagising si Lam-ang, basang-basa ng pawis ang
+                kanyang katawan at mabilis ang tibok ng kanyang puso.
             </p>
-            <div class="gist">Lam-ang falls in love with Ines Kannoyan and brings two ships of gold as a wedding gift. They are married in a grand celebration.</div>
+            <p>
+                Kinabukasan, sinabi niya sa kanyang ina na hahanapin niya ang kanyang ama. Napaiyak si Namongan. &ldquo;Anak, ikaw na
+                lamang ang natitira sa akin,&rdquo; wika niya. &ldquo;Paano kung pati ikaw ay hindi na bumalik?&rdquo; Ngunit mahinahon
+                at matatag ang sagot ni Lam-ang: &ldquo;Ina, kung hindi ako pupunta, sino ang makatutuklas ng nangyari sa aking ama?
+                Hindi ako makakatulog nang payapa hangga't hindi ko alam ang katotohanan.&rdquo;
+            </p>
+            <p>
+                Nang makita ni Namongan na hindi na mababago ang pasya ng anak, napilitan siyang pumayag. Isinabit niya sa leeg ni
+                Lam-ang ang isang agimat at binasbasan ito. Ipinagbilin niyang mag-ingat sa bawat hakbang. Mahigpit siyang niyakap ni
+                Lam-ang, at sa unang pagkakataon ay lumuha rin ang batang bayani.
+            </p>
+            <div class="gist">Lam-ang dreams that his father is in danger in the mountains. He tells his mother he must find him. She begs him to stay, but when she sees his mind is made up, she hangs a magic charm around his neck and blesses him.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">4</span>Ang Berkakan</h2>
+        <section class="chapter" id="ch4">
+            <h2><span class="num">4</span>Ang Daan sa Kabundukan</h2>
             <p>
-                Ngunit ayon sa tradisyon, kailangang sumisid si Lam-ang sa dagat upang manghuli ng isdang rarang. Sa kasamaang palad,
-                siya ay kinain ng isang dambuhalang isda na tinatawag na Berkakan.
+                Maaga pa, bago sumikat ang araw, nang magsimulang maglakad si Lam-ang. Kasama niya ang kanyang tapat na tandang at
+                aso, na parang mga kaibigang higit pa sa mga hayop. Lumabas sila sa lambak, tumawid sa mga palayan, at tinahak ang
+                mahaba at paliku-likong landas na paakyat sa kabundukan.
             </p>
-            <div class="gist">Tradition says he must dive for a fish called rarang. Sadly, a giant fish called the Berkakan swallows him.</div>
+            <p>
+                Nagdaan ang mga araw. Tumawid sila ng malalamig na ilog at dumaan sa makakapal na kagubatan, kung saan halos
+                hindi na umaabot ang liwanag ng araw. Sa gabi, natutulog sila sa ilalim ng mga bituin, at ang tandang ang nagbabantay
+                habang ang aso ay nakahiga sa tabi ni Lam-ang. Madalas niyang isipin kung buhay pa ba ang kanyang ama, at sa bawat
+                gabing lumilipas ay mas bumibigat ang kanyang dibdib.
+            </p>
+            <p>
+                Isang umaga, may natagpuan ang aso sa gilid ng daan: isang sirang sibat at isang pirasong tela na kilala ni
+                Lam-ang. Pag-aari ito ng kanyang ama. Napagtanto niyang nasa tamang landas siya, at mas lalo siyang nagmadali.
+                Sa wakas, natanaw nila mula sa mataas na burol ang kuta ng mga Igorot, na nakatayo sa tuktok ng bundok na parang
+                dambuhalang bantay.
+            </p>
+            <div class="gist">Lam-ang sets off before sunrise with his rooster and dog. They cross rivers and thick forests for many days. The dog finds a broken spear and a piece of cloth that belonged to his father, and soon they see the Igorot fort on a mountaintop.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">5</span>Ang Muling Pagkabuhay</h2>
+        <section class="chapter" id="ch5">
+            <h2><span class="num">5</span>Ang Kuta ng mga Igorot</h2>
             <p>
-                Sa kabila ng trahedya, hindi sumuko si Ines. Sa tulong ng mahiwagang tandang at aso ni Lam-ang, ipinaahon nila
-                ang mga buto nito mula sa ilalim ng dagat. May kakaibang kapangyarihan ang mga alagang hayop; nang tumilaok ang manok
-                at kumahol ang aso, muling nabuo ang mga buto at milagrong nabuhay muli si Lam-ang. Mula noon, namuhay sila nang
-                masaya at matahimik sa piling ng isa't isa.
+                Walang takot na lumapit si Lam-ang sa kuta. Napansin siya agad ng mga bantay, at nagtawanan ang mga ito nang makita
+                ang batang nag-iisa, may kasamang manok at aso. Pinapasok nila siya, iniisip na madali nila itong mapaglalaruan.
+                Ngunit sa loob ng kuta, nakita ni Lam-ang ang katotohanang ayaw sana niyang malaman: ang kanyang amang si
+                Don Juan ay sapilitang pinatay, at ang mga labi nito ay ipinagmamalaki ng mga kaaway sa kanilang kuta.
             </p>
-            <div class="gist">Ines does not give up. With the magical rooster and dog, they bring his bones up from the sea. The rooster crows, the dog barks, and Lam-ang comes back to life. They live happily ever after.</div>
+            <p>
+                Parang bumagsak ang mundo ni Lam-ang. Sandali siyang natigilan, hindi makagalaw at hindi makapagsalita. Ngunit
+                hindi nagtagal, napalitan ng matinding galit ang kanyang pighati. Humarap siya sa buong pangkat at buong tapang na
+                hinamon sila. &ldquo;Kayong pumatay sa aking ama, humarap kayo sa akin!&rdquo; sigaw niya.
+            </p>
+            <p>
+                Sumugod ang mga Igorot, may dalang mga sibat at palakol. Ngunit mas mabilis si Lam-ang kaysa sa kanilang inaasahan.
+                Ang kanyang agimat ay kumislap, at ang bawat sibat na ibinato sa kanya ay lumihis at hindi siya natamaan. Sumugod ang
+                tandang at tinuka ang mga kalaban, at ang aso ay kumagat sa kanilang mga binti. Sa bawat hampas ng kanyang sibat,
+                isa-isang bumabagsak ang mga mandirigma.
+            </p>
+            <p>
+                Nang humupa ang labanan, tahimik na ang kuta. Ang ilang natira ay tumakas patungo sa kagubatan, at dala ang takot,
+                ibinalita nila sa buong kabundukan ang pangalan ng batang bayani. Maingat na kinuha ni Lam-ang ang mga labi ng
+                kanyang ama, binalot ito sa malinis na tela, at niyakap sa huling pagkakataon. &ldquo;Ama,&rdquo; bulong niya,
+                &ldquo;uuwi na tayo.&rdquo;
+            </p>
+            <div class="gist">Inside the fort, Lam-ang learns that his father was killed. Overcome with grief and anger, he challenges the whole group. His magic charm turns away every spear while the rooster and dog help him fight, and he wins. He gathers his father's remains and says, &ldquo;Father, we are going home.&rdquo;</div>
+        </section>
+
+        <section class="chapter" id="ch6">
+            <h2><span class="num">6</span>Ang Pag-uwi at ang Paliligo sa Ilog</h2>
+            <p>
+                Mabigat ang bawat hakbang ni Lam-ang sa pag-uwi, dala ang kanyang ama. Pagdating nila sa Nalbuan, sinalubong sila
+                ni Namongan, at nang makita niya ang mga labi ng asawa, napaluhod siya at humagulgol. Niyakap siya ni Lam-ang at
+                sinabing tapos na ang lahat, at wala nang makakapanakit pang muli sa kanilang pamilya. Isinagawa ang isang marangal
+                na libing para kay Don Juan, at dumalo ang buong bayan.
+            </p>
+            <p>
+                Pagkatapos ng libing, napansin ng mga tao na puno ng dugo at alikabok ang katawan ni Lam-ang mula sa mahabang
+                paglalakbay at laban. Isang pangkat ng mga dalaga ang nag-alok na samahan siya sa ilog upang maligo. Dinala nila siya
+                sa pampang, at doon ay lumusong si Lam-ang sa malinaw na tubig.
+            </p>
+            <p>
+                Ngunit hindi ordinaryo ang paliligo ni Lam-ang. Nang hugasan niya ang kanyang katawan, kumalat sa agos ang lahat ng
+                dugo at dumi mula sa labanan, at dumilim ang tubig. Sa lakas ng kanyang agimat, nahilo ang mga isda sa ilog at
+                nagsilutangan sa ibabaw. Tuwang-tuwa ang mga taganayon, at sama-sama nilang kinuha ang mga isda para sa isang malaking
+                handaan.
+            </p>
+            <p>
+                Pagkatapos maligo, hinugasan ng mga dalaga ang kanyang buhok, at nagsuot si Lam-ang ng malinis at magarang kasuotan.
+                Mula noon, kumalat ang pangalan niya sa mga kalapit-bayan. Hindi na siya basta batang may kakaibang kapangyarihan.
+                Siya na ang bayani ng Nalbuan.
+            </p>
+            <div class="gist">Lam-ang brings his father home, and the whole town attends the funeral. Then the village girls take him to the river to wash. His magic is so strong that the fish float up dizzy, and the villagers happily gather them for a feast. His fame spreads to nearby towns.</div>
+        </section>
+
+        <section class="chapter" id="ch7">
+            <h2><span class="num">7</span>Ang Panaginip kay Ines</h2>
+            <p>
+                Lumipas ang mga panahon at naging ganap na binata si Lam-ang. Naging tahimik ang kanilang buhay sa Nalbuan, at
+                unti-unting gumaling ang sugat sa puso ni Namongan. Ngunit isang gabi, may panibagong panaginip si Lam-ang. Sa
+                panaginip, nakita niya ang isang dalagang pambihira ang kagandahan, at ang kanyang ngiti ay tila nagbigay ng liwanag
+                sa buong paligid.
+            </p>
+            <p>
+                Kinabukasan, nagtanong-tanong siya sa mga matatanda ng bayan. Natuklasan niyang ang dalagang iyon ay si
+                <strong>Ines Kannoyan</strong> ng bayan ng Kalanutian. Kilalang-kilala si Ines sa buong rehiyon dahil sa kanyang
+                kagandahan at kabutihan ng loob, at maraming binata mula sa iba't ibang bayan ang nagbabakasakaling mapasakanya.
+            </p>
+            <p>
+                Hindi na mapakali si Lam-ang. Nagpaalam siya sa kanyang ina na maglalakbay sa Kalanutian. Napangiti si Namongan,
+                sapagkat nakita niya ang kislap sa mga mata ng anak. &ldquo;Sige,&rdquo; wika niya, &ldquo;ngunit mag-ingat ka, at
+                igalang mo ang kanyang pamilya.&rdquo; Muli niya itong binasbasan, at muling niyakap ni Lam-ang ang kanyang ina bago
+                umalis.
+            </p>
+            <div class="gist">Years pass and Lam-ang becomes a young man. One night he dreams of a beautiful girl and learns she is Ines Kannoyan of Kalanutian, known across the region for her beauty and kindness. He asks his mother's blessing and prepares to go and see her.</div>
+        </section>
+
+        <section class="chapter" id="ch8">
+            <h2><span class="num">8</span>Ang Paglalakbay sa Kalanutian</h2>
+            <p>
+                Muling naglakbay si Lam-ang, ngunit ibang-iba ito sa una niyang paglalakbay. Dati, mabigat ang kanyang puso sa
+                galit at kaba. Ngayon, magaan ito at puno ng pag-asa. Kasama pa rin niya ang kanyang tandang at aso, na tila ba
+                nakikisaya rin sa kanyang kilig.
+            </p>
+            <p>
+                Tumawid sila ng malalawak na bukid at ng mga ilog na kumikislap sa ilalim ng araw. Nakatagpo sila ng mga
+                manlalakbay na nagtanong kung saan sila patungo. Nang marinig nilang tutungo si Lam-ang sa Kalanutian, napailing
+                ang ilan. Marami raw ang nagtangkang manligaw kay Ines, ngunit wala pang nagtatagumpay.
+            </p>
+            <p>
+                Hindi natinag si Lam-ang. Nagpatuloy siya hanggang isang hapon, nang matanaw niya mula sa isang burol ang mga bubong
+                ng Kalanutian. Huminto siya, huminga nang malalim, at inayos ang kanyang kasuotan. Ang tandang ay tila nag-eensayo
+                na ng tilaok. &ldquo;Tahimik muna,&rdquo; bulong ni Lam-ang, nakangiti.
+            </p>
+            <div class="gist">Lam-ang travels again, this time with a light heart and hope. Travelers warn him that many have tried to win Ines and failed, but he keeps going. From a hill, he finally sees the rooftops of Kalanutian.</div>
+        </section>
+
+        <section class="chapter" id="ch9">
+            <h2><span class="num">9</span>Si Sumarang at ang Bahay na Gumuho</h2>
+            <p>
+                Pagdating ni Lam-ang sa Kalanutian, nakita niyang maraming manliligaw ang nagtitipon sa labas ng tahanan ni Ines.
+                May mga nagdala ng regalo, may mga nag-aawitan, at may mga nagpapakitang-gilas. Sa gitna nila ay ang pinakamayabang
+                na si <strong>Sumarang</strong>, na ipinagmamalaki ang kanyang yaman at lakas.
+            </p>
+            <p>
+                Tahimik na tumayo si Lam-ang sa tapat ng bahay. Biglang tumilaok ang kanyang tandang, at sa lakas ng tilaok ay
+                gumuho ang isang lumang bahay sa tabi. Nagtakbuhan ang mga tao sa gulat. Pagkatapos, kumahol ang kanyang aso, at nang
+                marinig ito, muling tumayo ang bahay sa dating anyo nito. Napanganga ang lahat, at kumalat sa buong bayan ang
+                bulung-bulungan tungkol sa kakaibang binata.
+            </p>
+            <p>
+                Sumilip si Ines mula sa kanyang bintana at nagtagpo ang kanilang mga mata. Iyon ang mukhang nakita ni Lam-ang sa
+                kanyang panaginip, at hindi siya nagkamali: mas maganda pa ito sa kanyang inakala.
+            </p>
+            <p>
+                Hindi natuwa si Sumarang. Lumapit siya at hinamon si Lam-ang, sinabing kung karapat-dapat ang binata kay Ines,
+                patunayan niya ito sa harap ng lahat. Hindi umatras si Lam-ang. Sa isang tapatang laban, mabilis niyang natalo ang
+                kanyang karibal, at napilitang lumayo si Sumarang na dala ang kahihiyan. Pinalakpakan ng mga taga-Kalanutian ang
+                bayani.
+            </p>
+            <div class="gist">Many suitors gather outside Ines's house, and the proudest is Sumarang. When Lam-ang's rooster crows, an old house falls down, and when his dog barks, it stands up again! Ines looks out and their eyes meet. Sumarang challenges Lam-ang, but Lam-ang defeats him.</div>
+        </section>
+
+        <section class="chapter" id="ch10">
+            <h2><span class="num">10</span>Ang Dote at ang Kasal</h2>
+            <p>
+                Matapos ang laban, ipinatawag ng mga magulang ni Ines si Lam-ang. Tinanong nila ang kanyang pinagmulan, at buong
+                paggalang siyang sumagot. Ikinuwento niya ang kanyang ama, ang kanyang ina, at ang kanyang mga paglalakbay.
+                Natuwa ang pamilya sa kanyang kababaang-loob at tapang, ngunit ayon sa kaugalian, kailangan din niyang magbigay ng dote
+                bilang patunay ng kanyang pag-ibig.
+            </p>
+            <p>
+                Hiningi ng pamilya ang dote na kasing-halaga ng kanilang yaman. Hindi nagdalawang-isip si Lam-ang. Bumalik siya sa
+                Nalbuan, at pagbalik niya sa Kalanutian ay dala niya ang dalawang barkong puno ng ginto. Nagtipon ang buong bayan sa
+                dalampasigan upang makita ang naglalakihang barko, at hindi makapaniwala ang mga magulang ni Ines sa kanilang nakita.
+            </p>
+            <p>
+                Tinanggap ng pamilya ang alok ni Lam-ang, at hindi na naghintay si Ines. Masaya niyang sinabing handa siyang
+                pakasalan ang binata. Idinaos ang isang marangyang kasalan na tumagal ng ilang araw. May awitan, sayawan, at
+                napakaraming pagkain, at ang bawat bisita ay umuwing busog at masaya.
+            </p>
+            <p>
+                Pagkatapos ng pagdiriwang, nagpaalam ang mag-asawa sa pamilya ni Ines at umuwi sa Nalbuan. Masayang sinalubong sila
+                ni Namongan, at niyakap niya nang mahigpit ang kanyang manugang, na parang matagal na niya itong anak.
+            </p>
+            <div class="gist">Ines's parents ask about Lam-ang's family and are pleased by his humility. As tradition requires, they ask for a dowry equal to their wealth, and he returns with two ships full of gold. Ines happily agrees to marry him, and the wedding feast lasts for days.</div>
+        </section>
+
+        <section class="chapter" id="ch11">
+            <h2><span class="num">11</span>Ang Rarang at ang Berkakan</h2>
+            <p>
+                Ngunit may isang tradisyong kailangang sundin. Ayon sa kaugalian, ang bagong kasal na lalaki ay kailangang sumisid sa
+                dagat upang manghuli ng isdang rarang. Isang gabi bago ang takdang araw, nagkaroon si Lam-ang ng masamang panaginip.
+            </p>
+            <p>
+                Sa panaginip, nakita niya ang kanyang sarili na nilulunok ng isang napakalaking isda. Gumising siyang malamig ang
+                pawis, at ikinuwento ito kay Ines. &ldquo;Kung may mangyari sa akin,&rdquo; bilin niya, &ldquo;alagaan mong mabuti ang
+                aking tandang at aso, sapagkat sila ang magiging liwanag mo. Ipangako mong hindi ka susuko.&rdquo; Hinawakan ni
+                Ines ang kanyang kamay at nangako, kahit nanginginig ang kanyang tinig.
+            </p>
+            <p>
+                Kinabukasan, nagtungo si Lam-ang sa dalampasigan. Nagtipon ang buong baryo upang saksihan siya. Sumisid siya sa
+                malalim na tubig, at tumahimik ang buong baybayin. Ngunit sa ilalim ng dagat, lumitaw ang isang dambuhalang isda na
+                tinatawag na <strong>Berkakan</strong>. Bumuka ang malaking bibig nito, at nilamon si Lam-ang bago pa man siya
+                makalaban.
+            </p>
+            <p>
+                Nagtakbuhan ang mga mangingisda sa dalampasigan. Ilang oras na hinintay ni Ines ang pagbabalik ng kanyang asawa,
+                ngunit walang Lam-ang na lumitaw. Nang dumilim at tumaas ang tubig, napaluhod siya sa buhangin at humagulgol. Ang
+                tandang at aso ay tahimik na umupo sa tabi niya, na tila nakikiramay sa kanyang pighati.
+            </p>
+            <div class="gist">Tradition says Lam-ang must dive for a fish called rarang. The night before, he has a bad dream and asks Ines to look after his rooster and dog and never give up. He dives, and the giant Berkakan swallows him. Ines waits on the shore until night falls and weeps.</div>
+        </section>
+
+        <section class="chapter" id="ch12">
+            <h2><span class="num">12</span>Ang Muling Pagkabuhay</h2>
+            <p>
+                Sa kabila ng matinding lungkot, hindi sumuko si Ines. Naalala niya ang pangako at ang mga bilin ng kanyang asawa.
+                Kinabukasan, bumangon siya at nagtungo sa kilalang maninisid na si <strong>Marcos</strong>, at nakiusap na tulungan
+                siyang hanapin ang labi ni Lam-ang sa ilalim ng dagat.
+            </p>
+            <p>
+                Pumayag si Marcos. Kasama ang tandang at aso, bumalik sila sa dagat. Sumisid si Marcos nang malalim, at pagkaraan ng
+                mahabang paghihintay, lumitaw siya sa ibabaw dala ang mga buto ni Lam-ang. Pinuri ng mga tao ang kanyang tapang.
+            </p>
+            <p>
+                Maingat na inayos ni Ines ang mga buto sa dalampasigan, isa-isa, hanggang mabuo ang hugis ng kanyang mahal.
+                Tinakpan niya ito ng malinis na tela. Pagkatapos, itinaas niya ang tandang at tinawag ang aso. Sa utos ni Ines,
+                tumilaok ang tandang, at kumahol ang aso.
+            </p>
+            <p>
+                Sa sandaling iyon, gumalaw ang mga buto. Muling nabuo ang katawan ni Lam-ang, at unti-unting dumilat ang kanyang mga
+                mata. Bumangon siya at napahikab. &ldquo;Napakatagal ng aking pagkakatulog,&rdquo; wika niya. Mahigpit siyang niyakap ni
+                Ines at umiyak sa tuwa. Nagdiwang ang buong baryo sa pagbabalik ng kanilang bayani. Mula noon, namuhay sila nang masaya
+                at matahimik sa piling ng isa't isa, kasama ang kanilang tapat na tandang at aso.
+            </p>
+            <div class="gist">Ines remembers her promise and asks the famous diver Marcos for help. He brings up Lam-ang's bones from the sea. Ines lays them out, and when the rooster crows and the dog barks, Lam-ang comes back to life. The village celebrates, and the couple lives happily ever after.</div>
         </section>
 
         <div class="divider" aria-hidden="true">&#10086; &#10086; &#10086;</div>
@@ -377,6 +653,10 @@
             <div class="char-card"><div class="char-avatar">L</div><h3>Lam-ang</h3><p>Ang bayaning isinilang na marunong nang magsalita at may taglay na lakas at agimat.</p></div>
             <div class="char-card"><div class="char-avatar">I</div><h3>Ines Kannoyan</h3><p>Ang magandang dalagang iniibig ni Lam-ang, na hindi sumuko sa kabila ng trahedya.</p></div>
             <div class="char-card"><div class="char-avatar">J</div><h3>Don Juan</h3><p>Ang ama ni Lam-ang na namatay sa pakikipaglaban sa mga Igorot.</p></div>
+            <div class="char-card"><div class="char-avatar">N</div><h3>Namongan</h3><p>Ang mapagmahal na ina ni Lam-ang na nagbigay ng basbas sa kanyang mga paglalakbay.</p></div>
+            <div class="char-card"><div class="char-avatar">S</div><h3>Sumarang</h3><p>Ang mayabang na karibal ni Lam-ang na nanligaw rin kay Ines.</p></div>
+            <div class="char-card"><div class="char-avatar">M</div><h3>Marcos</h3><p>Ang maninisid na nagpaahon ng mga buto ni Lam-ang mula sa ilalim ng dagat.</p></div>
+            <div class="char-card"><div class="char-avatar">T</div><h3>Tandang at Aso</h3><p>Ang mga tapat at mahiwagang alaga ni Lam-ang na may kapangyarihang bumuhay.</p></div>
             <div class="char-card"><div class="char-avatar">B</div><h3>Berkakan</h3><p>Ang dambuhalang isda na kumain kay Lam-ang sa ilalim ng dagat.</p></div>
         </div>
     </section>
@@ -392,6 +672,7 @@
             <span class="theme-chip">Love</span>
             <span class="theme-chip">Family</span>
             <span class="theme-chip">Loyalty</span>
+            <span class="theme-chip">Friendship</span>
             <span class="theme-chip">Perseverance</span>
         </div>
     </section>
@@ -402,7 +683,7 @@
             <div class="fact-icon">&#128161;</div>
             <div>
                 <h3>Did you know?</h3>
-                <p>Biag ni Lam-ang is an Ilocano epic that was traditionally told by singers and chanters, and passed down by voice from generation to generation. What you just read is a short retelling; the full epic has many more adventures.</p>
+                <p>Biag ni Lam-ang means "Life of Lam-ang" in Ilocano. It is an epic that was traditionally told by singers and chanters, and passed down by voice from generation to generation. Pedro Bukaneg, a blind Ilocano poet, is traditionally credited with writing down a version of it. Because it was chanted aloud, the story differs a little from town to town, and what you just read is a full retelling of it, from his birth to his return from the sea.</p>
             </div>
         </div>
     </section>
@@ -420,6 +701,10 @@
             <div><dt>Tandang</dt><dd>rooster</dd></div>
             <div><dt>Sumisid</dt><dd>to dive</dd></div>
             <div><dt>Sapilitan</dt><dd>forced</dd></div>
+            <div><dt>Lambak</dt><dd>valley</dd></div>
+            <div><dt>Karibal</dt><dd>rival</dd></div>
+            <div><dt>Rarang</dt><dd>a kind of fish</dd></div>
+            <div><dt>Tumilaok</dt><dd>crowed</dd></div>
             <div><dt>Wakas</dt><dd>the end</dd></div>
         </dl>
     </section>
