@@ -4,95 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Essays - LokalZine</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Analytical prose, cultural reflections, and historical commentaries from Filipino writers.">
+    <meta name="theme-color" content="#801a24">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
+
     <style>
-        /* ==========================================================================
-           PROFESSIONAL TEXT-BASED EDITORIAL LAYOUT (REFINED)
-           ========================================================================== */
-        
-        .essays-editorial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px; /* Bahagyang nilakihan ang agwat para makahinga ang mga cards */
-            margin-top: 40px;
+        :root {
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-soft: #f3e6e3; --gold: #c9a24a; --gold-deep: #9c7a2c;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --ink-soft: #5a4a47; --muted: #7d6b68; --line: #e0d3b9;
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
-
-        .essay-editorial-card {
-            background: #ffffff;
-            border-top: 4px solid #8B263E; /* Pinalitan ng mas mayamang Wine Red/Maroon para sa premium look */
-            border-radius: 8px; /* Bahagyang mas bilugan para sa modernong anyo */
-            padding: 32px; /* Dinagdagan ang padding para magkaroon ng premium breathing room */
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: left;
-            
-            /* Pinalitan ang makapal na borders ng pino at banayad na linya na hindi masakit sa mata */
-            border-left: 1px solid #EAE2D8;
-            border-right: 1px solid #EAE2D8;
-            border-bottom: 1px solid #EAE2D8;
-            
-            /* Napakagaan na shadow para magmukhang professional at malalim ang card */
-            box-shadow: 0 4px 16px rgba(45, 41, 38, 0.03);
-            
-            height: 100%; 
-            box-sizing: border-box; 
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.6; min-height: 100vh;
+            background:
+                radial-gradient(800px 480px at 100% 0%, rgba(201, 162, 74, .13), transparent 62%),
+                radial-gradient(700px 480px at 0% 70%, rgba(128, 26, 36, .05), transparent 62%),
+                var(--cream);
         }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
-        .essay-editorial-card:hover {
-            transform: translateY(-4px); /* Swabe at pino ang pag-angat */
-            box-shadow: 0 12px 24px rgba(139, 38, 62, 0.06); /* Eleganteng glow na nakabase sa kulay ng brand mo */
-            border-color: #CBD2CE;
+        /* ===== HEADER ===== */
+        header {
+            position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            padding: 12px max(20px, calc((100% - 1180px) / 2)); background: rgba(255, 253, 249, .92);
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
         }
+        .logo { flex: 1; }
+        .logo a { text-decoration: none; }
+        .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
+        .logo p { margin: 0; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+        nav { display: flex; gap: 4px; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--ink-soft); padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
+        nav a.active { background: var(--maroon); color: #fff; }
+        .header-right { flex: 1; }
 
-        .essay-body-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%; 
-            flex-grow: 1; 
+        /* ===== LAYOUT: sticky sidebar + article column ===== */
+        .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; padding: 64px 0 20px; align-items: start; }
+
+        /* ----- Sidebar ----- */
+        .side { position: sticky; top: 100px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .74rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--maroon); margin-bottom: 16px; }
+        .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--gold); }
+        .side h1 { font-family: var(--serif); font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1.08; margin: 0 0 16px; font-weight: normal; }
+        .side h1 em { color: var(--maroon); }
+        .side-lead { margin: 0 0 30px; color: var(--ink-soft); font-size: .98rem; line-height: 1.7; }
+
+        .browse-label { font-size: .7rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+        .filters { display: flex; flex-direction: column; }
+        .filter {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+            font: inherit; font-size: .95rem; font-weight: 600; color: var(--ink-soft); background: transparent; border: none; border-bottom: 1px solid var(--line);
+            padding: 13px 4px; cursor: pointer; transition: color .2s, padding .2s;
         }
+        .filter .n { font-size: .78rem; font-weight: 700; color: var(--muted); background: var(--paper); border: 1px solid var(--line); min-width: 26px; text-align: center; padding: 1px 8px; border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
+        .filter:hover { color: var(--maroon); padding-left: 10px; }
+        .filter.active { color: var(--maroon); padding-left: 10px; box-shadow: inset 3px 0 0 var(--maroon); }
+        .filter.active .n { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 
-        .essay-meta {
-            font-size: 11px;
-            font-weight: 700;
-            color: #A63A50; /* Pinanatili ang iyong orihinal na pinkish red para sa kategorya */
-            text-transform: uppercase;
-            letter-spacing: 1.8px; /* Mas malawak na tracking para sa editorial structure */
-            margin-bottom: 16px;
+        .side-note { margin-top: 30px; padding: 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+        .side-note .mark { font-family: var(--serif); font-size: 2.4rem; line-height: .5; color: var(--gold); height: 18px; }
+        .side-note p { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-soft); line-height: 1.55; }
+
+        /* ----- Article column ----- */
+        .articles { counter-reset: essay; }
+        .articles-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+        .articles-head h2 { font-family: var(--serif); font-size: 1.15rem; margin: 0; font-weight: normal; letter-spacing: .3px; }
+        .count { font-size: .85rem; color: var(--muted); }
+
+        .essay {
+            counter-increment: essay; position: relative; display: block; text-decoration: none; padding: 34px 0 34px 0; border-bottom: 1px solid var(--line);
+            transition: padding .3s;
         }
+        .essay::before { content: ""; position: absolute; left: -22px; top: 36px; bottom: 36px; width: 3px; border-radius: 3px; background: var(--maroon); transform: scaleY(0); transition: transform .3s; }
+        .essay:hover::before, .essay:focus-visible::before { transform: scaleY(1); }
+        .essay.hidden { display: none; }
 
-        .essay-body-content h3 {
-            margin: 0 0 14px 0;
-            font-size: 24px; /* Bahagyang pinalaki para lumitaw ang hierarchy */
-            color: #1A1A1A; /* Malambot na itim para hindi nakakapagod basahin */
-            line-height: 1.35;
-            font-family: 'Georgia', 'Times New Roman', serif; 
-            font-weight: 700;
+        .e-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+        .e-no { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--gold-deep); }
+        .e-no::before { content: counter(essay, decimal-leading-zero); }
+        .e-kicker { font-size: .7rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--maroon); }
+        .e-author { font-size: .84rem; font-style: italic; color: var(--muted); }
+        .e-author::before { content: "\2014\00a0"; }
+        .essay h3 { font-family: var(--serif); font-weight: normal; font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.22; margin: 0 0 10px; color: var(--ink); transition: color .25s; }
+        .essay p { margin: 0 0 16px; max-width: 640px; color: var(--ink-soft); font-size: 1rem; line-height: 1.7; }
+        .e-go { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 700; color: var(--maroon); }
+        .e-go span.line { display: inline-block; width: 22px; height: 2px; background: currentColor; position: relative; transition: width .3s; }
+        .e-go span.line::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+        .essay:hover h3, .essay:focus-visible h3 { color: var(--maroon); }
+        .essay:hover .e-go span.line { width: 40px; }
+
+        /* first visible essay is the lead story */
+        .essay.lead { padding: 40px 0 42px; }
+        .essay.lead h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; }
+        .essay.lead p { font-size: 1.1rem; max-width: 700px; }
+        .essay.lead .e-kicker { color: #fff; background: var(--maroon); padding: 4px 12px; border-radius: 999px; letter-spacing: 1.2px; }
+
+        .empty { display: none; padding: 60px 0; text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic; }
+        .empty.show { display: block; }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 60px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
+        .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            header { flex-wrap: wrap; }
+            .header-right { display: none; }
+            nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { white-space: nowrap; }
+            .layout { grid-template-columns: 1fr; gap: 34px; padding-top: 40px; }
+            .side { position: static; }
+            .side-lead { margin-bottom: 22px; }
+            .browse-label { display: none; }
+            .filters { flex-direction: row; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+            .filters::-webkit-scrollbar { display: none; }
+            .filter { width: auto; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); padding: 8px 14px; gap: 8px; }
+            .filter:hover, .filter.active { padding-left: 14px; }
+            .filter.active { background: var(--maroon); border-color: var(--maroon); color: #fff; box-shadow: none; }
+            .filter.active .n { background: rgba(255, 255, 255, .22); border-color: transparent; }
+            .side-note { display: none; }
+            .essay::before { left: -12px; }
         }
-
-        .essay-body-content p {
-            margin: 0 0 28px 0;
-            color: #5A5550; /* Neutral dark taupe para sa mas masarap na pagbasa ng mahabang text */
-            font-size: 14.5px;
-            line-height: 1.65; /* Dinagdagan ang line-height para sa mas malinis na blocks */
-        }
-
-        .btn-editorial-read {
-            color: #8B263E; /* Tugma sa top accent line ng card */
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            display: inline-block;
-            margin-top: auto; 
-            width: fit-content;
-            transition: color 0.2s ease;
-        }
-
-        .btn-editorial-read:hover {
-            color: #5C1525; /* Mas madilim na kulay kapag tinutukan ng mouse */
-            text-decoration: underline;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .essay, .essay::before, .e-go span.line, .filter, .essay h3 { transition: none; }
         }
     </style>
 </head>
@@ -100,118 +144,143 @@
 
     <header>
         <div class="logo">
-            <a href="index.html" style="text-decoration: none; color: inherit;">
+            <a href="./">
                 <h2>LokalZine</h2>
-                <p>Basa. Isipin. Pahalagahan.</p>
+                <p>Read. Reflect. Appreciate.</p>
             </a>
         </div>
-        <nav>
-            <a href="index.html">Home</a>
+        <nav aria-label="Main">
+            <a href="./">Home</a>
             <a href="stories.html">Stories</a>
             <a href="poems.html">Poems</a>
             <a href="essays.html" class="active">Essays</a>
-            <a href="quizzes.html">Quizzes</a> 
+            <a href="quizzes.html">Quizzes</a>
             <a href="activities.html">Activities</a>
         </nav>
-        <!-- FIX: Tinatago ang search bar at icon pero pinapanatili ang space para hindi masira ang layout -->
-        <div class="header-right" style="visibility: hidden; pointer-events: none;">
-            <div class="search-bar">
-                <input type="text" placeholder="Search...">
-            </div>
-            <div class="profile-icon">👤</div>
-        </div>
+        <div class="header-right"></div>
     </header>
 
-    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
-        <div class="featured-column" style="width: 100%;">
-            <div class="section-title-row" style="margin-bottom: 20px;">
-                <h2>Explore Filipino Essays</h2>
-                <p style="color: #666; margin-top: 5px;">Think deeper with analytical prose, cultural reflections, and historical commentaries.</p>
+    <main class="container layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="side">
+            <span class="eyebrow">Essays</span>
+            <h1>Think <em>deeper</em>.</h1>
+            <p class="side-lead">Analytical prose, cultural reflections, and historical commentaries that ask Filipinos to look closely at who we are and where we are going.</p>
+
+            <div class="browse-label">Browse by</div>
+            <div class="filters" role="group" aria-label="Filter essays">
+                <button type="button" class="filter active" data-filter="all">All essays <span class="n" data-count="all">6</span></button>
+                <button type="button" class="filter" data-filter="reflection">Reflections <span class="n" data-count="reflection">2</span></button>
+                <button type="button" class="filter" data-filter="historical">Historical <span class="n" data-count="historical">2</span></button>
+                <button type="button" class="filter" data-filter="revolution">Revolutionary <span class="n" data-count="revolution">2</span></button>
             </div>
 
-            <!-- GRID AREA -->
-            <div class="essays-editorial-grid">
-                
-                <!-- Sanaysay 1 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Socio-Cultural</div>
-                            <h3>Ang Edukasyon sa Pilipinas</h3>
-                            <p>A profound reflection looking at the historical role of knowledge systems in building a resilient nation.</p>
-                        </div>
-                        <a href="edukasyon-sa-pilipinas.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Sanaysay 2 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Historical Defense</div>
-                            <h3>Sobre la Indolencia de los Filipinos</h3>
-                            <p>An exploratory historical defense examining the social structures and systemic roots of local labor behaviors.</p>
-                        </div>
-                        <a href="sobre-la-indolencia.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Sanaysay 3 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Modern Critique</div>
-                            <h3>Wika, Kultura, at Identidad</h3>
-                            <p>A contemporary critique tracking how modern language dynamics define modern cultural foundations.</p>
-                        </div>
-                        <a href="wika-kultura-identidad.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Sanaysay 4 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Socio-Political</div>
-                            <h3>The Philippines a Century Hence</h3>
-                            <p>Dr. José Rizal’s insightful socio-political essay forecasting the potential future and independence of the archipelago.</p>
-                        </div>
-                        <a href="the-philippines-century-hence.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Sanaysay 5 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Manifesto</div>
-                            <h3>Ang Dapat Mabatid ng mga Tagalog</h3>
-                            <p>Andres Bonifacio’s powerful manifesto detailing the history of pre-colonial abundance and waking up the national consciousness.</p>
-                        </div>
-                        <a href="ang-dapat-mabatid.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
-                <!-- Sanaysay 6 -->
-                <div class="essay-editorial-card">
-                    <div class="essay-body-content">
-                        <div>
-                            <div class="essay-meta">Civic Principles</div>
-                            <h3>Kartilya ng Katipunan</h3>
-                            <p>Emilio Jacinto’s collection of moral and civic principles that guided the values of revolutionists during the war.</p>
-                        </div>
-                        <a href="kartilya-ng-katipunan.html" class="btn-editorial-read">Read Essay &rarr;</a>
-                    </div>
-                </div>
-
+            <div class="side-note" aria-hidden="true">
+                <div class="mark">&ldquo;</div>
+                <p>An essay is a conversation with the past, written for the people who will shape what comes next.</p>
             </div>
-        </div>
+        </aside>
+
+        <!-- ===== ARTICLES ===== -->
+        <section class="articles" aria-label="Essay list">
+            <div class="articles-head">
+                <h2>The Collection</h2>
+                <span class="count" id="essayCount" aria-live="polite"></span>
+            </div>
+
+            <div id="essayList">
+                <a class="essay" href="edukasyon-sa-pilipinas.html" data-group="reflection">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Socio-Cultural</span></div>
+                    <h3>Ang Edukasyon sa Pilipinas</h3>
+                    <p>A profound reflection looking at the historical role of knowledge systems in building a resilient nation.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+
+                <a class="essay" href="sobre-la-indolencia.html" data-group="historical">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Historical Defense</span><span class="e-author">José Rizal</span></div>
+                    <h3>Sobre la Indolencia de los Filipinos</h3>
+                    <p>An exploratory historical defense examining the social structures and systemic roots of local labor behaviors.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+
+                <a class="essay" href="wika-kultura-identidad.html" data-group="reflection">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Modern Critique</span></div>
+                    <h3>Wika, Kultura, at Identidad</h3>
+                    <p>A contemporary critique tracking how modern language dynamics define modern cultural foundations.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+
+                <a class="essay" href="the-philippines-century-hence.html" data-group="historical">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Socio-Political</span><span class="e-author">José Rizal</span></div>
+                    <h3>The Philippines a Century Hence</h3>
+                    <p>Dr. José Rizal’s insightful socio-political essay forecasting the potential future and independence of the archipelago.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+
+                <a class="essay" href="ang-dapat-mabatid.html" data-group="revolution">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Manifesto</span><span class="e-author">Andres Bonifacio</span></div>
+                    <h3>Ang Dapat Mabatid ng mga Tagalog</h3>
+                    <p>Andres Bonifacio’s powerful manifesto detailing the history of pre-colonial abundance and waking up the national consciousness.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+
+                <a class="essay" href="kartilya-ng-katipunan.html" data-group="revolution">
+                    <div class="e-meta"><span class="e-no" aria-hidden="true"></span><span class="e-kicker">Civic Principles</span><span class="e-author">Emilio Jacinto</span></div>
+                    <h3>Kartilya ng Katipunan</h3>
+                    <p>Emilio Jacinto’s collection of moral and civic principles that guided the values of revolutionists during the war.</p>
+                    <span class="e-go">Read essay <span class="line" aria-hidden="true"></span></span>
+                </a>
+            </div>
+
+            <div class="empty" id="emptyState">No essays in this group yet.</div>
+        </section>
     </main>
 
-    <footer style="margin-top: 60px;">
-        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    <footer>
+        <div class="container">
+            <div class="footer-brand">LokalZine</div>
+            <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        (function () {
+            var essays = document.querySelectorAll('#essayList .essay');
+            var filters = document.querySelectorAll('.filter');
+            var countEl = document.getElementById('essayCount');
+            var empty = document.getElementById('emptyState');
+
+            // Fill in each group's count from the real list
+            document.querySelectorAll('[data-count]').forEach(function (el) {
+                var key = el.getAttribute('data-count');
+                var n = 0;
+                essays.forEach(function (e) { if (key === 'all' || e.getAttribute('data-group') === key) n++; });
+                el.textContent = n;
+            });
+
+            function apply(group) {
+                var shown = 0;
+                essays.forEach(function (e) {
+                    var ok = group === 'all' || e.getAttribute('data-group') === group;
+                    e.classList.toggle('hidden', !ok);
+                    e.classList.remove('lead');
+                    if (ok) { shown++; if (shown === 1) e.classList.add('lead'); }
+                });
+                countEl.textContent = shown + (shown === 1 ? ' essay' : ' essays');
+                empty.classList.toggle('show', shown === 0);
+            }
+
+            filters.forEach(function (f) {
+                f.addEventListener('click', function () {
+                    filters.forEach(function (x) { x.classList.remove('active'); });
+                    f.classList.add('active');
+                    apply(f.getAttribute('data-filter'));
+                });
+            });
+            apply('all');
+        })();
+    </script>
 </body>
 </html>
