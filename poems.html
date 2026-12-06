@@ -4,91 +4,161 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Poems - LokalZine</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Classic Filipino poems and tula, collected in one anthology.">
+    <meta name="theme-color" content="#5f1119">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
+
     <style>
-        .poems-list-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
+        :root {
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-deep: #2e0a0e; --maroon-soft: #f3e6e3; --gold: #c9a24a; --gold-soft: #f0d9a0;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --ink-soft: #5a4a47; --muted: #7d6b68; --line: #e6d9c2;
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
-        .poem-row-card {
-            display: flex;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
-            border: 1px solid #E6DCD0;
-            transition: transform 0.2s;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.6; min-height: 100vh;
+            background:
+                radial-gradient(900px 520px at 100% 380px, rgba(201, 162, 74, .14), transparent 62%),
+                radial-gradient(800px 520px at 0% 900px, rgba(128, 26, 36, .06), transparent 62%),
+                var(--cream);
         }
-        .poem-row-card:hover {
-            transform: translateY(-2px);
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            padding: 12px max(20px, calc((100% - 1180px) / 2)); background: rgba(255, 253, 249, .92);
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
         }
-        .poem-img-side {
-            width: 180px;
-            min-width: 180px;
-            height: 130px;
-            position: relative;
-            background-color: #f0f0f0;
+        .logo { flex: 1; }
+        .logo a { text-decoration: none; }
+        .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
+        .logo p { margin: 0; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+        nav { display: flex; gap: 4px; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--ink-soft); padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
+        nav a.active { background: var(--maroon); color: #fff; }
+        .header-right { flex: 1; }
+
+        /* ===== HERO (compact, balanced) ===== */
+        .hero {
+            position: relative; overflow: hidden; color: var(--cream); padding: 44px 0 48px;
+            background:
+                radial-gradient(520px 260px at 88% 0%, rgba(201, 162, 74, .20), transparent 65%),
+                linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon-deep) 100%);
         }
-        .poem-img-side img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .7; }
+        .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; }
+        .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: .74rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 14px; }
+        .kicker::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+        .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.12; margin: 0 0 14px; font-weight: normal; }
+        .hero h1 em { color: var(--gold-soft); }
+        .hero-copy p { margin: 0; max-width: 520px; font-size: 1rem; line-height: 1.65; color: rgba(247, 241, 227, .78); }
+
+        .hero-stats { display: flex; border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px; background: rgba(255, 255, 255, .05); backdrop-filter: blur(4px); }
+        .stat { padding: 18px 30px; text-align: center; min-width: 118px; }
+        .stat + .stat { border-left: 1px solid rgba(255, 255, 255, .14); }
+        .stat strong { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-weight: normal; color: var(--gold-soft); }
+        .stat span { display: block; margin-top: 4px; font-size: .7rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: rgba(247, 241, 227, .65); }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar { position: sticky; top: 66px; z-index: 2000; background: rgba(247, 241, 227, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .filter-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            font: inherit; font-size: .86rem; font-weight: 600; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line);
+            padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s;
         }
-        .poem-badge {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: #3A604A;
-            color: white;
-            font-size: 10px;
-            font-weight: bold;
-            padding: 3px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
+        .chip:hover { border-color: var(--maroon); color: var(--maroon); }
+        .chip.active { background: var(--maroon-dark); border-color: var(--maroon-dark); color: #fff; }
+        .tools { display: flex; align-items: center; gap: 16px; }
+        .find { position: relative; }
+        .find input {
+            width: 220px; padding: 8px 14px 8px 36px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .88rem; color: var(--ink); outline: none;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23801a24' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center / 15px;
+            transition: border-color .2s, box-shadow .2s;
         }
-        .poem-text-side {
-            padding: 15px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            text-align: left;
-            flex-grow: 1;
+        .find input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(128, 26, 36, .12); }
+        .count { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+        /* ===== ANTHOLOGY LIST ===== */
+        .anthology { display: grid; gap: 16px; padding: 32px 0 10px; counter-reset: poem; }
+        .poem-row {
+            counter-increment: poem; position: relative; display: grid; grid-template-columns: 72px 112px 1fr 56px; align-items: center; gap: 26px;
+            padding: 22px 28px 22px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(74, 44, 42, .05); text-decoration: none; overflow: hidden;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
         }
-        .poem-text-side h3 {
-            margin: 0 0 5px 0;
-            font-size: 18px;
-            color: #2F3E36;
-            font-family: 'Georgia', serif;
+        .poem-row::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--maroon); transform: scaleY(0); transition: transform .25s; }
+        .poem-row:hover, .poem-row:focus-visible { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(128, 26, 36, .12); border-color: rgba(128, 26, 36, .4); }
+        .poem-row:hover::before, .poem-row:focus-visible::before { transform: scaleY(1); }
+        .poem-row.hidden { display: none; }
+
+        .poem-num { font-family: var(--serif); font-style: italic; font-size: 2.6rem; line-height: 1; color: #dccfb4; transition: color .25s; }
+        .poem-num::before { content: counter(poem, decimal-leading-zero); }
+        .poem-row:hover .poem-num { color: var(--maroon); }
+
+        .poem-cover { width: 112px; height: 140px; border-radius: 10px; overflow: hidden; background: var(--maroon-soft); box-shadow: 0 8px 20px rgba(74, 44, 42, .18); transform: rotate(-2deg); transition: transform .3s, box-shadow .3s; }
+        .poem-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .poem-row:hover .poem-cover { transform: rotate(0) scale(1.05); box-shadow: 0 14px 28px rgba(128, 26, 36, .25); }
+
+        .poem-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .poem-author { font-size: .72rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); filter: brightness(.82); }
+        .poem-tag { font-size: .68rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--maroon); background: var(--maroon-soft); padding: 3px 10px; border-radius: 999px; }
+        .poem-title { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.2; margin: 0 0 8px; color: var(--ink); font-weight: normal; }
+        .poem-desc { margin: 0; color: var(--ink-soft); font-size: .96rem; max-width: 560px; }
+
+        .poem-go { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--maroon); transition: background .25s, color .25s, border-color .25s, transform .25s; }
+        .poem-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .poem-row:hover .poem-go { background: var(--maroon); border-color: var(--maroon); color: #fff; transform: translateX(4px); }
+
+        .empty { display: none; text-align: center; padding: 60px 20px; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.1rem; }
+        .empty.show { display: block; }
+
+        /* ===== CLOSING NOTE ===== */
+        .closing { margin-top: 44px; text-align: center; padding: 40px 20px 52px; }
+        .closing::before { content: ""; display: block; width: 64px; height: 2px; margin: 0 auto 26px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .closing .mark { font-family: var(--serif); font-size: 3.4rem; line-height: .6; color: var(--gold); }
+        .closing p { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--ink-soft); max-width: 520px; margin: 10px auto 0; }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 20px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
+        .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            header { flex-wrap: wrap; }
+            .header-right { display: none; }
+            nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { white-space: nowrap; }
+            .filter-bar { top: 112px; }
         }
-        .poem-text-side p {
-            margin: 0 0 12px 0;
-            color: #666;
-            font-size: 13px;
-            line-height: 1.4;
+        @media (max-width: 860px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+            .hero-stats { width: 100%; }
+            .stat { flex: 1; padding: 14px 10px; min-width: 0; }
         }
-        .btn-read.btn-green {
-            background-color: #3A604A;
-            color: white;
-            padding: 6px 14px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-            transition: background 0.2s;
+        @media (max-width: 760px) {
+            .hero { padding: 34px 0 38px; }
+            .poem-row { grid-template-columns: 96px 1fr; gap: 18px; padding: 16px; border-radius: 16px; }
+            .poem-num { display: none; }
+            .poem-cover { width: 96px; height: 124px; }
+            .poem-go { display: none; }
+            .find input { width: 100%; }
+            .tools { width: 100%; justify-content: space-between; }
+            .find { flex: 1; }
         }
-        .btn-read.btn-green:hover {
-            background-color: #274233;
-        }
-        @media (max-width: 650px) {
-            .poem-row-card {
-                flex-direction: column;
-            }
-            .poem-img-side {
-                width: 100%;
-                height: 140px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .poem-row, .poem-row::before, .poem-cover, .poem-go, .poem-num, .chip { transition: none; }
+            .poem-row:hover, .poem-row:focus-visible { transform: none; }
         }
     </style>
 </head>
@@ -96,112 +166,179 @@
 
     <header>
         <div class="logo">
-            <a href="index.html" style="text-decoration: none; color: inherit;">
+            <a href="./">
                 <h2>LokalZine</h2>
-                <p>Basa. Isipin. Pahalagahan.</p>
+                <p>Read. Reflect. Appreciate.</p>
             </a>
         </div>
-        <nav>
-            <a href="index.html">Home</a>
+        <nav aria-label="Main">
+            <a href="./">Home</a>
             <a href="stories.html">Stories</a>
             <a href="poems.html" class="active">Poems</a>
             <a href="essays.html">Essays</a>
-            <a href="quizzes.html">Quizzes</a>  
+            <a href="quizzes.html">Quizzes</a>
             <a href="activities.html">Activities</a>
         </nav>
-        <!-- FIX: Tinago ang laman pero pinanatili ang spacing ng layout -->
-        <div class="header-right" style="visibility: hidden;">
-            <div class="search-bar"><input type="text"></div>
-            <div class="profile-icon">👤</div>
-        </div>
+        <div class="header-right"></div>
     </header>
 
-    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
-        <div class="featured-column" style="width: 100%;">
-            <div class="section-title-row" style="margin-bottom: 25px;">
-                <h2>Explore Filipino Poems</h2>
-                <p style="color: #666; margin-top: 5px;">Feel the depth of words through rhythmic verses, classic tula, and emotional expressions.</p>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="kicker">Filipino Poetry</span>
+                <h1>Verses that carry a <em>nation</em>.</h1>
+                <p>Feel the depth of words through rhythmic verses, classic tula, and emotional expressions that shaped how Filipinos love, grieve, and fight for home.</p>
             </div>
-
-            <div class="poems-list-container">
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                        <img src="images/kabata.png" alt="Sa Aking Mga Kabata">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Sa Aking Mga Kabata</h3>
-                        <p>A timeless call for the youth to love their native language and be the hope of the nation.</p>
-                        <a href="sa-aking-mga-kababata.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                        <img src="images/mi-ultimo-adios.png" alt="Mi Ultimo Adios">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Mi Último Adiós</h3>
-                        <p>Dr. José Rizal's poignant farewell masterpiece filled with profound patriotism and grace.</p>
-                        <a href="mi-ultimo-adios.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                        <img src="images/florante.jpg" alt="Florante at Laura">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Florante at Laura</h3>
-                        <p>Francisco Balagtas' historical masterpiece charting love, justice, and societal struggles.</p>
-                        <a href="florante-at-laura.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                        <img src="images/isang-dipang-langit.png" alt="Isang Dipang Langit">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Isang Dipang Langit</h3>
-                        <p>Amado V. Hernandez's powerful raw reflection on freedom, hope, and resilience written from behind prison bars.</p>
-                        <a href="isang-dipang-langit.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                        <img src="images/ang-pagbabalik.png" alt="Ang Pagbabalik">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Ang Pagbabalik</h3>
-                        <p>Jose Corazon de Jesus' heartbreaking narrative poem dealing with love, anticipation, and sudden loss.</p>
-                        <a href="ang-pagbabalik.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="poem-row-card">
-                    <div class="poem-img-side">
-                        <span class="poem-badge">Poem</span>
-                      <img src="images/pag-ibig-sa-tinubuang-lupa.png" alt="Pag-ibig sa Tinubuang Lupa">
-                    </div>
-                    <div class="poem-text-side">
-                        <h3>Pag-ibig sa Tinubuang Lupa</h3>
-                        <p>Andres Bonifacio's stirring, urgent call demanding pure love and ultimate sacrifice for the motherland.</p>
-                        <a href="pag-ibig-sa-tinubuang-lupa.html" class="btn-read btn-green" style="text-decoration: none;">Read Poem &rarr;</a>
-                    </div>
-                </div>
+            <div class="hero-stats" aria-label="Collection at a glance">
+                <div class="stat"><strong id="statPoems">6</strong><span>Poems</span></div>
+                <div class="stat"><strong>4</strong><span>Themes</span></div>
+                <div class="stat"><strong>Free</strong><span>To read</span></div>
             </div>
         </div>
+    </section>
+
+    <!-- ===== FILTER BAR ===== -->
+    <div class="filter-bar">
+        <div class="container filter-inner">
+            <div class="chips" role="group" aria-label="Filter poems by theme">
+                <button type="button" class="chip active" data-filter="all">All</button>
+                <button type="button" class="chip" data-filter="patriotism">Patriotism</button>
+                <button type="button" class="chip" data-filter="love">Love &amp; Loss</button>
+                <button type="button" class="chip" data-filter="freedom">Freedom</button>
+                <button type="button" class="chip" data-filter="language">Language</button>
+            </div>
+            <div class="tools">
+                <div class="find"><input type="search" id="poemSearch" placeholder="Search title or poet" aria-label="Search poems" autocomplete="off"></div>
+                <span class="count" id="poemCount" aria-live="polite"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ANTHOLOGY ===== -->
+    <main class="container">
+        <div class="anthology" id="anthology">
+
+            <a class="poem-row" href="sa-aking-mga-kababata.html" data-theme-tag="language" data-search="sa aking mga kabata classic tula">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/kabata.png" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">Classic Tula</span><span class="poem-tag">Language</span></div>
+                    <h3 class="poem-title">Sa Aking Mga Kabata</h3>
+                    <p class="poem-desc">A timeless call for the youth to love their native language and be the hope of the nation.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+            <a class="poem-row" href="mi-ultimo-adios.html" data-theme-tag="patriotism" data-search="mi último adiós ultimo adios josé rizal jose rizal">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/mi-ultimo-adios.png" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">José Rizal</span><span class="poem-tag">Patriotism</span></div>
+                    <h3 class="poem-title">Mi Último Adiós</h3>
+                    <p class="poem-desc">Dr. José Rizal's poignant farewell masterpiece filled with profound patriotism and grace.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+            <a class="poem-row" href="florante-at-laura.html" data-theme-tag="love" data-search="florante at laura francisco balagtas">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/florante.jpg" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">Francisco Balagtas</span><span class="poem-tag">Love &amp; Loss</span></div>
+                    <h3 class="poem-title">Florante at Laura</h3>
+                    <p class="poem-desc">Francisco Balagtas' historical masterpiece charting love, justice, and societal struggles.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+            <a class="poem-row" href="isang-dipang-langit.html" data-theme-tag="freedom" data-search="isang dipang langit amado v. hernandez">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/isang-dipang-langit.png" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">Amado V. Hernandez</span><span class="poem-tag">Freedom</span></div>
+                    <h3 class="poem-title">Isang Dipang Langit</h3>
+                    <p class="poem-desc">Amado V. Hernandez's powerful, raw reflection on freedom, hope, and resilience written from behind prison bars.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+            <a class="poem-row" href="ang-pagbabalik.html" data-theme-tag="love" data-search="ang pagbabalik jose corazon de jesus">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/ang-pagbabalik.png" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">Jose Corazon de Jesus</span><span class="poem-tag">Love &amp; Loss</span></div>
+                    <h3 class="poem-title">Ang Pagbabalik</h3>
+                    <p class="poem-desc">Jose Corazon de Jesus' heartbreaking narrative poem dealing with love, anticipation, and sudden loss.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+            <a class="poem-row" href="pag-ibig-sa-tinubuang-lupa.html" data-theme-tag="patriotism" data-search="pag-ibig sa tinubuang lupa andres bonifacio">
+                <div class="poem-num" aria-hidden="true"></div>
+                <div class="poem-cover"><img src="images/pag-ibig-sa-tinubuang-lupa.png" alt="" loading="lazy"></div>
+                <div>
+                    <div class="poem-meta"><span class="poem-author">Andres Bonifacio</span><span class="poem-tag">Patriotism</span></div>
+                    <h3 class="poem-title">Pag-ibig sa Tinubuang Lupa</h3>
+                    <p class="poem-desc">Andres Bonifacio's stirring, urgent call demanding pure love and ultimate sacrifice for the motherland.</p>
+                </div>
+                <div class="poem-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            </a>
+
+        </div>
+
+        <div class="empty" id="emptyState">No poems match that search. Try another title or poet.</div>
+
+        <section class="closing" aria-label="Closing note">
+            <div class="mark" aria-hidden="true">&ldquo;</div>
+            <p>A poem is finished when the reader makes it their own.</p>
+        </section>
     </main>
 
-    <footer style="margin-top: 50px;">
-        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    <footer>
+        <div class="container">
+            <div class="footer-brand">LokalZine</div>
+            <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
+        </div>
     </footer>
 
+    <script>
+        (function () {
+            var rows = document.querySelectorAll('#anthology .poem-row');
+            var chips = document.querySelectorAll('.chip');
+            var input = document.getElementById('poemSearch');
+            var count = document.getElementById('poemCount');
+            var empty = document.getElementById('emptyState');
+            var theme = 'all';
+
+            function apply() {
+                var q = input.value.trim().toLowerCase();
+                var shown = 0;
+                rows.forEach(function (row) {
+                    var okTheme = theme === 'all' || row.getAttribute('data-theme-tag') === theme;
+                    var okText = !q || row.getAttribute('data-search').indexOf(q) !== -1;
+                    var show = okTheme && okText;
+                    row.classList.toggle('hidden', !show);
+                    if (show) shown++;
+                });
+                count.textContent = shown + (shown === 1 ? ' poem' : ' poems');
+                empty.classList.toggle('show', shown === 0);
+            }
+
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(function (c) { c.classList.remove('active'); });
+                    chip.classList.add('active');
+                    theme = chip.getAttribute('data-filter');
+                    apply();
+                });
+            });
+            input.addEventListener('input', apply);
+            var statEl = document.getElementById('statPoems');
+            if (statEl) statEl.textContent = rows.length;
+            apply();
+        })();
+    </script>
 </body>
 </html>
