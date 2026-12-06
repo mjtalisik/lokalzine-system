@@ -1,119 +1,125 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="tl" data-theme="light" data-poem="pagbabalik">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ang Pagbabalik - LokalZine</title>
-    <style>
-        body {
-            background-color: #f4f1ea;
-            font-family: Georgia, 'Times New Roman', serif;
-            margin: 0;
-            padding: 30px 20px;
-            color: #2c241e;
-        }
-        .main-paper {
-            max-width: 820px;
-            width: 100%;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border: 1px solid #8c3b3b;
-            padding: 6px;
-            box-sizing: border-box;
-        }
-        .inner-paper {
-            border: 1px solid #d4c8b8;
-            padding: 45px 60px 70px 60px;
-        }
-        .back-link {
-            display: inline-block;
-            color: #8c3b3b;
-            text-decoration: none;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 35px;
-        }
-        .back-link:hover {
-            text-decoration: underline;
-        }
-        .header-box {
-            text-align: center;
-        }
-        .header-box h1 {
-            font-size: 36px;
-            color: #5c2a1d;
-            margin: 0 0 12px 0;
-            font-weight: normal;
-        }
-        .header-box p {
-            font-style: italic;
-            color: #6e655f;
-            font-size: 15px;
-            margin: 0;
-        }
-        .divider {
-            border: 0;
-            height: 1px;
-            background-color: #e5dec9;
-            margin: 35px auto 45px auto;
-            width: 85%;
-        }
-        .stanza-list {
-            width: 100%;
-            margin: 0 auto;
-            text-align: center;
-            font-size: 17px;
-            line-height: 1.85;
-            color: #2c241e;
-        }
-        .stanza {
-            margin-bottom: 32px;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ang Pagbabalik - LokalZine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4a24f;--bg:#f5ede2;--paper:#fffdf9;--ink:#2a2123;--muted:#7a6a6c;--line:#e6d9c8;--note:#f7eddc;--accent:#6b1a2b;--btn:#6b1a2b;--h1:#3f0d1b;--h2:#6b1a2b;--h3:#9a3b3a;
+--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Figtree','Segoe UI',system-ui,sans-serif;--size:1.35rem}
+/* each poem gets a palette that fits its mood */
+[data-theme=sepia]{--bg:#e9dcc2;--paper:#f6ecd6;--ink:#3b2f22;--muted:#7d6b52;--line:#d8c7a5;--note:#ecdcb8}
+[data-theme=dark]{--bg:#140f11;--paper:#211a1c;--ink:#efe4dc;--muted:#a9979a;--line:#3a2d31;--accent:#e8b4bd;--note:#2c2326}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:30}
+.nav{position:absolute;top:0;left:0;right:0;z-index:5}
+.nav-in{max-width:1040px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.5rem;font-weight:500;color:#fff;text-decoration:none}
+.back{font-family:var(--sans);font-size:.92rem;font-weight:500;color:#fff;text-decoration:none;padding:9px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;transition:background .2s}
+.back:hover{background:rgba(255,255,255,.18)}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:130px 24px 150px;background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%)}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.hero h1{font-weight:400;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:0 0 18px;letter-spacing:-.015em}
+.byline{font-family:var(--sans);font-size:1.05rem;color:#f3dfd0;margin:0}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:22px;font-family:var(--sans);font-size:.85rem;flex-wrap:wrap}
+.chips span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block;z-index:3}
+.edge path{fill:var(--bg);transition:fill .3s}
+/* hero art per poem */
+.tools{position:sticky;top:12px;z-index:20;max-width:760px;margin:-26px auto 0;padding:0 16px}
+.tools-in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 12px;box-shadow:0 8px 28px rgba(0,0,0,.12);font-family:var(--sans);font-size:.88rem;transition:background .3s}
+.group{display:flex;align-items:center;gap:6px}
+.tools button{font:inherit;font-weight:600;min-width:36px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;transition:background .2s}
+.tools button:hover{background:var(--note)}
+.tools button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.sw{width:36px;padding:0!important;font-size:0}
+.sw::before{content:"";display:block;width:16px;height:16px;border-radius:50%;margin:auto;border:2px solid var(--gold)}
+.sw[data-t=light]::before{background:#fffdf9}.sw[data-t=sepia]::before{background:#e9dcc2}.sw[data-t=dark]::before{background:#211a1c}
+.tools .sw[aria-pressed=true]{background:var(--note);border-color:var(--gold)}
+.sheet{max-width:760px;margin:22px auto 40px;background:var(--paper);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.1);padding:clamp(34px,7vw,72px) clamp(22px,7vw,76px);transition:background .3s}
+.poem{font-size:var(--size);line-height:1.85}
+.stanza{display:grid;grid-template-columns:34px 1fr;gap:14px;margin:0 0 2.1em}
+.n{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--gold);padding-top:.7em}
+.lines{margin:0}.lines span{display:block}
+.drop::first-letter{float:left;font-size:3.6em;line-height:.82;padding:.08em .12em 0 0;font-weight:500;color:var(--accent)}
+.note{display:none;grid-column:2;margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--gold);background:var(--note);border-radius:0 10px 10px 0;font-family:var(--sans);font-size:.92rem;line-height:1.6}
+.meanings .note{display:block}
+.about{margin-top:48px;padding:26px 28px;background:var(--note);border-radius:14px}
+.about h2{margin:0 0 8px;font-size:1.25rem;font-weight:600;color:var(--accent)}
+.about p{margin:0;font-size:1.05rem;line-height:1.7}
+.poet{display:flex;gap:18px;align-items:center;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.avatar{flex:none;width:58px;height:58px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.poet h3{margin:0 0 2px;font-size:1.1rem}.poet p{margin:0;font-family:var(--sans);font-size:.92rem;color:var(--muted);line-height:1.5}
+.next{max-width:760px;margin:0 auto 40px;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap}
+.next a{flex:1;min-width:220px;text-decoration:none;font-family:var(--sans);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;transition:border-color .2s}
+.next a:hover{border-color:var(--gold)}.next a.r{text-align:right}
+.next small{display:block;color:var(--muted);margin-bottom:4px}
+.next b{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--accent)}
+footer{text-align:center;font-family:var(--sans);font-size:.85rem;color:var(--muted);padding:0 24px 48px}
+@media (max-width:560px){.stanza{grid-template-columns:1fr;gap:4px}.note{grid-column:1}.n{padding:0}.tools-in{border-radius:22px}.hero{padding:110px 20px 130px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.trees{position:absolute;left:0;right:0;bottom:20px;width:100%;height:120px;z-index:1}
+/* header artwork: one motif per poem, same maroon palette */
+[data-poem=kababata] .hero::before{left:50%;bottom:-170px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:radial-gradient(circle,#ffd48a 0%,#f0a04b 38%,rgba(240,160,75,0) 70%);opacity:.9}
+[data-poem=adios] .hero::before{inset:0;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 30% 38%,#fff8,transparent),radial-gradient(2px 2px at 68% 14%,#fffa,transparent),radial-gradient(1.5px 1.5px at 86% 34%,#fff8,transparent),radial-gradient(1.5px 1.5px at 52% 10%,#fff7,transparent),radial-gradient(1.5px 1.5px at 20% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 78% 62%,#fff6,transparent)}
+[data-poem=adios] .hero::after{left:50%;bottom:-70px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.5),rgba(255,236,200,0) 70%)}
+[data-poem=florante] .hero::before{top:90px;right:12%;width:70px;height:70px;border-radius:50%;background:#f0e4cf;box-shadow:0 0 50px 16px rgba(240,228,207,.22)}
+[data-poem=pagbabalik] .hero::before{inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 1px,transparent 1px 15px)}
+[data-poem=pagbabalik] .hero::after{left:50%;bottom:-120px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.5),rgba(255,214,150,0) 65%)}
+[data-poem=tinubuang] .hero::before{inset:0;background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(255,225,160,.18) 0 5deg,transparent 5deg 15deg)}
+[data-poem=dipang] .hero::before{top:100px;right:9%;width:150px;height:100px;background:linear-gradient(#a9cfe8,#e3eef5);border-radius:4px}
+[data-poem=dipang] .hero::after{inset:0;z-index:1;background:repeating-linear-gradient(90deg,rgba(25,8,14,.9) 0 12px,transparent 12px 92px)}
+@media (max-width:560px){[data-poem=dipang] .hero::before{display:none}}
+
+</style>
 </head>
 <body>
-    <div class="main-paper">
-        <div class="inner-paper">
-            <a href="poems.html" class="back-link">&larr; Bumalik sa mga Tula</a>
-            
-            <div class="header-box">
-                <h1>Ang Pagbabalik</h1>
-                <p>Tula ni Jose Corazon de Jesus</p>
-            </div>
+<div class="progress" id="progress"></div>
+<header class="nav"><div class="nav-in"><a class="brand" href="index.html">LokalZine</a><a class="back" href="poems.html">← All poems</a></div></header>
+<section class="hero">
+<div class="hero-in"><h1>Ang Pagbabalik</h1><p class="byline">A poem by José Corazon de Jesus</p><div class="chips"><span>Love & Loss</span><span>Elegy</span><span>3 stanzas</span></div></div>
+<svg class="edge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 0 300 30 T600 30 T900 30 T1200 25 V70 H0Z"/></svg>
+</section>
+<div class="tools"><div class="tools-in">
+<div class="group"><button id="mean" aria-pressed="false">Show meanings</button></div>
+<div class="group" role="group" aria-label="Text size"><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button></div>
+<div class="group" role="group" aria-label="Page color"><button class="sw" data-t="light" aria-label="Light" aria-pressed="true">Light</button><button class="sw" data-t="sepia" aria-label="Sepia" aria-pressed="false">Sepia</button><button class="sw" data-t="dark" aria-label="Dark" aria-pressed="false">Dark</button></div>
+</div></div>
+<main class="sheet" id="sheet">
+<article class="poem">
+<div class="stanza"><span class="n">1</span><p class="lines drop"><span>Babahagya ko nang sa noo’y nahagkan,</span><span>Sa mata ko’y luha ang nangag-unahan;</span><span>Isang panyong puti ang ikinakaway,</span><span>Nang siya’y iwan ko sa tabi ng hagdan:</span><span>Sa gayong kalungkot na paghihiwalay,</span><span>Mamatay ako, siya’y nalulumbay!</span></p><p class="note">The speaker says goodbye to his beloved, who waves a white handkerchief. Both are heavy with tears.</p></div>
+<div class="stanza"><span class="n">2</span><p class="lines"><span>Nang sa tarangkahan, ako’y makabagtas</span><span>Pasigaw ang sabing, “Magbalik ka agad!”</span><span>Ang sagot ko’y “Oo, hindi magluluwat!”</span><span>Nakangiti akong luha’y nalaglag...</span><span>At ako’y umalis, tinunton ang landas,</span><span>Nabiyak ang puso’t naiwan ang kabiyak.</span></p><p class="note">She calls out for him to return soon. He promises with a smile through tears, but leaves with a broken heart.</p></div>
+<div class="stanza"><span class="n">3</span><p class="lines"><span>Nang ako’y umuwi, mata’y lumuluha,</span><span>Ang abang puso ko’y tila kinakaba;</span><span>Sa pinto ng bahay, ako’y nagtaka,</span><span>Walang sumalubong na sinta ko’t mutya;</span><span>At nang pumasok na sa silid na sinta,</span><span>Nakaburol na siya’t malamig na bangkay!</span></p><p class="note">He comes home to find no one waiting. Inside, he finds her laid out in her wake, already gone.</p></div>
+</article>
+<div class="about"><h2>About this poem</h2><p>A sad story told in three short scenes: the goodbye, the promise and the return. The quiet dusk and rain on this page match its sorrow.</p></div>
+<div class="poet"><div class="avatar" aria-hidden="true">J</div><div><h3>José Corazon de Jesus</h3><p>Known by the pen name Huseng Batute, a beloved Tagalog poet.</p></div></div>
+</main>
+<nav class="next" aria-label="More reading"><a href="poems.html"><small>Keep reading</small><b>Browse all poems</b></a></nav>
+<footer>LokalZine · Filipino Literature for a Brighter Future</footer>
+<script>
+(function(){
+  var root=document.documentElement,bar=document.getElementById('progress'),sheet=document.getElementById('sheet');
+  function upd(){var m=root.scrollHeight-root.clientHeight;bar.style.width=(m>0?root.scrollTop/m*100:0)+'%'}
+  addEventListener('scroll',upd,{passive:true});upd();
+  var size=1.35;
+  function setSize(v){size=Math.min(1.9,Math.max(1.05,v));root.style.setProperty('--size',size+'rem')}
+  document.getElementById('larger').onclick=function(){setSize(size+.1)};
+  document.getElementById('smaller').onclick=function(){setSize(size-.1)};
+  var mean=document.getElementById('mean');
+  mean.onclick=function(){var on=mean.getAttribute('aria-pressed')!=='true';mean.setAttribute('aria-pressed',on);mean.textContent=on?'Hide meanings':'Show meanings';sheet.classList.toggle('meanings',on)};
+  var sw=document.querySelectorAll('.sw');
+  function theme(t){root.setAttribute('data-theme',t);sw.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});try{localStorage.setItem('lz-theme',t)}catch(e){}}
+  sw.forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
+  try{var s=localStorage.getItem('lz-theme');if(s)theme(s)}catch(e){}
+})();
 
-            <hr class="divider">
-
-            <div class="stanza-list">
-                <div class="stanza">
-                    Babahagya ko nang sa noo’y nahagkan,<br>
-                    Sa mata ko’y luha ang nangag-unahan;<br>
-                    Isang panyong puti ang ikinakaway,<br>
-                    Nang siya’y iwan ko sa tabi ng hagdan:<br>
-                    Sa gayong kalungkot na paghihiwalay,<br>
-                    Mamatay ako, siya’y nalulumbay!
-                </div>
-
-                <div class="stanza">
-                    Nang sa tarangkahan, ako’y makabagtas<br>
-                    Pasigaw ang sabing, “Magbalik ka agad!”<br>
-                    Ang sagot ko’y “Oo, hindi magluluwat!”<br>
-                    Nakangiti akong luha’y nalaglag...<br>
-                    At ako’y umalis, tinunton ang landas,<br>
-                    Nabiyak ang puso’t naiwan ang kabiyak.
-                </div>
-
-                <div class="stanza">
-                    Nang ako’y umuwi, mata’y lumuluha,<br>
-                    Ang abang puso ko’y tila kinakaba;<br>
-                    Sa pinto ng bahay, ako’y nagtaka,<br>
-                    Walang sumalubong na sinta ko’t mutya;<br>
-                    At nang pumasok na sa silid na sinta,<br>
-                    Nakaburol na siya’t malamig na bangkay!
-                </div>
-            </div>
-        </div>
-    </div>
+</script>
 </body>
 </html>
