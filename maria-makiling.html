@@ -133,11 +133,20 @@
 
         .reader-bar { margin-top: 20px; }
         .story-content { margin-top: 26px; line-height: 1.85; }
-        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
-        .chapter h2 { font-size: 1.4rem; }
+        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); scroll-margin-top: 90px; }
+        .chapter h2 { font-size: 1.4rem; line-height: 1.3; }
         .gist { display: none; margin-top: 16px; padding: 12px 16px; background: var(--maroon-soft); border-radius: 14px; font-family: var(--sans); font-size: .92rem; line-height: 1.55; color: var(--body); }
         .gist::before { content: "In English: "; font-weight: 700; color: var(--accent); }
         .show-gist .gist { display: block; }
+
+        /* ===== CHAPTER LIST (jump links) ===== */
+        .toc { width: min(720px, 100% - 40px); margin: 16px auto 0; text-align: center; }
+        .toc-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .toc-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .toc-list a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: .82rem; font-weight: 600; color: var(--accent); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px 5px 6px; transition: background .2s, border-color .2s; }
+        .toc-list a:hover { background: var(--maroon-soft); border-color: var(--accent); }
+        .toc-list .n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--maroon-soft); font-size: .72rem; font-weight: 700; }
+        .toc-list a:hover .n { background: var(--paper); }
 
         .fact { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 18px; padding: 22px 26px; }
         .fact-icon { font-size: 1.8rem; line-height: 1; }
@@ -155,7 +164,7 @@
             .chapter { padding: 20px 20px 22px; }
             .fact { flex-direction: column; }
         }
-        @media print { .glance, .gist { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
+        @media print { .glance, .gist, .toc { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
 
         /* ===== STORY PAGES: extras ===== */
         .characters { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -341,46 +350,148 @@
         </div>
     </div>
 
-    <!-- ============ STORY TEXT (Tagalog, unchanged) ============ -->
+    <!-- ============ CHAPTER LIST ============ -->
+    <nav class="toc" aria-label="Chapters">
+        <span class="toc-label">Jump to a chapter</span>
+        <div class="toc-list" lang="tl">
+            <a href="#ch1"><span class="n">1</span>Ang Bundok Makiling</a>
+            <a href="#ch2"><span class="n">2</span>Ang Diwatang Mapagmahal</a>
+            <a href="#ch3"><span class="n">3</span>Ang mga Biyaya</a>
+            <a href="#ch4"><span class="n">4</span>Ang Alahas sa Piyesta</a>
+            <a href="#ch5"><span class="n">5</span>Ang Pang-aabuso</a>
+            <a href="#ch6"><span class="n">6</span>Ang Pagtataksil sa Tiwala</a>
+            <a href="#ch7"><span class="n">7</span>Ang Pagtatago</a>
+            <a href="#ch8"><span class="n">8</span>Ang Paalala ng Bundok</a>
+        </div>
+    </nav>
+
+    <!-- ============ STORY TEXT (Tagalog, full retelling) ============ -->
     <article class="story-content" id="storyText" lang="tl">
-        <section class="chapter">
-            <h2><span class="num">1</span>Ang Tagapangalaga ng Bundok</h2>
+        <section class="chapter" id="ch1">
+            <h2><span class="num">1</span>Ang Bundok Makiling</h2>
             <p>
-                Sa kagubatan ng Bundok Makiling, naninirahan ang isang maganda at engkantadang nagngangalang <strong>Maria Makiling</strong>. Siya ay kilala sa kanyang mahabang itim na buhok, maamong mukha, at busilak na puso. Siya ang tagapangalaga ng mga puno, halaman, at mga hayop sa bundok.
+                Noong unang panahon, sa lalawigan ng Laguna, may isang matayog na bundok na tinatawag na Makiling. Tuwing umaga,
+                binabalot ito ng manipis na hamog, at sa ilalim ng sikat ng araw ay kumikinang ang mga dahon na parang mga luntiang
+                hiyas. Mayabong ang kagubatan nito: may matatayog na puno, makukulay na bulaklak, malalamig na batis, at napakaraming
+                ibon at hayop na malayang namumuhay.
             </p>
-            <div class="gist">Maria Makiling, a beautiful and kind enchantress, lives in the forest of Mount Makiling. She protects its trees, plants and animals.</div>
+            <p>
+                Ayon sa mga matatanda, ang bundok ay may tagapangalaga, isang engkantadang nagngangalang <strong>Maria Makiling</strong>.
+                Maganda raw siya, may mahabang itim na buhok na umaabot hanggang baywang, maamong mukha, at mga matang kasinglalim ng
+                tahimik na lawa. Kilala siya sa kanyang busilak na puso, at siya ang nag-aalaga sa bawat puno, halaman, at hayop sa
+                bundok.
+            </p>
+            <div class="gist">Long ago in Laguna, Mount Makiling is wrapped in morning mist, rich with tall trees, flowers, cool streams, and countless birds and animals. The elders say it has a guardian, the beautiful and kind-hearted enchantress Maria Makiling, with long black hair and gentle eyes.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">2</span>Ang mga Biyaya</h2>
+        <section class="chapter" id="ch2">
+            <h2><span class="num">2</span>Ang Diwatang Mapagmahal</h2>
             <p>
-                Noong unang panahon, madalas bumaba si Maria sa bayan upang makisalamuha sa mga tao. Nagbibigay siya ng mga prutas, gulay, at mga luya na milagrong nagiging ginto kapag dinala ng mga tao sa kanilang tahanan. Ang tanging hiling lang ni Maria ay alagaan ang bundok at huwag maging matakaw o mapanira.
+                Noong unang panahon, hindi nagtatago si Maria sa mga tao. Madalas siyang bumaba sa bayan upang makisalamuha sa mga
+                taganayon, at tinatanggap siya ng lahat nang may paggalang. Kapag may nagkakasakit, nag-aabot siya ng mga halamang gamot
+                mula sa bundok. Kapag may naliligaw na manlalakbay sa gubat, ginagabayan niya ito hanggang makalabas nang ligtas, at
+                tahimik siyang umaalis bago pa man makapagpasalamat ang tao.
             </p>
-            <div class="gist">She often visits the town and gives fruits, vegetables and ginger that turn to gold. All she asks is that people care for the mountain and are not greedy.</div>
+            <p>
+                Madalas din siyang makita sa mga palayan tuwing anihan. Tinutulungan niya ang mga mahihirap na magsasaka, at sa mga bata
+                ay nagbibigay siya ng matatamis na prutas mula sa bundok. Kaya naman minahal siya ng mga taga-bayan, at ang kanyang pangalan
+                ay binabanggit nang may pasasalamat.
+            </p>
+            <div class="gist">In the old days Maria did not hide from people. She often visits the town, gives medicinal plants to the sick, quietly guides lost travelers out of the forest, helps poor farmers at harvest time, and gives sweet fruit to children. The townspeople love her.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">3</span>Ang Pang-aabuso</h2>
+        <section class="chapter" id="ch3">
+            <h2><span class="num">3</span>Ang mga Biyaya</h2>
             <p>
-                Ngunit dumating ang panahon na umabuso ang ilang mga tao. Nagsimula silang magputol ng mga puno nang walang pakundangan, pumatay ng mga hayop para sa sariling interes, at magnakaw sa mga ari-arian ng bundok. May mga pagkakataon din na sinasaktan o niloloko ng mga mortal ang kanyang tiwala.
+                Ibinahagi ni Maria ang yaman ng bundok sa mga nangangailangan. Binibigyan niya ang mga tao ng sariwang prutas, gulay,
+                at mga luya. Ang pinakamahiwaga sa lahat, kapag dinala ng mga tao sa kanilang tahanan ang mga luya, milagrong nagiging
+                ginto ang mga ito. Dahil dito, napakain ng maraming pamilya ang kanilang mga anak at naiahon ang sarili sa hirap.
             </p>
-            <div class="gist">In time, some people take advantage. They cut down trees, kill animals for themselves, steal from the mountain and betray her trust.</div>
+            <p>
+                Ngunit may isang tuntuning iniwan si Maria. Ang tanging hiling lamang niya ay alagaan ang bundok at huwag maging matakaw
+                o mapanira. &ldquo;Kumuha lamang kayo ng kailangan ninyo,&rdquo; sabi niya, &ldquo;at huwag ninyong sirain ang tahanan ng
+                mga halaman at hayop.&rdquo; Masayang sumang-ayon ang mga tao, at sa loob ng mahabang panahon, naging payapa ang bayan at
+                ang bundok.
+            </p>
+            <div class="gist">Maria shares the mountain's wealth with fruit, vegetables, and ginger that turns to gold when brought home, helping many families escape poverty. Her only rule is to take only what you need and never destroy the home of the plants and animals. For a long time, there is peace.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">4</span>Ang Pagtatago</h2>
+        <section class="chapter" id="ch4">
+            <h2><span class="num">4</span>Ang Alahas sa Piyesta</h2>
             <p>
-                Dahil sa matinding kalungkutan at galit sa kawalan ng utang na loob ng mga tao, nagpasya si Maria Makiling na magtago at hindi na muling magpakita sa bayan. Itinigil na niya ang pagbibigay ng mga biyaya at ginto.
+                Isa pa sa kabutihan ni Maria ay ang pagpapahiram niya ng mga alahas. Tuwing may piyesta o kasalan sa bayan, ang mga
+                dalagang walang maisuot ay umaakyat sa bundok upang humiram ng kanyang mga hiyas. Masayang ibinibigay ni Maria ang kanyang
+                mga perlas, singsing, at kuwintas. Ang tanging hiling niya ay ibalik ang mga ito pagkatapos ng pagdiriwang.
             </p>
-            <div class="gist">Saddened and angry at their lack of gratitude, Maria hides and never shows herself in town again. She stops giving her gifts.</div>
+            <p>
+                Sa loob ng maraming taon, tapat na isinauli ng mga tao ang kanyang mga alahas. Sa bawat piyesta ay kumikinang ang bayan,
+                at ang pangalan ni Maria ay itinatanghal sa lahat ng pagdiriwang. Para bang ang bundok at ang bayan ay iisang pamilya.
+            </p>
+            <div class="gist">Maria also lends her jewels, pearls, rings, and necklaces, to girls who have nothing to wear at fiestas and weddings. She only asks that they be returned afterward. For many years they always are, and the mountain and the town feel like one family.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">5</span>Ang Paalala ng Bundok</h2>
+        <section class="chapter" id="ch5">
+            <h2><span class="num">5</span>Ang Pang-aabuso</h2>
             <p>
-                Mula noon, hindi na siya nakita ng mga tao. Gayunpaman, naniniwala ang marami na nananatili pa rin si Maria Makiling sa bundok, at tuwing may malalakas na bagyo o ulan, ito raw ang kanyang paraan ng pagpapakita ng galit o pagpapaalala na dapat nating ingatan ang kalikasan.
+                Ngunit dumating ang panahon na nagbago ang ilang tao. Natuklasan nilang nagiging ginto ang mga luya, kaya hindi na sila
+                nasiyahan sa kaunti. Umakyat sila sa bundok upang kumuha ng higit sa kailangan nila, at ang iba ay nagtayo pa ng mga kubo
+                sa kagubatan upang magbantay.
             </p>
-            <div class="gist">She was never seen again. Many believe she still lives on the mountain, and that strong storms are her way of showing anger and reminding us to protect nature.</div>
+            <p>
+                Nagsimula ring magputol ng mga puno ang ilan nang walang pakundangan upang ibenta ang kahoy. Pumatay sila ng mga hayop para
+                sa sariling interes, at ninakaw nila ang mga bunga at halaman ng bundok. Dahan-dahang nagbago ang kagubatan: lumiit ang mga
+                batis, nawala ang mga ibon, at ang malalaking puno ay naging mga tuod.
+            </p>
+            <p>
+                Nakita ito ni Maria, at labis siyang nalungkot. Lumapit siya sa ilang taga-bayan at buong lambing silang pinaalalahanan.
+                Ngunit may mga nakinig lamang sa salita at nakalimot pagkatapos.
+            </p>
+            <div class="gist">Some people change. Learning that ginger turns to gold, they take far more than they need. They cut down trees without thinking, kill animals for themselves, and steal from the mountain, so the streams shrink and the birds disappear. Maria gently reminds them, but some forget right away.</div>
+        </section>
+
+        <section class="chapter" id="ch6">
+            <h2><span class="num">6</span>Ang Pagtataksil sa Tiwala</h2>
+            <p>
+                Dumating ang pinakamasakit na araw para kay Maria. May piyesta sa bayan, at isang dalaga ang humiram ng kanyang pinakamagandang
+                alahas. Ipinahiram ito ni Maria, gaya ng dati, nang may tiwala. Ngunit pagkatapos ng pagdiriwang, hindi na ito naibalik.
+                Inangkin ng dalaga at ng kanyang pamilya ang alahas, at isinara nila ang pinto nang dumating si Maria upang bawiin ito.
+            </p>
+            <p>
+                Hindi ang halaga ng alahas ang nakasakit sa kanya kundi ang pagtataksil sa kanyang tiwala. Nakita niya na kaya ng mga tao
+                na kunin ang lahat ng ibinigay niya, ngunit hindi nila kayang ibalik ang kaunting hiningi niya. Sinubukan ng ilan na
+                mangatwiran, ngunit hindi na siya nakinig.
+            </p>
+            <div class="gist">The worst day comes when a girl borrows Maria's most beautiful jewel for a fiesta and never returns it. When Maria comes to ask for it back, the family shuts the door. It is not the jewel that hurts her but the betrayal of her trust.</div>
+        </section>
+
+        <section class="chapter" id="ch7">
+            <h2><span class="num">7</span>Ang Pagtatago</h2>
+            <p>
+                Dahil sa matinding kalungkutan at galit sa kawalan ng utang na loob ng mga tao, nagpasya si Maria Makiling na magtago at
+                hindi na muling magpakita sa bayan. Isang gabing walang buwan, umakyat siya sa kailaliman ng kagubatan at hindi na bumaba.
+                Itinigil na niya ang pagbibigay ng mga biyaya at ginto.
+            </p>
+            <p>
+                Hinanap siya ng mga taga-bayan, ngunit wala silang nakita kundi mga puno at ulap. Muling naging ordinaryong luya ang mga
+                luya. Hindi na kasinglakas ng dati ang agos ng mga batis, at hindi na kasingtamis ang mga bunga. Doon lamang naunawaan
+                ng marami kung gaano kalaki ang kanilang nawala, ngunit huli na ang lahat.
+            </p>
+            <div class="gist">Saddened and angry at the people's lack of gratitude, Maria climbs deep into the forest one moonless night and never comes down. She stops giving gifts and gold. The villagers search but find only trees and clouds, and the ginger is just ginger again. Only then do many see what they lost.</div>
+        </section>
+
+        <section class="chapter" id="ch8">
+            <h2><span class="num">8</span>Ang Paalala ng Bundok</h2>
+            <p>
+                Mula noon, hindi na nakita ng mga tao si Maria. Gayunpaman, naniniwala ang marami na nananatili pa rin siya sa bundok.
+                May mga nagsasabing may nakita silang babaeng naglalakad sa ulap, at may mga nakarinig ng mahinang awit sa gubat tuwing
+                gabi. Sinasabi pa ng ilan na ang hugis ng Bundok Makiling, kapag tiningnan mula sa malayo, ay tila isang babaeng nakahiga.
+            </p>
+            <p>
+                Tuwing may malalakas na bagyo o ulan, ito raw ang kanyang paraan ng pagpapakita ng galit o pagpapaalala na dapat nating
+                ingatan ang kalikasan. At para sa mga nagmamahal sa bundok at gumagalang dito, sinasabing naroon pa rin siya, tahimik
+                na nagbabantay.
+            </p>
+            <div class="gist">Maria is never seen again, but many believe she still lives on the mountain. Some say they saw a woman walking in the clouds or heard a soft song in the forest, and from far away the mountain looks like a woman lying down. Strong storms are said to be her reminder to protect nature, while for those who respect the mountain, she is still quietly watching.</div>
         </section>
 
         <div class="divider" aria-hidden="true">&#10086; &#10086; &#10086;</div>
@@ -396,6 +507,7 @@
         <div class="characters" lang="tl">
             <div class="char-card"><div class="char-avatar">M</div><h3>Maria Makiling</h3><p>Ang maganda at engkantadang tagapangalaga ng Bundok Makiling.</p></div>
             <div class="char-card"><div class="char-avatar">T</div><h3>Mga Tao sa Bayan</h3><p>Ang mga taong tumanggap ng biyaya ni Maria ngunit umabuso sa kalikasan.</p></div>
+            <div class="char-card"><div class="char-avatar">D</div><h3>Ang Dalagang Humiram</h3><p>Ang humiram ng alahas ni Maria at hindi nagsauli, na siyang naging huling patak sa kanyang pagtitiis.</p></div>
             <div class="char-card"><div class="char-avatar">B</div><h3>Bundok Makiling</h3><p>Ang kagubatang tahanan ni Maria, puno ng mga puno, halaman, at hayop.</p></div>
         </div>
     </section>
@@ -413,6 +525,7 @@
             <div class="theme-card"><div class="t-ico" aria-hidden="true">&#129309;</div><h3>Respect</h3><p>Some people cut trees without thinking and betray her trust. The story asks us to respect the forest.</p></div>
             <div class="theme-card"><div class="t-ico" aria-hidden="true">&#129689;</div><h3>Greed</h3><p>Some take more than they need, killing animals and stealing from the mountain.</p></div>
             <div class="theme-card"><div class="t-ico" aria-hidden="true">&#128155;</div><h3>Kindness</h3><p>Maria gives fruit, vegetables and ginger that turn to gold, expecting nothing but care for the mountain.</p></div>
+            <div class="theme-card"><div class="t-ico" aria-hidden="true">&#128141;</div><h3>Trust</h3><p>Maria lends her jewels freely for years, and one broken promise changes everything.</p></div>
         </div>
     </section>
 
@@ -422,7 +535,7 @@
             <div class="fact-icon">&#128161;</div>
             <div>
                 <h3>Did you know?</h3>
-                <p>Mount Makiling is a real mountain in Laguna, and many people still tell stories of Maria Makiling as the guardian spirit of its forest.</p>
+                <p>Mount Makiling is a real mountain in Laguna, and many people still tell stories of Maria Makiling as the guardian spirit of its forest. Seen from far away, its outline is said to look like a woman lying down, which is part of why the legend has lasted so long. As with most legends, the details change a little from one teller to the next.</p>
             </div>
         </div>
     </section>
@@ -440,6 +553,10 @@
             <div><dt>Biyaya</dt><dd>blessing, gift</dd></div>
             <div><dt>Utang na loob</dt><dd>debt of gratitude</dd></div>
             <div><dt>Kalikasan</dt><dd>nature</dd></div>
+            <div><dt>Alahas</dt><dd>jewelry</dd></div>
+            <div><dt>Hamog</dt><dd>mist</dd></div>
+            <div><dt>Mapanira</dt><dd>destructive</dd></div>
+            <div><dt>Piyesta</dt><dd>fiesta, town festival</dd></div>
             <div><dt>Wakas</dt><dd>the end</dd></div>
         </dl>
     </section>
