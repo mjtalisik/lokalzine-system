@@ -4,64 +4,180 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stories - LokalZine</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
     <style>
-        .readings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+        :root {
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-soft: #f3e6e3; --gold: #c9a24a;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --muted: #7d6b68; --line: #e6d9c2;
+            --shadow: 0 10px 30px rgba(74, 44, 42, 0.10);
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            padding: 12px max(20px, calc((100% - 1180px) / 2)); background: rgba(255, 253, 249, .92);
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+        }
+        .logo a { text-decoration: none; }
+        .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
+        .logo p { margin: 0; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+        nav { display: flex; gap: 4px; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: #5a4a47; padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
+        nav a.active { background: var(--maroon); color: #fff; }
+        .header-right { display: flex; align-items: center; gap: 14px; flex: 1; justify-content: flex-end; }
+        .logo { flex: 1; }
+        .search-bar-container { position: relative; display: inline-block; }
+        .search-bar input {
+            width: 230px; padding: 10px 16px 10px 38px; border: 1px solid #d9c9ad; border-radius: 999px;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23801a24' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center / 16px;
+            font: inherit; font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s, width .25s;
+        }
+        .search-bar input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(128, 26, 36, .12); width: 270px; }
+        .search-results-dropdown { display: none; position: absolute; top: 112%; left: 0; width: 100%; min-width: 290px; background: var(--paper); border: 1px solid var(--maroon); border-radius: 12px; box-shadow: 0 12px 30px rgba(128, 26, 36, .16); z-index: 2000; max-height: 320px; overflow-y: auto; font-family: var(--serif); }
+        .search-results-dropdown .result-item { padding: 12px 16px; border-bottom: 1px solid #f1e7d0; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: background .2s; }
+        .search-results-dropdown .result-item:last-child { border-bottom: none; }
+        .search-results-dropdown .result-item:hover { background: var(--cream); }
+        .search-results-dropdown .result-title { font-weight: bold; color: var(--maroon); font-size: 1rem; }
+        .search-results-dropdown .result-type { font-size: .78rem; color: #7f8c8d; text-transform: uppercase; letter-spacing: .5px; font-family: var(--sans); }
+        .search-results-dropdown .no-results { padding: 16px; text-align: center; color: #7f8c8d; font-style: italic; font-size: .95rem; }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            padding: 52px 0 36px; border-bottom: 1px solid var(--line);
+            background: radial-gradient(800px 300px at 90% -20%, rgba(201, 162, 74, .22), transparent 60%), radial-gradient(600px 300px at -10% 120%, rgba(128, 26, 36, .10), transparent 60%), var(--cream);
+        }
+        .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--maroon); background: var(--maroon-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 14px; }
+        .page-hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 10px; line-height: 1.15; }
+        .page-hero p { color: #5a4a47; max-width: 620px; margin: 0; font-size: 1.05rem; }
+
+        /* ===== TOOLBAR ===== */
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 30px 0 24px; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-chip {
+            font: inherit; font-size: .88rem; font-weight: 600; color: var(--maroon); background: var(--paper); border: 1px solid #dbcaa9;
+            padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+        }
+        .filter-chip:hover { border-color: var(--maroon); background: var(--maroon-soft); }
+        .filter-chip.active { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+        .result-count { font-size: .9rem; color: var(--muted); }
+
+        /* ===== CARDS ===== */
+        .readings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-bottom: 20px; }
         .reading-card {
-            background: #ffffff;
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            border: 1px solid #E6DCD0;
-            padding-bottom: 20px;
-            box-sizing: border-box;
+            background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+            box-shadow: 0 6px 18px rgba(74, 44, 42, .06); transition: transform .25s, box-shadow .25s, border-color .25s;
         }
-        .card-img-placeholder {
-            height: 180px;
-            width: 100%;
-            position: relative;
-            background-color: #EAE2D8;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .card-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .reading-card h3 {
-            font-size: 20px;
-            margin: 15px 20px 8px 20px;
-            color: #333;
-            text-align: left;
-        }
-        .reading-card p {
-            margin: 0 20px 20px 20px;
-            color: #666;
-            font-size: 14px;
-            line-height: 1.5;
-            text-align: left;
-            flex-grow: 1;
-        }
+        .reading-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(128, 26, 36, .15); border-color: var(--maroon); }
+        .reading-card.hidden { display: none; }
+        .card-img-placeholder { height: 210px; background: #eae2d8; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+        .reading-card:hover .card-img { transform: scale(1.05); }
+        .card-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex-grow: 1; }
+        /* Badge now sits in the card body so it never covers the cover art */
+        .badge { align-self: flex-start; font-size: .7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--maroon); background: var(--maroon-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+        .reading-card h3 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 8px; color: var(--ink); line-height: 1.3; }
+        .reading-card p { margin: 0 0 18px; color: #5a4a47; font-size: .95rem; line-height: 1.6; flex-grow: 1; }
         .btn-read {
-            margin-left: 20px;
-            align-self: flex-start;
+            align-self: flex-start; text-decoration: none; font-weight: 700; font-size: .9rem; color: #fff; background: var(--maroon);
+            padding: 10px 22px; border-radius: 999px; transition: background .2s, transform .2s;
         }
-        .badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            z-index: 10;
+        .btn-read:hover { background: var(--maroon-dark); transform: translateX(3px); }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 70px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
+        footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 14px; }
+        footer .links a { color: #d9c9ad; text-decoration: none; font-size: .9rem; }
+        footer .links a:hover { color: #fff; text-decoration: underline; }
+        footer p { margin: 0; font-size: .85rem; color: #b9a98c; }
+
+        /* ===== PROFILE DROPDOWN ===== */
+        .profile-icon { position: relative; width: 42px; height: 42px; cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 1.5px solid #dbcaa9; transition: border-color .2s, box-shadow .2s; }
+        .profile-icon:hover { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(128, 26, 36, .08); }
+        #profileIconText { font-size: 1.15rem; line-height: 1; }
+        .status-dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: #a7a09a; border: 2px solid #fff; border-radius: 50%; }
+        .status-dot.online { background: #27ae60; }
+        .profile-dropdown { position: absolute; top: 54px; right: 0; background: var(--paper); width: 290px; box-shadow: 0 14px 36px rgba(74, 44, 42, .16); border-radius: 14px; border: 1px solid var(--line); display: none; z-index: 10000; text-align: left; font-family: var(--sans); cursor: default; }
+        .profile-dropdown::before { content: ""; position: absolute; top: -7px; right: 14px; width: 12px; height: 12px; background: var(--paper); border-top: 1px solid var(--line); border-left: 1px solid var(--line); transform: rotate(45deg); }
+        .profile-dropdown.show-menu { display: block; animation: dropIn .18s ease-out; }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .dropdown-header { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid #efe4d0; border-radius: 14px 14px 0 0; background: var(--paper); }
+        .dropdown-avatar { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--maroon-soft); color: var(--maroon); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+        .dropdown-header .user-info { min-width: 0; }
+        .dropdown-header .user-title { font-size: .72rem; color: #8c7674; margin-bottom: 2px; font-weight: bold; }
+        .dropdown-header .user-email { font-size: .9rem; color: #4a2c2a; font-weight: bold; word-break: break-all; }
+        .dropdown-section { padding: 14px 16px; border-bottom: 1px solid #efe4d0; background: var(--paper); }
+        .dropdown-section-title { font-size: .72rem; font-weight: bold; color: var(--maroon); margin-bottom: 6px; }
+        .activity-text { font-size: .85rem; color: #5a4a47; line-height: 1.45; }
+        .dropdown-footer { padding: 12px; background: #fcf9f2; border-radius: 0 0 14px 14px; }
+        .btn-action { width: 100%; border: 1.5px solid transparent; padding: 10px 12px; font-size: .9rem; font-weight: bold; cursor: pointer; border-radius: 25px; text-align: center; font-family: inherit; transition: background .2s, color .2s, border-color .2s; }
+        .btn-login-style { background: var(--maroon); color: #fff; }
+        .btn-login-style:hover { background: var(--maroon-dark); }
+        .btn-logout-style { background: transparent; color: var(--maroon); border-color: #d9c3bf; }
+        .btn-logout-style:hover { background: #f6ebe9; border-color: var(--maroon); }
+        .score-row { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: #5a4a47; padding: 3px 0; }
+        .score-row strong { color: var(--maroon); white-space: nowrap; }
+
+        /* ===== TOAST ===== */
+        .toast-notification { position: fixed; top: 25px; right: -400px; background: var(--paper); color: #4a2c2a; padding: 14px 22px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); border-left: 5px solid var(--maroon); font-family: var(--sans); font-size: .9rem; font-weight: bold; z-index: 100001; transition: right .4s cubic-bezier(.175, .885, .32, 1.275); }
+        .toast-notification.toast-show { right: 25px; }
+
+        /* ===== AUTH MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(48, 28, 26, .55); backdrop-filter: blur(3px); display: none; justify-content: center; align-items: center; z-index: 99999; padding: 16px; }
+        .modal-card { background: var(--paper); padding: 0 36px 32px; width: 420px; max-width: 100%; max-height: 94vh; overflow-y: auto; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); position: relative; color: #4a2c2a; font-family: var(--sans); border-top: 5px solid var(--maroon); }
+        .modal-brand { text-align: center; padding: 26px 0 6px; }
+        .modal-brand .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: bold; color: var(--maroon); }
+        .modal-brand .brand-tag { font-size: .72rem; color: #8c7674; letter-spacing: 1px; margin-top: 2px; }
+        .modal-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; font-size: 22px; line-height: 1; color: #8c7674; cursor: pointer; }
+        .modal-close-btn:hover { background: var(--maroon-soft); color: var(--maroon); }
+        .modal-card h2 { font-size: 1.45rem; margin: 18px 0 6px; color: var(--ink); text-align: center; font-family: var(--serif); }
+        .modal-subtitle { font-size: .88rem; color: var(--muted); margin: 0 0 22px; text-align: center; line-height: 1.5; }
+        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; position: relative; }
+        .modal-input-group label { font-size: .82rem; font-weight: bold; margin-bottom: 6px; color: #4a2c2a; }
+        .modal-input-group input { padding: 12px 14px; border: 1px solid #d9c9ad; border-radius: 10px; font-size: .95rem; outline: none; background: #fff; width: 100%; font-family: inherit; transition: border-color .2s, box-shadow .2s; }
+        .modal-input-group input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(128, 26, 36, .12); }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 64px; }
+        .password-toggle-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: .82rem; color: var(--maroon); font-weight: bold; padding: 6px 8px; border-radius: 6px; font-family: inherit; }
+        .forgot-password-link { font-size: .82rem; color: var(--maroon); text-decoration: none; align-self: flex-end; margin-top: 8px; font-weight: bold; }
+        .modal-btn-submit { width: 100%; padding: 13px; background: var(--maroon); color: #fff; border: none; border-radius: 25px; font-size: .98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit; transition: background .2s; }
+        .modal-btn-submit:hover { background: var(--maroon-dark); }
+        .modal-switch-text { text-align: center; margin: 22px 0 0; font-size: .88rem; color: #70635f; }
+        .modal-switch-text a { color: var(--maroon); text-decoration: none; font-weight: bold; }
+        .modal-switch-text a:hover { text-decoration: underline; }
+
+        /* ===== HEADER BUTTON + SIMPLE FOOTER ===== */
+        .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            header { flex-wrap: wrap; }
+            nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { white-space: nowrap; }
+            .readings-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 620px) {
+            .readings-grid { grid-template-columns: 1fr; }
+            .search-bar input, .search-bar input:focus { width: 160px; }
+            .modal-card { padding: 0 22px 26px; }
+            .profile-dropdown { width: 270px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reading-card, .card-img, .btn-read, .filter-chip { transition: none; }
+            .profile-dropdown.show-menu { animation: none; }
+            .toast-notification { transition: none; }
         }
     </style>
 </head>
@@ -69,101 +185,140 @@
 
     <header>
         <div class="logo">
-            <a href="index.html" style="text-decoration: none; color: inherit;">
+            <a href="./">
                 <h2>LokalZine</h2>
-                <p>Basa. Isipin. Pahalagahan.</p>
+                <p>Read. Reflect. Appreciate.</p>
             </a>
         </div>
-        <nav>
-            <a href="index.html">Home</a>
+        <nav aria-label="Main">
+            <a href="./">Home</a>
             <a href="stories.html" class="active">Stories</a>
             <a href="poems.html">Poems</a>
             <a href="essays.html">Essays</a>
             <a href="quizzes.html">Quizzes</a>
-           <a href="activities.html">Activities</a>
+            <a href="activities.html">Activities</a>
         </nav>
-        <!-- FIX: Tinago ang laman pero pinanatili ang spacing ng layout -->
-        <div class="header-right" style="visibility: hidden;">
-            <div class="search-bar"><input type="text"></div>
-            <div class="profile-icon">👤</div>
-        </div>
+        <div class="header-right"></div>
     </header>
 
-    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
-        <div class="featured-column" style="width: 100%;">
-            <div class="section-title-row" style="margin-bottom: 30px;">
-                <h2>Explore Filipino Stories</h2>
-                <p style="color: #666; margin-top: 5px;">Immerse yourself in timeless tales, regional epics, and classical prose.</p>
-            </div>
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow">Stories</span>
+            <h1>Explore Filipino Stories</h1>
+            <p>Immerse yourself in timeless tales, regional epics, and classical prose.</p>
+        </div>
+    </section>
 
-            <div class="readings-grid">
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Epic</span>
-                        <img src="images/lam-ang.png" alt="Biag ni Lam-ang" class="card-img">
-                    </div>
+    <main class="container">
+        <div class="toolbar">
+            <div class="filter-row" role="group" aria-label="Filter stories by type">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="Epic">Epic</button>
+                <button class="filter-chip" data-filter="Fable">Fable</button>
+                <button class="filter-chip" data-filter="Legend">Legend</button>
+                <button class="filter-chip" data-filter="Mythology">Mythology</button>
+            </div>
+            <div class="result-count" id="resultCount" aria-live="polite"></div>
+        </div>
+
+        <div class="readings-grid" id="readingsGrid">
+            <article class="reading-card" data-category="Epic">
+                <div class="card-img-placeholder"><img src="images/lam-ang.png" alt="Biag ni Lam-ang" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Epic</span>
                     <h3>Biag ni Lam-ang</h3>
                     <p>An epic tale of love, courage, and the struggle for freedom in the land of Ilocandia.</p>
-                    <a href="biag-ni-lam-ang.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="biag-ni-lam-ang.html" class="btn-read">Read Story &rarr;</a>
                 </div>
+            </article>
 
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Fable</span>
-                        <img src="images/pagong-matsing.png" alt="Ang Pagong at ang Matsing" class="card-img">
-                    </div>
+            <article class="reading-card" data-category="Fable">
+                <div class="card-img-placeholder"><img src="images/pagong-matsing.png" alt="Ang Pagong at ang Matsing" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Fable</span>
                     <h3>Ang Pagong at ang Matsing</h3>
                     <p>A fable about patience, humility, and the value of hard work.</p>
-                    <a href="pagong-at-matsing.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="pagong-at-matsing.html" class="btn-read">Read Story &rarr;</a>
                 </div>
+            </article>
 
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Legend</span>
-                        <img src="images/maria.jpg" alt="Alamat ng Maria Makiling" class="card-img">
-                    </div>
+            <article class="reading-card" data-category="Legend">
+                <div class="card-img-placeholder"><img src="images/maria.jpg" alt="Alamat ni Maria Makiling" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Legend</span>
                     <h3>Alamat ni Maria Makiling</h3>
                     <p>The mystical legend of the protective goddess safeguarding Mount Makiling's beautiful forests.</p>
-                    <a href="maria-makiling.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="maria-makiling.html" class="btn-read">Read Story &rarr;</a>
                 </div>
+            </article>
 
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Legend</span>
-                        <img src="images/alamat-ng-pinya.png" alt="Alamat ng Pinya" class="card-img">
-                    </div>
+            <article class="reading-card" data-category="Legend">
+                <div class="card-img-placeholder"><img src="images/alamat-ng-pinya.png" alt="Alamat ng Pinya" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Legend</span>
                     <h3>Alamat ng Pinya</h3>
                     <p>A classic tale about a lazy girl named Pinang whose lack of initiative led to a strange transformation.</p>
-                    <a href="alamat-ng-pinya.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="alamat-ng-pinya.html" class="btn-read">Read Story &rarr;</a>
                 </div>
+            </article>
 
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Mythology</span>
-                        <img src="images/malakas-at-maganda.png" alt="Si Malakas at si Maganda" class="card-img">
-                    </div>
+            <article class="reading-card" data-category="Mythology">
+                <div class="card-img-placeholder"><img src="images/malakas-at-maganda.png" alt="Si Malakas at si Maganda" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Mythology</span>
                     <h3>Si Malakas at si Maganda</h3>
                     <p>The ancient creation myth of the Filipino people born from a single splitting bamboo stalk.</p>
-                    <a href="malakas-at-maganda.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="si-malakas-at-si-maganda.html" class="btn-read">Read Story &rarr;</a>
                 </div>
+            </article>
 
-                <div class="reading-card">
-                    <div class="card-img-placeholder">
-                        <span class="badge badge-story">Fable</span>
-                        <img src="images/matsing-at-buwaya.png" alt="Ang Matsing at ang mga Buwaya" class="card-img">
-                    </div>
+            <article class="reading-card" data-category="Fable">
+                <div class="card-img-placeholder"><img src="images/matsing-at-buwaya.png" alt="Ang Matsing at ang mga Buwaya" class="card-img"></div>
+                <div class="card-body">
+                    <span class="badge badge-story">Fable</span>
                     <h3>Ang Matsing at ang mga Buwaya</h3>
                     <p>An entertaining tale of a clever monkey outsmarting a row of crocodiles to cross a wide river.</p>
-                    <a href="matsing-at-buwaya.html" class="btn-read" style="text-decoration: none; display: inline-block;">Read Story &rarr;</a>
+                    <a href="matsing-at-buwaya.html" class="btn-read">Read Story &rarr;</a>
                 </div>
-            </div>
+            </article>
         </div>
     </main>
 
     <footer>
-        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+        <div class="container">
+            <div class="footer-brand">LokalZine</div>
+            <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
+
+    <script>
+        (function () {
+            // Category filter
+            var chips = document.querySelectorAll('.filter-chip');
+            var cards = document.querySelectorAll('#readingsGrid .reading-card');
+            var count = document.getElementById('resultCount');
+
+            function applyFilter(type) {
+                var shown = 0;
+                cards.forEach(function (card) {
+                    var match = type === 'all' || card.getAttribute('data-category') === type;
+                    card.classList.toggle('hidden', !match);
+                    if (match) shown++;
+                });
+                count.textContent = shown + (shown === 1 ? ' story' : ' stories');
+            }
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chips.forEach(function (c) { c.classList.remove('active'); });
+                    chip.classList.add('active');
+                    applyFilter(chip.getAttribute('data-filter'));
+                });
+            });
+            applyFilter('all');
+        })();
+    </script>
 </body>
 </html>
