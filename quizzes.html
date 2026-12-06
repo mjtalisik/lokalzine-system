@@ -23,7 +23,7 @@
         .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
         /* ===== HEADER ===== */
-        header { position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        header { position: sticky; top: 0; z-index: 3000; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 12px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
         .logo a { text-decoration: none; }
         .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
         .logo p { margin: 0; font-size: .64rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
@@ -31,6 +31,8 @@
         nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--body); padding: 8px 15px; border-radius: 999px; transition: background .2s, color .2s; }
         nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
         nav a.active { background: var(--maroon); color: #fff; }
+        header::after { content: ""; } /* empty right column keeps the menu truly centered */
+        nav { justify-self: center; }
         .header-right { display: none; } /* kept in the DOM in case script.js looks for it */
 
         /* ===== HERO ===== */
@@ -183,7 +185,8 @@
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1000px) {
-            header { flex-wrap: wrap; }
+            header { display: flex; flex-wrap: wrap; }
+            header::after { display: none; }
             nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
             nav::-webkit-scrollbar { display: none; }
             nav a { white-space: nowrap; }
