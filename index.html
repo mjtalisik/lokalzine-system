@@ -146,11 +146,6 @@
         .fact-next { position: relative; margin-top: 20px; font: inherit; font-size: .85rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 20px; border-radius: 999px; cursor: pointer; transition: background .2s; }
         .fact-next:hover { background: rgba(255, 255, 255, .26); }
 
-        /* CTA */
-        .cta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 36px 40px; border-radius: 26px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
-        .cta h3 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 4px; }
-        .cta p { margin: 0; color: var(--muted); }
-
         /* ============ FOOTER ============ */
         footer { margin-top: 56px; background: var(--footer-bg); color: var(--footer-ink); padding: 38px 0 22px; text-align: center; }
         .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
@@ -250,7 +245,6 @@
             .perks { grid-template-columns: 1fr; }
             .perk { border-right: none; border-bottom: 1px solid var(--line); }
             .perk:last-child { border-bottom: none; }
-            .cta { padding: 28px 24px; }
             .modal-card { padding: 0 22px 26px; }
             .profile-dropdown { width: 270px; }
         }
@@ -388,14 +382,6 @@
             <button type="button" class="fact-next" id="factNext">Another fact &rarr;</button>
         </section>
 
-        <!-- ============ CTA ============ -->
-        <section class="cta reveal">
-            <div>
-                <h3>Save your progress</h3>
-                <p>Create a free account to keep your best quiz scores and recent activity.</p>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="buksanAuthModal(event)">Create Free Account</button>
-        </section>
     </main>
 
     <!-- ============ FOOTER ============ -->
