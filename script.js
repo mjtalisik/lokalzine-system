@@ -95,8 +95,6 @@ function recordActivity(gameName, verb) {
 }
 
 // Records activity when someone clicks "Read ..." or "Start Quiz" on any card
-// (stories, poems, essays, quizzes), so it works even if the next page
-// does not load this script.
 document.addEventListener('click', function (e) {
     const link = e.target.closest ? e.target.closest('a') : null;
     if (!link) return;
@@ -146,28 +144,32 @@ function showRecentActivity(recentBox, email) {
 }
 // ========================================================
 // SCORES AND LEADERBOARD (shared online with Firebase)
-// The browser keeps a copy (SCORE_KEY) so pages load fast and
-// still work if Firebase can't be reached.
 //
-// DAILY RESET: every score is stamped with today's date
-// (Philippine time). The leaderboard only shows today's scores,
-// so it starts fresh every midnight. Older days are kept in
-// Firebase and shown as "Past Champions" (see getHistory).
+// FIXES IN THIS VERSION:
+//  1) PENDING QUEUE: a score is written to the browser first and put in a
+//     queue (PENDING_KEY). It is removed only AFTER Firebase confirms it.
+//     If the page changes before the upload finishes, the upload is retried
+//     automatically on the next page load. (Old version lost these scores.)
+//  2) MERGE, NOT OVERWRITE: refreshScores() now combines Firebase data with
+//     this browser's data (best score wins) instead of replacing everything,
+//     so a score that hasn't uploaded yet no longer disappears.
 // ========================================================
 const SCORE_KEY = 'lokalzineScores';
+const PENDING_KEY = 'lokalzinePendingScores';
 
 // Today's date in the Philippines (UTC+8) as YYYY-MM-DD.
-// The leaderboard resets when this changes.
 function todayKey() {
     return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 }
 
 // Loads firebase-scores.js only when needed. Returns null if it fails.
+// (If it fails, the file name/path is wrong or the network is blocked.)
 let cloudPromise = null;
 function getCloud() {
     if (!cloudPromise) {
         cloudPromise = import('./firebase-scores.js').catch(err => {
-            console.warn('Firebase is not available:', err);
+            console.error('Firebase is not available (check file name firebase-scores.js):', err);
+            cloudPromise = null; // allow retry later
             return null;
         });
     }
@@ -204,25 +206,92 @@ function loadScores() {
     } catch (err) { return []; }
 }
 
+// Combines two lists of score rows. For the same person + game, the BEST wins.
+function mergeScores(a, b) {
+    const map = {};
+    a.concat(b).forEach(s => {
+        if (!s || !s.user || !s.game) return;
+        const k = s.user + '|' + s.game;
+        const cur = map[k];
+        if (!cur) { map[k] = Object.assign({}, s); return; }
+        const plays = Math.max(cur.plays || 1, s.plays || 1);
+        if (s.score > cur.score) map[k] = Object.assign({}, s, { plays: plays });
+        else cur.plays = plays;
+    });
+    return Object.values(map);
+}
+
+// ---- Pending queue helpers ----
+function loadPending() {
+    try { return JSON.parse(localStorage.getItem(PENDING_KEY)) || []; }
+    catch (err) { return []; }
+}
+function savePending(list) {
+    localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+}
+function addPending(item) {
+    const list = loadPending();
+    const same = list.find(p => p.user === item.user && p.game === item.game && p.day === item.day);
+    if (!same) list.push(item);
+    else if (item.score > same.score) { same.score = item.score; same.max = item.max; same.time = item.time; }
+    savePending(list);
+}
+
+// Uploads everything waiting in the queue. Items are removed ONLY after
+// Firebase confirms. Safe to call many times.
+let flushing = null;
+function flushPending() {
+    if (flushing) return flushing;
+    if (loadPending().length === 0) return Promise.resolve(0);
+
+    flushing = (async () => {
+        let sent = 0;
+        const cloud = await getCloud();
+        if (!cloud) return 0;
+
+        const snapshot = loadPending();
+        for (const p of snapshot) {
+            try {
+                await cloud.saveScoreOnline(p);
+                // remove only this item (re-read in case new ones were added)
+                savePending(loadPending().filter(x =>
+                    !(x.user === p.user && x.game === p.game && x.day === p.day && x.score <= p.score)));
+                sent++;
+            } catch (err) {
+                console.error('SAVE FAILED:', err.code, err.message);
+            }
+        }
+        if (sent > 0) sessionStorage.removeItem('scoresRefreshedAt'); // force fresh board
+        return sent;
+    })().finally(() => { flushing = null; });
+
+    return flushing;
+}
+
 // Call saveScore('Game name', points, maxPoints) when a game ends.
-// Keeps each person's BEST score per game for today. Returns true right away;
-// the online save finishes in the background.
+// Keeps each person's BEST score per game for today. Returns true right away.
+// The browser copy and the queue are written IMMEDIATELY (before any await),
+// so nothing is lost if the page changes right after.
 function saveScore(game, score, max) {
     if (localStorage.getItem('isLoggedIn') !== 'true') return false;
-    const email = localStorage.getItem('userEmail');
+    const email = (localStorage.getItem('userEmail') || '').toLowerCase();
     if (!email || !game || typeof score !== 'number') return false;
 
     const name = displayName(email);
 
     (async () => {
-        const user = await ensureUserKey();
+        // Use the saved ID right away if we have it (no waiting)
+        const cachedOk = localStorage.getItem('userKeyFor') === email && localStorage.getItem('userKey');
+        const user = cachedOk ? localStorage.getItem('userKey') : await ensureUserKey();
         if (!user) return;
+
+        const day = todayKey();
 
         // 1) Save in this browser straight away
         const scores = loadScores();
         const existing = scores.find(s => s.user === user && s.game === game);
         if (!existing) {
-            scores.push({ user: user, name: name, game: game, score: score, max: max, day: todayKey(), time: Date.now(), plays: 1 });
+            scores.push({ user: user, name: name, game: game, score: score, max: max, day: day, time: Date.now(), plays: 1 });
         } else {
             existing.plays = (existing.plays || 1) + 1;
             if (score > existing.score) {
@@ -234,30 +303,33 @@ function saveScore(game, score, max) {
         localStorage.setItem(SCORE_KEY, JSON.stringify(scores));
         localStorage.setItem('userName_' + user, name);
 
-        // 2) Save online so everyone can see it
-        const cloud = await getCloud();
-        if (cloud) {
-            try { await cloud.saveScoreOnline({ user, name, game, score, max }); }
-            catch (err) { console.warn('Could not save score online:', err); }
-        }
+        // 2) Put it in the upload queue (survives page changes)
+        addPending({ user, name, game, score, max, day, time: Date.now() });
+
+        // 3) Try to upload now. If the page closes first, it retries next load.
+        flushPending();
     })();
 
     return true;
 }
 
 // Gets today's latest scores from Firebase into this browser, then tells the
-// page to redraw. Skips if it already refreshed in the last 20 seconds.
+// page to redraw. Uploads pending scores FIRST so they are included.
 async function refreshScores() {
+    await flushPending();
+
     const last = Number(sessionStorage.getItem('scoresRefreshedAt') || 0);
     if (Date.now() - last > 20000) {
         const cloud = await getCloud();
         if (cloud) {
             try {
                 const rows = await cloud.fetchAllScores();
-                localStorage.setItem(SCORE_KEY, JSON.stringify(rows));
+                // MERGE with what this browser already has (never wipe it)
+                const merged = mergeScores(rows, loadScores());
+                localStorage.setItem(SCORE_KEY, JSON.stringify(merged));
                 rows.forEach(r => { if (r.name) localStorage.setItem('userName_' + r.user, r.name); });
                 sessionStorage.setItem('scoresRefreshedAt', String(Date.now()));
-            } catch (err) { console.warn('Could not load scores online:', err); }
+            } catch (err) { console.error('Could not load scores online:', err.code, err.message); }
         }
     }
     window.dispatchEvent(new Event('lokalzine-scores-updated'));
@@ -268,7 +340,7 @@ async function getHistory(days) {
     const cloud = await getCloud();
     if (!cloud) return [];
     try { return await cloud.fetchHistory(days || 7); }
-    catch (err) { console.warn('Could not load history:', err); return []; }
+    catch (err) { console.error('Could not load history:', err.code, err.message); return []; }
 }
 
 // Remembers each account's name in this browser.
@@ -348,6 +420,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentPage = window.location.pathname.split('/').pop();
     if (GAME_PAGES[currentPage]) recordActivity(GAME_PAGES[currentPage], 'Played');
 
+    // On EVERY page: make sure the user ID is ready, and upload any
+    // scores that were left in the queue (e.g. page changed too early).
+    ensureUserKey().then(() => { flushPending(); });
+
     // Pages that show scores (quizzes page + account menu) load the latest from Firebase
     if (document.getElementById('leaderboard') || document.getElementById('myScoresBox')) {
         ensureUserKey().then(refreshScores);
@@ -422,7 +498,7 @@ async function prosesoRegister() {
     }
 }
 
-// HANDLER PARA SA LOGIN (SELYADO NA ANG MGA BRACKETS, BOI)
+// HANDLER PARA SA LOGIN
 async function prosesoLogin() {
     const email = document.getElementById('loginEmail').value;
     const password = document.getElementById('loginPassword').value;
@@ -444,6 +520,7 @@ async function prosesoLogin() {
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', email);
             saveName(email, result.name || (result.user && result.user.name));
+            await ensureUserKey(); // ready the anonymous ID right at login
             ipakitaToast('🎉 Pasok ka, boi! Welcome sa LokalZine.');
             isaraAuthModal();
             setTimeout(() => { window.location.reload(); }, 1500);
@@ -469,6 +546,8 @@ function prosesoForgot() {
 
 function pindotLogOut(e) {
     if (e) e.stopPropagation();
+    // Upload any waiting scores before the ID is removed
+    flushPending();
     localStorage.removeItem('isLoggedIn'); 
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userKey');
@@ -478,9 +557,8 @@ function pindotLogOut(e) {
     setTimeout(() => { window.location.reload(); }, 1500);
 }
 
-// FIXED: CHROME CHROME PROTECTION CLICK CONTROLLER
+// CLICK CONTROLLER: close the profile menu when clicking outside it
 window.addEventListener('click', (e) => {
-    // Isasara lang ang profile header menu kapag labas nito ang kinlik
     if (!e.target.closest('.profile-icon')) {
         const dropdown = document.getElementById('profileDropdown');
         if (dropdown && dropdown.classList.contains('show-menu')) { 
