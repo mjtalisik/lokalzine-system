@@ -4,34 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activities - LokalZine</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
+    <!-- Fully self-styled so it matches Stories / Poems / Essays / Quizzes. style.css is no longer needed here. -->
     <style>
-        .activities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-top: 30px;
+        :root {
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-soft: #f3e6e3;
+            --gold: #c9a24a; --gold-soft: #f3e7c6;
+            --green: #3d6447; --green-soft: #e3ede5;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --body: #4a3633; --muted: #7d6b68; --line: #e6d9c2;
+            --serif: 'Georgia', 'Times New Roman', serif;
+            --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
-        .activity-card {
-            background: #ffffff;
-            border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-top: 4px solid #7a1c31; 
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+        /* ===== HEADER ===== */
+        header { position: sticky; top: 0; z-index: 3000; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 12px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        header::after { content: ""; }
+        .logo a { text-decoration: none; }
+        .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
+        .logo p { margin: 0; font-size: .64rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+        nav { display: flex; gap: 4px; justify-self: center; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--body); padding: 8px 15px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
+        nav a.active { background: var(--maroon); color: #fff; }
+
+        /* ===== HERO ===== */
+        .weave {
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(225deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(315deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(45deg,  rgba(255,255,255,.055) 25%, transparent 25%);
+            background-size: 28px 28px;
+            background-position: -14px 0, -14px 0, 0 0, 0 0;
         }
-        .activity-card h3 {
-            color: #7a1c31;
-            margin: 0 0 10px 0;
-            font-size: 1.4rem;
+        .hero { position: relative; overflow: hidden; color: #fff; background-color: var(--maroon-dark); border-bottom: 4px solid var(--gold); }
+        .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 400px at 85% 0%, rgba(201,162,74,.28), transparent 60%), linear-gradient(120deg, #4a0e15 0%, #6e1520 55%, #801a24 100%); }
+        .hero .weave { position: absolute; inset: 0; }
+        .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; padding: 64px 0 60px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .74rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #f0d9a0; }
+        .eyebrow::before { content: ""; width: 28px; height: 1px; background: #f0d9a0; }
+        .hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 5.4vw, 3.7rem); line-height: 1.08; margin: 14px 0 14px; font-weight: normal; }
+        .hero h1 em { color: #f0d9a0; }
+        .hero p.lead { margin: 0 0 26px; max-width: 520px; color: #f1e0d6; font-size: 1.05rem; }
+        .btn-gold { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: var(--gold); color: #3b2321; font-weight: 700; padding: 13px 26px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.28); transition: transform .2s; }
+        .btn-gold:hover { transform: translateY(-2px); }
+        .stats { display: grid; grid-template-columns: repeat(2, auto); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; background: rgba(255,255,255,.07); backdrop-filter: blur(6px); overflow: hidden; }
+        .stat { padding: 18px 30px; text-align: center; border-left: 1px solid rgba(255,255,255,.18); }
+        .stat:first-child { border-left: none; }
+        .stat b { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.1; color: #f0d9a0; font-weight: normal; }
+        .stat span { font-size: .66rem; letter-spacing: 1.6px; text-transform: uppercase; color: #e8cfc4; font-weight: 700; }
+
+        /* ===== SECTION HEAD ===== */
+        main { padding: 56px 0 0; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+        .section-head .kicker { font-size: .74rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+        .section-head h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); margin: 4px 0 6px; font-weight: normal; }
+        .section-head p { margin: 0; color: var(--muted); }
+
+        /* ===== ACTIVITY CARDS ===== */
+        .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .activity-card { --c1: var(--maroon); --c2: #a8333f; --tint: var(--maroon-soft); display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 18px rgba(60,30,25,.06); transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .activity-card:hover { transform: translateY(-6px); border-color: var(--c1); box-shadow: 0 18px 36px rgba(60,30,25,.14); }
+        .activity-card.gold { --c1: #b8862f; --c2: #d9a94a; --tint: var(--gold-soft); }
+        .activity-card.green { --c1: var(--green); --c2: #4e7a59; --tint: var(--green-soft); }
+        .card-art { position: relative; height: 150px; display: flex; align-items: center; justify-content: center; background-color: var(--c1); color: #fff; }
+        .card-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, var(--c2), var(--c1)); opacity: .9; }
+        .card-art .weave { position: absolute; inset: 0; }
+        .card-art .emoji { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; font-size: 2.7rem; border-radius: 26px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: transform .3s; }
+        .activity-card:hover .emoji { transform: rotate(-6deg) scale(1.06); }
+        .card-no { position: absolute; top: 14px; left: 18px; font-size: .68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.9); }
+        .card-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; }
+        .card-body h3 { margin: 0; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); }
+        .card-body .tl { margin: 0; color: var(--body); font-size: .95rem; line-height: 1.65; }
+        .card-body .en { margin: 0; color: var(--muted); font-size: .86rem; font-style: italic; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+        .chip { font-size: .76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--c1); }
+        .play { margin-top: auto; align-self: stretch; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: .95rem; color: #fff; background: var(--c1); padding: 13px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s, gap .2s; }
+        .play:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(60,30,25,.22); gap: 12px; }
+
+        /* ===== QUIZ BANNER ===== */
+        .cta-banner { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 30px 36px; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #801a24, #a8333f); position: relative; overflow: hidden; }
+        .cta-banner .weave { position: absolute; inset: 0; }
+        .cta-banner > * { position: relative; }
+        .cta-banner h3 { font-family: var(--serif); margin: 0 0 4px; font-size: 1.45rem; font-weight: normal; }
+        .cta-banner p { margin: 0; color: #f1e0d6; }
+        .btn-light { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: .95rem; padding: 13px 28px; border-radius: 999px; background: #fff; color: #801a24; transition: transform .2s, background .2s; }
+        .btn-light:hover { transform: translateY(-2px); background: #fdf3ea; }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 80px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
+        .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; color: #b9a98c; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1000px) {
+            header { display: flex; flex-wrap: wrap; }
+            header::after { display: none; }
+            nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+            nav::-webkit-scrollbar { display: none; }
+            nav a { white-space: nowrap; }
+            .hero-inner { grid-template-columns: 1fr; padding: 48px 0 44px; }
+            .stats { justify-self: start; }
+            .activities-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        .activity-card p {
-            color: #555;
-            font-size: 1rem;
-            margin-bottom: 20px;
-            line-height: 1.5;
+        @media (max-width: 640px) {
+            .activities-grid { grid-template-columns: 1fr; }
+            .cta-banner { padding: 26px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .activity-card, .emoji, .play, .btn-gold, .btn-light { transition: none; }
         }
     </style>
 </head>
@@ -39,80 +128,111 @@
 
     <header>
         <div class="logo">
-            <a href="index.html" style="text-decoration: none; color: inherit;">
+            <a href="index.html">
                 <h2>LokalZine</h2>
-                <p>Basa. Isipin. Pahalagahan.</p>
+                <p>Read. Reflect. Appreciate.</p>
             </a>
         </div>
-        <nav>
+        <nav aria-label="Main">
             <a href="index.html">Home</a>
             <a href="stories.html">Stories</a>
             <a href="poems.html">Poems</a>
             <a href="essays.html">Essays</a>
             <a href="quizzes.html">Quizzes</a>
-            <a href="activities.html" class="active">Activities</a>
+            <a href="activities.html" class="active" aria-current="page">Activities</a>
         </nav>
-        <!-- FIX: Tinatago ang search bar at icon dito para manatiling tuwid ang grid alignment ng nav menu -->
-        <div class="header-right" style="visibility: hidden; pointer-events: none;">
-            <div class="search-bar">
-                <input type="text" placeholder="Search...">
-            </div>
-            <div class="profile-icon">👤</div>
-        </div>
     </header>
 
-    <main class="main-content" style="margin-top: 40px; padding: 0 5%;">
-        <div class="featured-column" style="width: 100%;">
-            <div class="section-title-row" style="margin-bottom: 30px;">
-                <h2>Interactive Activities</h2>
-                <p style="color: #666; margin-top: 5px;">Learn by doing! Engage with Filipino literature through creative and hands-on exercises.</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="weave" aria-hidden="true"></div>
+        <div class="container hero-inner">
+            <div>
+                <div class="eyebrow">Hands-on &amp; Creative</div>
+                <h1>Learn by <em>doing</em>.</h1>
+                <p class="lead">Learn by doing! Engage with Filipino literature through creative and hands-on exercises.</p>
+                <a href="#activities" class="btn-gold">Pick an activity &darr;</a>
             </div>
-
-            <div class="activities-grid">
-                <!-- Card 1: Authors Flashcards -->
-                <div class="activity-card">
-                    <div>
-                        <h3>Authors Flashcards</h3>
-                        <p>Kabisa mo ba ang mga mukha at pluma sa likod ng ating kasaysayan? Kilalanin ang mga tanyag na manunulat sa pamamagitan ng interactive flashcards.</p>
-                    </div>
-                    <a href="authors-info.html" style="text-decoration: none;">
-                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
-                            Start Activity →
-                        </button>
-                    </a>
-                </div>
-
-                <!-- Card 2: Quote Completion -->
-                <div class="activity-card">
-                    <div>
-                        <h3>Quote Completion</h3>
-                        <p>Punan ang mga patlang mula sa mga pinakasikat na linya sa Florante at Laura, Mi Último Adiós, at mga piling sanaysay.</p>
-                    </div>
-                    <a href="qoute.html" style="text-decoration: none;">
-                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
-                            Start Activity →
-                        </button>
-                    </a>
-                </div>
-
-                <!-- Card 3: Literature Word Search -->
-                <div class="activity-card">
-                    <div>
-                        <h3>Literature Word Search</h3>
-                        <p>Hanapin ang mga nakatagong salita, karakter, at pamagat ng mga akdang pampanitikan sa loob ng naglalakihang grid ng mga titik.</p>
-                    </div>
-                    <a href="word-search.html" style="text-decoration: none;">
-                        <button class="btn btn-primary" style="background-color: #801a24; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">
-                            Start Activity →
-                        </button>
-                    </a>
-                </div>
+            <div class="stats" aria-label="Activity facts">
+                <div class="stat"><b>3</b><span>Activities</span></div>
+                <div class="stat"><b>Free</b><span>To play</span></div>
             </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-head" id="activities">
+            <div class="kicker">Interactive Activities</div>
+            <h2>Choose how you want to learn</h2>
+            <p>Flip, fill in and find your way through the writers and works of Filipino literature.</p>
+        </div>
+
+        <div class="activities-grid">
+            <!-- Card 1: Authors Flashcards -->
+            <article class="activity-card">
+                <div class="card-art">
+                    <div class="weave" aria-hidden="true"></div>
+                    <span class="card-no">Activity 1</span>
+                    <div class="emoji" aria-hidden="true">🖋️</div>
+                </div>
+                <div class="card-body">
+                    <h3>Authors Flashcards</h3>
+                    <p class="tl" lang="tl">Kabisa mo ba ang mga mukha at pluma sa likod ng ating kasaysayan? Kilalanin ang mga tanyag na manunulat sa pamamagitan ng interactive flashcards.</p>
+                    <p class="en">Meet the famous writers through interactive flashcards.</p>
+                    <div class="chips"><span class="chip">Authors</span><span class="chip">Memory</span></div>
+                    <a href="authors-info.html" class="play">Start Activity <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+
+            <!-- Card 2: Quote Completion -->
+            <article class="activity-card gold">
+                <div class="card-art">
+                    <div class="weave" aria-hidden="true"></div>
+                    <span class="card-no">Activity 2</span>
+                    <div class="emoji" aria-hidden="true">💬</div>
+                </div>
+                <div class="card-body">
+                    <h3>Quote Completion</h3>
+                    <p class="tl" lang="tl">Punan ang mga patlang mula sa mga pinakasikat na linya sa Florante at Laura, Mi Último Adiós, at mga piling sanaysay.</p>
+                    <p class="en">Fill in the blanks from famous lines in classic poems and essays.</p>
+                    <div class="chips"><span class="chip">Poetry</span><span class="chip">Essays</span></div>
+                    <a href="qoute.html" class="play">Start Activity <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+
+            <!-- Card 3: Literature Word Search -->
+            <article class="activity-card green">
+                <div class="card-art">
+                    <div class="weave" aria-hidden="true"></div>
+                    <span class="card-no">Activity 3</span>
+                    <div class="emoji" aria-hidden="true">🔎</div>
+                </div>
+                <div class="card-body">
+                    <h3>Literature Word Search</h3>
+                    <p class="tl" lang="tl">Hanapin ang mga nakatagong salita, karakter, at pamagat ng mga akdang pampanitikan sa loob ng naglalakihang grid ng mga titik.</p>
+                    <p class="en">Find hidden words, characters and titles in a big grid of letters.</p>
+                    <div class="chips"><span class="chip">Vocabulary</span><span class="chip">Titles</span></div>
+                    <a href="word-search.html" class="play">Start Activity <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </article>
+        </div>
+
+        <div class="cta-banner">
+            <div class="weave" aria-hidden="true"></div>
+            <div>
+                <h3>Ready for a challenge?</h3>
+                <p>Test what you know with a quiz and climb the leaderboard.</p>
+            </div>
+            <a href="quizzes.html" class="btn-light">Take a Quiz &rarr;</a>
         </div>
     </main>
 
-    <footer style="margin-top: 80px;">
-        <p>LokalZine | Filipino Literature for a Brighter Future</p>
+    <footer>
+        <div class="container">
+            <div class="footer-brand">LokalZine</div>
+            <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>
