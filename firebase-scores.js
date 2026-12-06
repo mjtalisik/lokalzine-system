@@ -1,6 +1,7 @@
 // ========================================================
 // FIREBASE: shared quiz scores for LokalZine
 // Put this file in the SAME folder as script.js and quizzes.html
+// FILE NAME MUST BE EXACTLY: firebase-scores.js  (script.js imports this name)
 //
 // DAILY LEADERBOARD: every score is saved with the day it was earned
 // (Philippine time). The board only shows TODAY's scores, and
@@ -10,8 +11,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, collection, doc, getDocs, runTransaction, query, limit, where }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// >>> PASTE YOUR OWN CONFIG HERE (Firebase console > Project settings > Your apps > Config)
-// Replace everything between the { } with your values. Keep the quotes.
 const firebaseConfig = {
   apiKey: "AIzaSyBB6HpYsWqxhyHSfaup_EtYzoK3VLPYRho",
   authDomain: ["lokalzine-54e70", "firebaseapp.com"].join("."),
@@ -30,14 +29,18 @@ function dayKey(ms = Date.now()) {
     return new Date(ms + 8 * 3600000).toISOString().slice(0, 10);
 }
 
-// The day is part of the document ID, so every day starts fresh
+// The day is part of the document ID, so every day starts fresh.
+// Guests / odd characters are made safe so IDs never clash or break.
 function docId(day, user, game) {
-    return day + '_' + user + '_' + game.replace(/[^A-Za-z0-9]+/g, '-');
+    const safeUser = String(user || 'guest').replace(/[^A-Za-z0-9_-]+/g, '-');
+    return day + '_' + safeUser + '_' + String(game).replace(/[^A-Za-z0-9]+/g, '-');
 }
 
-// Saves one person's score for TODAY. Keeps their BEST score per game per day.
-export async function saveScoreOnline({ user, name, game, score, max }) {
-    const day = dayKey();
+// Saves one person's score. Keeps their BEST score per game per day.
+// "day" is optional: queued scores that were earned before midnight
+// still go to the correct day even if they upload later.
+export async function saveScoreOnline({ user, name, game, score, max, day }) {
+    day = day || dayKey();
     const ref = doc(db, 'scores', docId(day, user, game));
     const safeName = String(name || 'Player').slice(0, 60);
     await runTransaction(db, async (tx) => {
@@ -60,7 +63,6 @@ export async function saveScoreOnline({ user, name, game, score, max }) {
 }
 
 // Gets only TODAY's scores for the leaderboard.
-// (Name kept the same so script.js does not need to change.)
 export async function fetchAllScores() {
     const snap = await getDocs(query(
         collection(db, 'scores'),
