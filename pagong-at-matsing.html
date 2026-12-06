@@ -133,11 +133,20 @@
 
         .reader-bar { margin-top: 20px; }
         .story-content { margin-top: 26px; line-height: 1.85; }
-        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
-        .chapter h2 { font-size: 1.4rem; }
+        .chapter { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(60,30,25,.06); scroll-margin-top: 90px; }
+        .chapter h2 { font-size: 1.4rem; line-height: 1.3; }
         .gist { display: none; margin-top: 16px; padding: 12px 16px; background: var(--maroon-soft); border-radius: 14px; font-family: var(--sans); font-size: .92rem; line-height: 1.55; color: var(--body); }
         .gist::before { content: "In English: "; font-weight: 700; color: var(--accent); }
         .show-gist .gist { display: block; }
+
+        /* ===== CHAPTER LIST (jump links) ===== */
+        .toc { width: min(720px, 100% - 40px); margin: 16px auto 0; text-align: center; }
+        .toc-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .toc-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .toc-list a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: .82rem; font-weight: 600; color: var(--accent); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px 5px 6px; transition: background .2s, border-color .2s; }
+        .toc-list a:hover { background: var(--maroon-soft); border-color: var(--accent); }
+        .toc-list .n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--maroon-soft); font-size: .72rem; font-weight: 700; }
+        .toc-list a:hover .n { background: var(--paper); }
 
         .fact { display: flex; gap: 18px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 18px; padding: 22px 26px; }
         .fact-icon { font-size: 1.8rem; line-height: 1; }
@@ -155,7 +164,7 @@
             .chapter { padding: 20px 20px 22px; }
             .fact { flex-direction: column; }
         }
-        @media print { .glance, .gist { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
+        @media print { .glance, .gist, .toc { display: none !important; } .chapter { box-shadow: none; border: none; padding: 0; } }
 
         /* ===== STORY PAGES: extras ===== */
         .characters { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
@@ -337,46 +346,132 @@
         </div>
     </div>
 
-    <!-- ============ STORY TEXT (Tagalog, unchanged) ============ -->
+    <!-- ============ CHAPTER LIST ============ -->
+    <nav class="toc" aria-label="Chapters">
+        <span class="toc-label">Jump to a chapter</span>
+        <div class="toc-list" lang="tl">
+            <a href="#ch1"><span class="n">1</span>Ang Puno ng Saging</a>
+            <a href="#ch2"><span class="n">2</span>Ang Paghahati</a>
+            <a href="#ch3"><span class="n">3</span>Ang Dalawang Taniman</a>
+            <a href="#ch4"><span class="n">4</span>Ang Sagingan ni Pagong</a>
+            <a href="#ch5"><span class="n">5</span>Ang Pandaraya</a>
+            <a href="#ch6"><span class="n">6</span>Ang Tinik at ang Parusa</a>
+            <a href="#ch7"><span class="n">7</span>Ang Talino ni Pagong</a>
+        </div>
+    </nav>
+
+    <!-- ============ STORY TEXT (Tagalog, full retelling) ============ -->
     <article class="story-content" id="storyText" lang="tl">
-        <section class="chapter">
+        <section class="chapter" id="ch1">
             <h2><span class="num">1</span>Ang Puno ng Saging</h2>
             <p>
-                Isang araw, nakakita si <strong>Pagong</strong> at si <strong>Matsing</strong> ng isang puno ng saging na naglulutang sa ilog. Dahil gusto nilang itanim ito, nagkasundo silang hatiin ang puno sa dalawa. Ginamit ni Matsing ang kanyang lakas at kinuha ang itaas na bahagi na may mga dahon, sa paniniwalang mabilis itong mamumunga. Si Pagong naman ay naiwan sa ibabang bahagi na walang dahon ngunit may mga ugat.
+                Isang mainit na umaga, naglalakad sa tabi ng ilog ang magkaibigang <strong>Pagong</strong> at <strong>Matsing</strong>.
+                Matagal na silang magkasama, ngunit magkaiba ang kanilang ugali: masipag at mahinahon si Pagong, samantalang malakas at
+                mayabang naman si Matsing. Habang nakatanaw sila sa tubig, napansin nilang may isang puno ng saging na naglulutang sa agos
+                at dahan-dahang lumalapit sa pampang.
             </p>
-            <div class="gist">Pagong and Matsing find a banana plant floating down the river and split it. Matsing grabs the leafy top. Pagong is left with the bottom part, which has roots.</div>
+            <p>
+                Sabay silang lumusong sa tubig. Hinila nila ang puno hanggang makarating sa lupa, at pareho silang humihingal sa pagod.
+                &ldquo;Ang ganda nito!&rdquo; wika ni Pagong. &ldquo;Kung itatanim natin ito, magkakaroon tayo ng sarili nating sagingan.&rdquo;
+                Sumang-ayon si Matsing, at doon nagsimula ang tanong kung paano nila ito paghahatian.
+            </p>
+            <div class="gist">One hot morning, the friends Pagong the turtle (hardworking and calm) and Matsing the monkey (strong and proud) see a banana plant floating down the river. They pull it ashore and agree to plant it, but then they have to decide how to share it.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">2</span>Ang Itinanim</h2>
+        <section class="chapter" id="ch2">
+            <h2><span class="num">2</span>Ang Paghahati</h2>
             <p>
-                Inalagaan ni Pagong ang kanyang itinanim hanggang sa ito ay lumaki at magbunga ng marami. Sa kabilang banda, nalanta at namatay ang itinanim ni Matsing dahil walang ugat ang kanyang kinuha. Nang makita ni Matsing ang sagingan ni Pagong na hitik sa bunga, naglaway siya at nag-isip ng paraan para makuha ang mga saging.
+                Hindi pa man sila nakakapag-usap nang maayos, inunahan na ni Matsing si Pagong. &ldquo;Kalahati sa akin, kalahati sa iyo,&rdquo;
+                wika niya. &ldquo;Pero ako ang mas malakas, kaya ako ang pipili ng bahagi.&rdquo; Kinuha niya ang itaas na bahagi na maraming
+                dahon, sapagkat inakala niyang iyon ang mas mabilis tumubo dahil berde at buhay na buhay ang itsura nito.
             </p>
-            <div class="gist">Pagong takes good care of his half and it grows and bears plenty of fruit. Matsing's half dies because it has no roots. Matsing sees the full banana tree and wants the fruit.</div>
+            <p>
+                Naiwan kay Pagong ang ibabang bahagi: walang dahon, magaspang, ngunit may mga ugat. Hindi siya nagreklamo. Ngumiti lamang
+                siya at nagpasalamat, dahil alam niyang kailangan ng halaman ang ugat upang mabuhay at lumaki.
+            </p>
+            <div class="gist">Matsing says he is stronger, so he gets to choose first, and he takes the leafy top, thinking it will grow faster. Pagong is left with the bottom part, rough and leafless but with roots. He does not complain because he knows a plant needs roots to live.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">3</span>Ang Pandaraya ni Matsing</h2>
+        <section class="chapter" id="ch3">
+            <h2><span class="num">3</span>Ang Dalawang Taniman</h2>
             <p>
-                Dahil hindi kayang umakyat ni Pagong, nagboluntaryo si Matsing na siya na ang aakyat para pitasin ang mga saging. Ngunit nang nasa taas na si Matsing, kinain niya nang mag-isa ang lahat ng saging at hindi binigyan si Pagong. Sa galit ni Pagong, naglagay siya ng mga matutulis na tinik sa ilalim ng puno.
+                Nagpaalam sila sa isa't isa at kanya-kanyang nagtanim. Maingat na hinukay ni Pagong ang lupa at itinanim ang kanyang bahagi
+                sa isang bukid malapit sa ilog. Araw-araw niya itong dinidiligan, nilalagyan ng malambot na lupa, at binabantayan laban sa mga
+                peste. Kapag mainit, nililiman niya ito. Kapag umuulan, tinitiyak niyang hindi lulubog sa putik ang mga ugat.
             </p>
-            <div class="gist">Pagong cannot climb, so Matsing offers to pick the bananas, but he eats them all himself. Angry, Pagong places sharp thorns under the tree.</div>
+            <p>
+                Si Matsing naman ay basta na lamang itinusok sa lupa ang kanyang bahagi at umalis. &ldquo;Hindi na iyan kailangang pagpaguran,&rdquo;
+                sabi niya sa sarili. &ldquo;Maganda na ang mga dahon.&rdquo; Ngunit sa loob ng ilang araw, nalanta ang mga dahon, umitim, at
+                tuluyang namatay. Walang ugat na kumapit sa lupa upang bigyan ito ng buhay.
+            </p>
+            <div class="gist">Pagong plants his half carefully and looks after it every day, with water, shade, and protection from pests. Matsing just pokes his half into the ground and leaves. Within days, it withers and dies because it has no roots.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">4</span>Ang Parusa</h2>
+        <section class="chapter" id="ch4">
+            <h2><span class="num">4</span>Ang Sagingan ni Pagong</h2>
             <p>
-                Nang bumaba si Matsing, nasaktan siya sa mga tinik kaya hinuli niya si Pagong upang parusahan. Binigyan ni Matsing si Pagong ng dalawang pagpipilian: ang durugin siya sa lusong o ihulog siya sa ilog. Matalino si Pagong; nagkunwari siyang takot na takot sa ilog at sinabing malulunod siya roon, kaya doon siya inihulog ng nagagalit na Matsing.
+                Lumipas ang mga buwan. Ang itinanim ni Pagong ay naging matayog na puno, at mula rito ay tumubo ang mga bagong saging.
+                Hitik sa bunga ang kanyang sagingan: mga dilaw, mabango, at mataba. Natuwa si Pagong at naisip niyang anyayahan ang kaibigan
+                upang magbahagi ng pagkain.
             </p>
-            <div class="gist">Matsing is hurt by the thorns, catches Pagong and offers him two punishments: be pounded in a mortar or be thrown into the river. Pagong pretends to be terrified of the river.</div>
+            <p>
+                Nang makita ni Matsing ang sagingan, naglaway siya. Nahiya man siyang aminin na namatay ang sarili niyang itinanim, mas
+                malakas ang kanyang gutom at pagnanasa. &ldquo;Kaibigan, ang ganda ng tanim mo!&rdquo; bati niya. &ldquo;Gusto mo bang tulungan
+                kita? Hindi mo naman kayang umakyat, hindi ba? Ako na ang pipitas.&rdquo;
+            </p>
+            <div class="gist">Months pass, and Pagong's plant grows into a tall tree heavy with ripe, sweet bananas. He wants to share with his friend. Matsing, whose plant died, is too hungry to be ashamed, and he offers to climb and pick the bananas, since Pagong cannot climb.</div>
         </section>
 
-        <section class="chapter">
-            <h2><span class="num">5</span>Ang Talino ni Pagong</h2>
+        <section class="chapter" id="ch5">
+            <h2><span class="num">5</span>Ang Pandaraya</h2>
             <p>
-                Tuwang-tuwa si Pagong nang lumanding sa tubig dahil doon talaga ang kanyang tahanan. Lumangoy siya palayo habang naiwang galit at nanghihinayang ang mapanlamang na si Matsing.
+                Nagdalawang-isip si Pagong, ngunit dahil mahaba ang kanilang pagkakaibigan, pumayag siya. Mabilis na umakyat si Matsing, at
+                pagdating sa tuktok, nagsimula siyang pumitas, hindi upang ibaba kundi upang kainin. Isa, dalawa, tatlo, hanggang sa naubos ang
+                hinog na saging. Itinapon lamang niya ang mga balat sa lupa at pinagtawanan ang naghihintay sa ibaba.
             </p>
-            <div class="gist">Matsing throws him into the river, which is Pagong's real home. Pagong swims away happily while Matsing is left angry and full of regret.</div>
+            <p>
+                &ldquo;Matsing! Bigyan mo naman ako kahit isa!&rdquo; tawag ni Pagong. Ngunit tumawa lamang si Matsing at nagpatuloy sa pagkain.
+                Nang mabusog, sinabi niya, &ldquo;Salamat sa saging, Pagong! Mabuti na lang at nagtanim ka!&rdquo; Nasaktan at nagalit nang husto
+                si Pagong. Ang pinaghirapan niyang sagingan ay inubos ng isang mapanlamang. Hindi siya marunong manakit, ngunit hindi rin siya
+                mananahimik.
+            </p>
+            <p>
+                Tahimik niyang kinuha ang mga matutulis na tinik at isa-isang inilagay sa paligid ng puno, sa lugar na paglalandingan ni Matsing.
+            </p>
+            <div class="gist">Matsing climbs up and eats every ripe banana himself, throwing the peels down and laughing at Pagong. Pagong is hurt and furious that his hard work was eaten by someone who did nothing. He quietly places sharp thorns all around the base of the tree.</div>
+        </section>
+
+        <section class="chapter" id="ch6">
+            <h2><span class="num">6</span>Ang Tinik at ang Parusa</h2>
+            <p>
+                Pagbaba ni Matsing, tumama ang kanyang mga paa sa mga tinik. &ldquo;Aray! Aray!&rdquo; sigaw niya, nagtatalon sa sakit. Sa
+                galit, hinuli niya si Pagong at sinigawan: &ldquo;Ikaw ang naglagay ng mga tinik! Karapat-dapat kang parusahan!&rdquo;
+            </p>
+            <p>
+                Ngumisi si Matsing at nagkunwaring mapagbigay. &ldquo;Bibigyan kita ng dalawang pagpipilian,&rdquo; wika niya. &ldquo;Dudurugin
+                kita sa lusong, o ihuhulog kita sa ilog. Ikaw ang pumili.&rdquo; Napayuko si Pagong, at para bang takot na takot. Ngunit sa
+                kanyang isipan, may plano na siya.
+            </p>
+            <div class="gist">Matsing steps on the thorns and jumps around in pain. Furious, he catches Pagong and says he must be punished. He gives Pagong two choices: be pounded in a mortar or be thrown into the river. Pagong lowers his head as if terrified, but he already has a plan.</div>
+        </section>
+
+        <section class="chapter" id="ch7">
+            <h2><span class="num">7</span>Ang Talino ni Pagong</h2>
+            <p>
+                &ldquo;Huwag mo akong ihulog sa ilog!&rdquo; pagmamakaawa ni Pagong, nanginginig ang boses. &ldquo;Hindi ako marunong lumangoy!
+                Malulunod ako! Mas gugustuhin ko pang durugin mo na lamang ako sa lusong.&rdquo; Napangiti si Matsing, sapagkat akala niya ay
+                natuklasan niya ang pinakamalaking takot ni Pagong. &ldquo;Ah, ang ilog pala ang kinatatakutan mo! Iyon ang ibibigay ko sa iyo!&rdquo;
+            </p>
+            <p>
+                Hinawakan ni Matsing si Pagong at inihagis nang buong lakas sa ilog. Lumapag si Pagong sa tubig, at doon ay natuwa siya, sapagkat
+                ang ilog ang kanyang tahanan. Lumutang siya, humalakhak, at kumaway sa pampang. &ldquo;Salamat, Matsing!&rdquo; sigaw niya. &ldquo;Hindi
+                mo alam, binigyan mo ako ng pinakamagandang regalo!&rdquo;
+            </p>
+            <p>
+                Naiwan si Matsing sa pampang, nagngangalit sa galit at pagsisisi. Wala siyang saging, may sugat ang kanyang mga paa, at nawalan
+                pa siya ng kaibigan. Doon niya natutunan na ang pandaraya at kasakiman ay walang magandang bunga.
+            </p>
+            <div class="gist">Pagong begs not to be thrown into the river, pretending he cannot swim and will drown. Matsing, thinking he has found Pagong's greatest fear, throws him in with all his strength. But the river is Pagong's home! He floats, laughs, and thanks Matsing. Matsing is left on the bank with no bananas, sore feet, and no friend, and he learns that cheating and greed bear no good fruit.</div>
         </section>
 
         <div class="divider" aria-hidden="true">&#10086; &#10086; &#10086;</div>
@@ -393,6 +488,7 @@
             <div class="char-card"><div class="char-avatar">P</div><h3>Pagong</h3><p>Ang masipag at matalinong pagong na nag-alaga ng kanyang itinanim.</p></div>
             <div class="char-card"><div class="char-avatar">M</div><h3>Matsing</h3><p>Ang mapanlamang na matsing na kumain ng lahat ng saging at hindi nagbahagi.</p></div>
             <div class="char-card"><div class="char-avatar">S</div><h3>Puno ng Saging</h3><p>Ang punong naglulutang sa ilog na hinati nina Pagong at Matsing.</p></div>
+            <div class="char-card"><div class="char-avatar">I</div><h3>Ang Ilog</h3><p>Ang tahanan ni Pagong na naging daan ng kanyang pagtakas.</p></div>
         </div>
     </section>
 
@@ -435,6 +531,10 @@
             <div><dt>Tinik</dt><dd>thorn</dd></div>
             <div><dt>Lusong</dt><dd>mortar for pounding</dd></div>
             <div><dt>Mapanlamang</dt><dd>takes unfair advantage</dd></div>
+            <div><dt>Ugat</dt><dd>root</dd></div>
+            <div><dt>Hitik</dt><dd>full, heavy with fruit</dd></div>
+            <div><dt>Parusa</dt><dd>punishment</dd></div>
+            <div><dt>Malunod</dt><dd>to drown</dd></div>
             <div><dt>Pabula</dt><dd>fable</dd></div>
             <div><dt>Wakas</dt><dd>the end</dd></div>
         </dl>
