@@ -145,6 +145,28 @@
         .lb-empty .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
         .lb-empty b { display: block; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); margin-bottom: 4px; }
         .lb-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f1e7d8; text-align: center; font-size: .74rem; color: var(--muted); }
+        .lb-note.plain { margin-top: 0; border-top: none; padding-top: 4px; }
+        .lb-reset { font-weight: 700; color: var(--maroon); }
+
+        /* ===== TODAY / HISTORY SLIDE SWITCH ===== */
+        .lb-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 14px; background: var(--cream); border-radius: 999px; }
+        .lb-switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--maroon); transition: transform .3s ease; }
+        .lb-switch.is-history::before { transform: translateX(100%); }
+        .lb-switch button { position: relative; z-index: 1; border: none; background: transparent; padding: 9px 6px; font: inherit; font-size: .84rem; font-weight: 700; color: var(--body); cursor: pointer; border-radius: 999px; transition: color .3s; }
+        .lb-switch button.active { color: #fff; }
+        .lb-slider { overflow: hidden; transition: height .3s ease; }
+        .lb-track { display: flex; align-items: flex-start; width: 200%; transition: transform .35s ease; }
+        .lb-track.is-history { transform: translateX(-50%); }
+        .lb-panel { flex: 0 0 50%; width: 50%; min-width: 0; transition: visibility 0s; }
+        .lb-panel.off { visibility: hidden; transition: visibility 0s .35s; }
+
+        /* ===== PAST CHAMPIONS (inside the history slide) ===== */
+        .hist-list { display: flex; flex-direction: column; gap: 10px; max-height: 430px; overflow-y: auto; }
+        .hist-day { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--cream); }
+        .hist-date { font-family: var(--serif); font-weight: bold; color: var(--maroon); margin-bottom: 6px; }
+        .hist-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px; font-size: .86rem; padding: 3px 0; }
+        .hist-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hist-score { color: var(--maroon); font-weight: 700; white-space: nowrap; }
 
         /* ===== FOOTER ===== */
         footer { margin-top: 80px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
@@ -329,7 +351,7 @@
             <div class="steps" aria-label="How it works">
                 <div class="step"><div class="n">1</div><b>Pick a quiz</b><span>Choose the level that feels right.</span></div>
                 <div class="step"><div class="n">2</div><b>Log in to save</b><span>Your scores stay with your account.</span></div>
-                <div class="step"><div class="n">3</div><b>Climb the board</b><span>Your best score in each quiz counts.</span></div>
+                <div class="step"><div class="n">3</div><b>Climb the board</b><span>The board resets every day. Be today's champion!</span></div>
             </div>
         </div>
 
@@ -339,13 +361,33 @@
                 <div class="lb-head">
                     <div class="weave" aria-hidden="true"></div>
                     <h2>🏅 Leaderboard</h2>
-                    <p>Your best score in each quiz counts.</p>
+                    <p>Today's best score in each quiz counts.</p>
                 </div>
                 <div class="lb-body">
-                    <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Leaderboard category"></div>
-                    <div id="lbTop"></div>
-                    <ol class="lb-list" id="lbList"></ol>
-                    <p class="lb-note">Scores are shared with all LokalZine players.</p>
+                    <div class="lb-switch" id="lbSwitch" role="tablist" aria-label="Today or history">
+                        <button type="button" role="tab" class="active" id="swToday" aria-selected="true">Today</button>
+                        <button type="button" role="tab" id="swHistory" aria-selected="false">📜 History</button>
+                    </div>
+
+                    <div class="lb-slider" id="lbSlider">
+                        <div class="lb-track" id="lbTrack">
+                            <!-- Slide 1: today's board -->
+                            <div class="lb-panel" id="panelToday">
+                                <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Leaderboard category"></div>
+                                <div id="lbTop"></div>
+                                <ol class="lb-list" id="lbList"></ol>
+                                <p class="lb-note"><span class="lb-reset" id="resetNote"></span></p>
+                                <p class="lb-note plain">Scores are shared with all LokalZine players.</p>
+                            </div>
+                            <!-- Slide 2: past champions -->
+                            <div class="lb-panel off" id="panelHistory">
+                                <div class="hist-list" id="historyBox">
+                                    <div class="lb-empty">Loading past champions...</div>
+                                </div>
+                                <p class="lb-note">Top 3 of each day, last 7 days.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -612,8 +654,8 @@
                 try { rows = getLeaderboard('all'); } catch (e) {}
                 const idx = me ? rows.findIndex(r => r.user === me) : -1;
                 el.innerHTML = idx === -1
-                    ? '🎯 Play a quiz to join the board'
-                    : '⭐ You are <strong>#' + (idx + 1) + '</strong> with <strong>' + rows[idx].score + ' pts</strong>';
+                    ? '🎯 Play a quiz to join today\'s board'
+                    : '⭐ Today you are <strong>#' + (idx + 1) + '</strong> with <strong>' + rows[idx].score + ' pts</strong>';
             }
 
             function render() {
@@ -627,7 +669,7 @@
                 top.innerHTML = '';
 
                 if (rows.length === 0) {
-                    list.innerHTML = '<li class="lb-empty"><span class="big">🏆</span><b>The board is waiting for you</b>No scores yet. Play a quiz to be the first on the board!</li>';
+                    list.innerHTML = '<li class="lb-empty"><span class="big">🏆</span><b>Today\'s board is waiting for you</b>No scores yet today. Play a quiz to be the first on the board!</li>';
                     return;
                 }
 
@@ -648,6 +690,93 @@
             function refresh() { render(); renderMyRank(); }
             document.addEventListener('DOMContentLoaded', refresh);
             window.addEventListener('lokalzine-scores-updated', refresh);
+        })();
+    </script>
+
+    <script>
+        // Daily reset countdown + Past Champions (uses todayKey / getHistory / refreshScores from script.js)
+        (function () {
+            const MEDALS = ['🥇', '🥈', '🥉'];
+            let shownDay = todayKey();
+
+            async function loadHistory() {
+                const box = document.getElementById('historyBox');
+                const data = await getHistory(7);
+                if (!data.length) {
+                    box.innerHTML = '<div class="lb-empty"><span class="big">📜</span><b>No past champions yet</b>Come back tomorrow to see the first winners.</div>';
+                    return;
+                }
+                box.innerHTML = data.map(d => {
+                    const label = new Date(d.day + 'T00:00:00Z').toLocaleDateString('en-PH',
+                        { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+                    return '<div class="hist-day"><div class="hist-date">' + escapeHtml(label) + '</div>' +
+                        d.top.map((p, i) =>
+                            '<div class="hist-row"><span>' + MEDALS[i] + '</span>' +
+                            '<span class="hist-name">' + escapeHtml(p.name || 'Player') + '</span>' +
+                            '<span class="hist-score">' + p.score + ' pts</span></div>').join('') +
+                        '</div>';
+                }).join('');
+            }
+
+            function tick() {
+                // Time left until midnight in the Philippines (UTC+8)
+                const left = 86400000 - ((Date.now() + 8 * 3600000) % 86400000);
+                const h = Math.floor(left / 3600000);
+                const m = Math.floor((left % 3600000) / 60000);
+                document.getElementById('resetNote').textContent = '⏰ Resets in ' + h + 'h ' + m + 'm (Philippine time)';
+
+                // If the page was left open past midnight, reset the board automatically
+                if (todayKey() !== shownDay) {
+                    shownDay = todayKey();
+                    sessionStorage.removeItem('scoresRefreshedAt');
+                    refreshScores();
+                    loadHistory();
+                }
+            }
+
+            // ----- Slide between Today and History -----
+            function setupSlider() {
+                const sw = document.getElementById('lbSwitch');
+                const track = document.getElementById('lbTrack');
+                const slider = document.getElementById('lbSlider');
+                const btnToday = document.getElementById('swToday');
+                const btnHist = document.getElementById('swHistory');
+                const pToday = document.getElementById('panelToday');
+                const pHist = document.getElementById('panelHistory');
+
+                function fit() {
+                    const active = pHist.classList.contains('off') ? pToday : pHist;
+                    slider.style.height = active.offsetHeight + 'px';
+                }
+                function show(history) {
+                    sw.classList.toggle('is-history', history);
+                    track.classList.toggle('is-history', history);
+                    btnToday.classList.toggle('active', !history);
+                    btnHist.classList.toggle('active', history);
+                    btnToday.setAttribute('aria-selected', String(!history));
+                    btnHist.setAttribute('aria-selected', String(history));
+                    pToday.classList.toggle('off', history);
+                    pHist.classList.toggle('off', !history);
+                    fit();
+                }
+                btnToday.addEventListener('click', () => show(false));
+                btnHist.addEventListener('click', () => show(true));
+
+                // Keep the card height matching the visible slide as content loads
+                if (window.ResizeObserver) {
+                    const ro = new ResizeObserver(fit);
+                    ro.observe(pToday); ro.observe(pHist);
+                }
+                window.addEventListener('resize', fit);
+                fit();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                setupSlider();
+                loadHistory();
+                tick();
+                setInterval(tick, 30000);
+            });
         })();
     </script>
 </body>
