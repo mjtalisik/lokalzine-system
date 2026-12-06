@@ -157,32 +157,75 @@
         .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
         .reveal.in { opacity: 1; transform: none; }
 
-        /* ============ PROFILE DROPDOWN ============ */
+        /* ============ PROFILE BUTTON ============ */
         .profile-icon { position: relative; width: 42px; height: 42px; cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--field-line); transition: border-color .2s, box-shadow .2s; }
         .profile-icon:hover { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(var(--maroon-rgb), .08); }
         #profileIconText { font-size: 1.15rem; line-height: 1; }
+        #profileIconText.is-initial { font-family: var(--serif); font-weight: bold; font-size: 1.1rem; color: var(--maroon); }
         .status-dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: #a7a09a; border: 2px solid var(--paper); border-radius: 50%; }
         .status-dot.online { background: #27ae60; }
-        .profile-dropdown { position: absolute; top: 54px; right: 0; background: var(--paper); width: 290px; box-shadow: 0 14px 36px rgba(74, 44, 42, .16); border-radius: 14px; border: 1px solid var(--line); display: none; z-index: 10000; text-align: left; font-family: var(--sans); cursor: default; }
-        .profile-dropdown::before { content: ""; position: absolute; top: -7px; right: 14px; width: 12px; height: 12px; background: var(--paper); border-top: 1px solid var(--line); border-left: 1px solid var(--line); transform: rotate(45deg); }
+
+        /* ============ PROFILE DROPDOWN (redesigned) ============ */
+        .profile-dropdown { position: absolute; top: 54px; right: 0; width: min(340px, 92vw); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 54px rgba(0, 0, 0, .22); display: none; z-index: 10000; text-align: left; font-family: var(--sans); cursor: default; overflow: hidden; }
         .profile-dropdown.show-menu { display: block; animation: dropIn .18s ease-out; }
         @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-        .dropdown-header { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; background: var(--paper); }
-        .dropdown-avatar { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--maroon-soft); color: var(--maroon); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
-        .dropdown-header .user-info { min-width: 0; }
-        .dropdown-header .user-title { font-size: .72rem; color: var(--muted); margin-bottom: 2px; font-weight: bold; }
-        .dropdown-header .user-email { font-size: .9rem; color: var(--ink); font-weight: bold; word-break: break-all; }
-        .dropdown-section { padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
-        .dropdown-section-title { font-size: .72rem; font-weight: bold; color: var(--maroon); margin-bottom: 6px; }
+
+        /* Top banner with avatar, name and email */
+        .pd-cover { position: relative; padding: 22px 20px 18px; color: #fff; background: radial-gradient(260px 120px at 100% 0%, rgba(240, 217, 160, .30), transparent 70%), linear-gradient(135deg, var(--banner-1), var(--banner-2)); }
+        .pd-user { display: flex; align-items: center; gap: 14px; }
+        .pd-avatar { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.7rem; font-weight: bold; color: #fff; background: rgba(255, 255, 255, .20); border: 2px solid rgba(255, 255, 255, .6); box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+        .pd-who { min-width: 0; }
+        .pd-name { font-family: var(--serif); font-size: 1.2rem; font-weight: bold; line-height: 1.2; word-break: break-word; }
+        .pd-sub { margin-top: 2px; font-size: .78rem; color: rgba(255, 255, 255, .85); word-break: break-all; }
+        .pd-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: .66rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
+        .pd-status i { width: 7px; height: 7px; border-radius: 50%; background: #a7a09a; }
+        .pd-status.online i { background: #7ee2a0; box-shadow: 0 0 0 3px rgba(126, 226, 160, .25); }
+
+        /* Today's numbers */
+        .pd-stats { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 14px 2px; }
+        .pd-stat { text-align: center; padding: 10px 4px 9px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
+        .pd-stat b { display: block; font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; color: var(--maroon); }
+        .pd-stat span { font-size: .6rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); }
+
+        /* Sections */
+        .dropdown-section { padding: 14px 16px 6px; background: var(--paper); }
+        .dropdown-section + .dropdown-section { padding-top: 10px; }
+        .dropdown-section-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .68rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+        .dropdown-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
         .activity-text { font-size: .85rem; color: var(--ink-soft); line-height: 1.45; }
-        .dropdown-footer { padding: 12px; background: var(--cream); border-radius: 0 0 14px 14px; }
-        .btn-action { width: 100%; border: 1.5px solid transparent; padding: 10px 12px; font-size: .9rem; font-weight: bold; cursor: pointer; border-radius: 25px; text-align: center; font-family: inherit; transition: background .2s, color .2s, border-color .2s; }
-        .btn-login-style { background: var(--btn); color: #fff; }
-        .btn-login-style:hover { background: var(--btn-hover); }
-        .btn-logout-style { background: transparent; color: var(--maroon); border-color: var(--field-line); }
-        .btn-logout-style:hover { background: var(--maroon-soft); border-color: var(--maroon); }
-        .score-row { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--ink-soft); padding: 3px 0; }
-        .score-row strong { color: var(--maroon); white-space: nowrap; }
+
+        .act-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
+        .act-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); font-size: 1rem; }
+        .act-txt { min-width: 0; font-size: .85rem; color: var(--ink); line-height: 1.35; }
+        .act-txt small { display: block; font-size: .72rem; color: var(--muted); }
+
+        .sc-item { padding: 7px 0; }
+        .sc-top { display: flex; justify-content: space-between; gap: 10px; font-size: .84rem; color: var(--ink-soft); margin-bottom: 5px; }
+        .sc-top strong { color: var(--maroon); white-space: nowrap; }
+        .sc-bar { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+        .sc-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--banner-1), var(--gold)); }
+        .sc-empty { text-align: center; padding: 6px 0 2px; }
+        .sc-empty a { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--maroon); text-decoration: none; }
+        .sc-empty a:hover { text-decoration: underline; }
+
+        /* Quick links (logged in) */
+        .pd-links { display: none; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px 4px; }
+        .pd-links a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 12px; text-decoration: none; font-size: .84rem; font-weight: 700; color: var(--maroon); background: var(--maroon-soft); transition: transform .2s, background .2s; }
+        .pd-links a:hover { transform: translateY(-2px); }
+
+        /* Guest welcome panel */
+        .pd-guest { display: none; padding: 16px 18px 6px; }
+        .pd-guest h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+        .pd-guest ul { list-style: none; margin: 0; padding: 0; }
+        .pd-guest li { position: relative; padding: 4px 0 4px 26px; font-size: .86rem; color: var(--ink-soft); }
+        .pd-guest li::before { content: "\2713"; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: bold; color: #fff; background: var(--maroon); }
+
+        .dropdown-footer { padding: 12px 14px 14px; }
+        .btn-action { width: 100%; border: 1.5px solid transparent; padding: 11px 12px; font-size: .92rem; font-weight: bold; cursor: pointer; border-radius: 999px; text-align: center; font-family: inherit; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+        .btn-login-style { background: var(--btn); color: #fff; box-shadow: 0 8px 18px rgba(var(--maroon-rgb), .25); }
+        .btn-login-style:hover { background: var(--btn-hover); transform: translateY(-1px); }
+        .btn-logout-style { background: transparent; color: var(--ink-soft); border-color: var(--field-line); }
+        .btn-logout-style:hover { background: var(--maroon-soft); color: var(--maroon); border-color: var(--maroon); }
 
         /* ============ THEME PICKER ============ */
         .theme-picker { position: relative; }
@@ -246,14 +289,13 @@
             .perk { border-right: none; border-bottom: 1px solid var(--line); }
             .perk:last-child { border-bottom: none; }
             .modal-card { padding: 0 22px 26px; }
-            .profile-dropdown { width: 270px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .blob { animation: none; }
             .reveal { opacity: 1; transform: none; transition: none; }
             .profile-dropdown.show-menu { animation: none; }
-            .toast-notification, .btn, .step, .hero h1 em { transition: none; }
+            .toast-notification, .btn, .step, .hero h1 em, .pd-links a, .btn-action { transition: none; }
         }
     </style>
 </head>
@@ -290,25 +332,57 @@
                     <button type="button" class="theme-option" role="radio" data-theme="ocean" aria-checked="false"><span class="swatch" style="background: linear-gradient(135deg, #1f5f8b 50%, #eaf2f7 50%);"></span>Ocean<span class="check">&#10003;</span></button>
                 </div>
             </div>
+
+            <!-- ============ ACCOUNT MENU ============ -->
             <div class="profile-icon" onclick="toggleProfileMenu(event)" title="Account">
                 <span id="profileIconText">👤</span>
                 <div class="status-dot" id="statusDot"></div>
-                <div class="profile-dropdown" id="profileDropdown">
-                    <div class="dropdown-header">
-                        <div class="dropdown-avatar">👤</div>
-                        <div class="user-info">
-                            <div class="user-title">Your Account</div>
-                            <div class="user-email" id="userEmailDisplay">Guest User</div>
+                <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
+
+                    <!-- Banner: avatar, name, email, status -->
+                    <div class="pd-cover">
+                        <div class="pd-user">
+                            <div class="pd-avatar" id="dropdownAvatar">👤</div>
+                            <div class="pd-who">
+                                <div class="pd-name" id="userEmailDisplay">Guest User</div>
+                                <div class="pd-sub" id="userEmailSub">Log in to save your progress</div>
+                                <span class="pd-status" id="pdStatus"><i></i><em style="font-style:normal" id="pdStatusText">Guest</em></span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Today's numbers (logged in only) -->
+                    <div class="pd-stats" id="pdStats">
+                        <div class="pd-stat"><b id="pdRank">&mdash;</b><span>Rank today</span></div>
+                        <div class="pd-stat"><b id="pdPoints">0</b><span>Points today</span></div>
+                        <div class="pd-stat"><b id="pdGames">0</b><span>Quizzes today</span></div>
+                    </div>
+
+                    <!-- Welcome panel (guests only) -->
+                    <div class="pd-guest" id="guestPanel">
+                        <h4>Join LokalZine, it's free</h4>
+                        <ul>
+                            <li>Save your best quiz scores</li>
+                            <li>Compete on the daily leaderboard</li>
+                            <li>Pick up where you left off</li>
+                        </ul>
+                    </div>
+
                     <div class="dropdown-section" id="activitySection">
                         <div class="dropdown-section-title">Recent Activity</div>
                         <div class="activity-text" id="recentActivityBox">No activities recorded yet.</div>
                     </div>
                     <div class="dropdown-section" id="scoresSection" style="display: none;">
-                        <div class="dropdown-section-title">My Best Scores</div>
+                        <div class="dropdown-section-title">Today's Scores</div>
                         <div class="activity-text" id="myScoresBox">Play a quiz to set your first score.</div>
                     </div>
+
+                    <!-- Quick links (logged in only) -->
+                    <div class="pd-links" id="pdLinks">
+                        <a href="quizzes.html#leaderboard">🏅 Leaderboard</a>
+                        <a href="quizzes.html">🎮 Play a Quiz</a>
+                    </div>
+
                     <div class="dropdown-footer">
                         <button class="btn-action btn-login-style" id="loginActionBtn" onclick="buksanAuthModal(event)">Log In / Sign Up</button>
                         <button class="btn-action btn-logout-style" id="logoutActionBtn" onclick="pindotLogOut(event)" style="display: none;">Log Out</button>
@@ -564,6 +638,72 @@
             });
             overlay.addEventListener('mousedown', function (e) {
                 if (e.target === overlay && typeof isaraAuthModal === 'function') isaraAuthModal();
+            });
+
+            /* ===== Account menu: avatar, email, today's stats, guest panel ===== */
+            var pd = {
+                avatar: document.getElementById('dropdownAvatar'),
+                iconText: document.getElementById('profileIconText'),
+                sub: document.getElementById('userEmailSub'),
+                status: document.getElementById('pdStatus'),
+                statusText: document.getElementById('pdStatusText'),
+                stats: document.getElementById('pdStats'),
+                links: document.getElementById('pdLinks'),
+                guest: document.getElementById('guestPanel'),
+                rank: document.getElementById('pdRank'),
+                points: document.getElementById('pdPoints'),
+                games: document.getElementById('pdGames'),
+                name: document.getElementById('userEmailDisplay')
+            };
+
+            async function updateProfileCard() {
+                var loggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                var email = localStorage.getItem('userEmail') || '';
+
+                if (!loggedIn || !email) {
+                    pd.avatar.textContent = '👤';
+                    pd.iconText.textContent = '👤';
+                    pd.iconText.classList.remove('is-initial');
+                    pd.name.textContent = 'Guest';
+                    pd.sub.textContent = 'Log in to save your progress';
+                    pd.status.classList.remove('online');
+                    pd.statusText.textContent = 'Guest';
+                    pd.stats.style.display = 'none';
+                    pd.links.style.display = 'none';
+                    pd.guest.style.display = 'block';
+                    return;
+                }
+
+                var name = (typeof displayName === 'function') ? displayName(email) : email.split('@')[0];
+                var initial = (String(name).trim().charAt(0) || '?').toUpperCase();
+                pd.avatar.textContent = initial;
+                pd.iconText.textContent = initial;
+                pd.iconText.classList.add('is-initial');
+                pd.name.textContent = name;
+                pd.sub.textContent = email;
+                pd.status.classList.add('online');
+                pd.statusText.textContent = 'Online';
+                pd.guest.style.display = 'none';
+                pd.stats.style.display = 'grid';
+                pd.links.style.display = 'grid';
+
+                try {
+                    var key = await ensureUserKey();
+                    var rows = getLeaderboard('all');
+                    var i = rows.findIndex(function (r) { return r.user === key; });
+                    pd.rank.textContent = i === -1 ? '\u2014' : '#' + (i + 1);
+                    pd.points.textContent = i === -1 ? '0' : rows[i].score;
+                    pd.games.textContent = i === -1 ? '0' : rows[i].games;
+                } catch (err) {}
+            }
+
+            document.addEventListener('DOMContentLoaded', updateProfileCard);
+            window.addEventListener('lokalzine-scores-updated', updateProfileCard);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    var dd = document.getElementById('profileDropdown');
+                    if (dd) dd.classList.remove('show-menu');
+                }
             });
         })();
     </script>
