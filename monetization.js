@@ -10,7 +10,7 @@
 
 // ---------- EDIT THE SPONSOR HERE (one place for every page) ----------
 const SPONSOR_CONFIG = {
-    enabled: true,
+    enabled: false,
     name: 'Partner Name',
     logoText: 'PN',
     tagline: 'Proudly supporting Filipino readers and learners.',
