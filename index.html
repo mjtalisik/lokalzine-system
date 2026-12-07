@@ -381,34 +381,96 @@
         .modal-footnote { margin: 18px 0 0; text-align: center; font-size: .74rem; color: var(--muted); }
 
         /* ============ PAYMENT STEP (QR scan + admin approval) ============ */
-        .pay-card { max-width: 680px; margin: 0 auto; padding: 28px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+        .pay-stepper { display: flex; list-style: none; margin: 0 auto 24px; padding: 0; max-width: 480px; counter-reset: st; }
+        .pay-stepper li { flex: 1; position: relative; text-align: center; font-size: .8rem; font-weight: 700; color: var(--muted); counter-increment: st; }
+        .pay-stepper li::before { content: counter(st); position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 auto 6px; border-radius: 50%; background: var(--paper); border: 2px solid var(--field-line); color: var(--muted); }
+        .pay-stepper li::after { content: ""; position: absolute; top: 14px; left: calc(-50% + 15px); width: calc(100% - 30px); height: 2px; background: var(--field-line); }
+        .pay-stepper li:first-child::after { display: none; }
+        .pay-stepper li.done { color: var(--ink); }
+        .pay-stepper li.done::before { content: "\2713"; background: var(--maroon-soft); border-color: var(--maroon); color: var(--maroon); }
+        .pay-stepper li.on { color: var(--maroon); }
+        .pay-stepper li.on::before { background: var(--btn); border-color: var(--btn); color: #fff; }
+        .pay-stepper li.done::after, .pay-stepper li.on::after { background: var(--maroon); }
+        .pay-grid { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 22px; align-items: start; max-width: 880px; margin: 0 auto; }
+        .pay-card { padding: 26px 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
         .pay-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.3rem; color: var(--maroon); }
-        .pay-card .sub { margin: 0 0 18px; font-size: .92rem; color: var(--muted); }
-        .pay-grid { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; margin-bottom: 18px; }
-        .pay-qr { text-align: center; }
-        .pay-qr-box { display: flex; align-items: center; justify-content: center; width: 220px; height: 220px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+        .pay-card .sub { margin: 0 0 16px; font-size: .92rem; color: var(--muted); }
+        .pay-kicker { font-size: .72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+        .pay-line { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: .95rem; }
+        .pay-line-sub { margin: 2px 0 14px; font-size: .84rem; color: var(--muted); }
+        .pay-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; margin-bottom: 16px; border-top: 1px dashed var(--field-line); border-bottom: 1px dashed var(--field-line); }
+        .pay-total span { font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
+        .pay-total b { font-family: var(--serif); font-size: 1.7rem; color: var(--maroon); }
+        .pay-qr-box { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
         .pay-qr-box img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-        .pay-qr-missing { padding: 10px; font-size: .82rem; color: #5a4a47; line-height: 1.4; }
-        .pay-qr-cap { margin-top: 8px; font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
-        .pay-amount { display: inline-block; margin-top: 4px; padding: 4px 14px; border-radius: 999px; background: var(--maroon-soft); font-family: var(--serif); font-size: 1.1rem; font-weight: bold; color: var(--maroon); }
-        .pay-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-        .pay-steps li { position: relative; padding: 7px 0 7px 38px; font-size: .92rem; color: var(--ink-soft); counter-increment: s; }
-        .pay-steps li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: bold; color: #fff; background: var(--maroon); }
-        .pay-remind { display: flex; gap: 12px; margin-bottom: 18px; padding: 14px 16px; background: var(--maroon-soft); border: 1px solid var(--maroon); border-radius: 14px; font-size: .88rem; color: var(--ink); line-height: 1.5; }
-        .pay-remind .ico { flex: 0 0 auto; font-size: 1.2rem; line-height: 1.3; }
+        .pay-qr-missing { padding: 10px; text-align: center; font-size: .82rem; color: #5a4a47; line-height: 1.4; }
+        .pay-qr-cap { margin-top: 10px; text-align: center; font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+        .pay-save { display: block; margin-top: 6px; text-align: center; font-size: .82rem; font-weight: 700; color: var(--maroon); }
+        .pay-steps { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: s; }
+        .pay-steps li { position: relative; padding: 6px 0 6px 36px; font-size: .92rem; color: var(--ink-soft); counter-increment: s; }
+        .pay-steps li::before { content: counter(s); position: absolute; left: 0; top: 5px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: bold; color: var(--maroon); background: var(--maroon-soft); }
+        .pay-remind { display: flex; gap: 12px; margin-bottom: 18px; padding: 13px 15px; background: var(--maroon-soft); border-left: 4px solid var(--maroon); border-radius: 12px; font-size: .86rem; color: var(--ink); line-height: 1.5; }
+        .pay-remind .ico { flex: 0 0 auto; font-size: 1.15rem; line-height: 1.3; }
         .pay-remind b { color: var(--maroon); }
         .pay-field { display: flex; flex-direction: column; margin-bottom: 14px; text-align: left; }
         .pay-field label { font-size: .82rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
         .pay-field input { padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 10px; background: var(--field-bg); color: var(--ink); font: inherit; font-size: .95rem; outline: none; transition: border-color .2s, box-shadow .2s; }
         .pay-field input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); }
         .pay-field small { margin-top: 5px; font-size: .76rem; color: var(--muted); }
-        .pay-err { min-height: 1.3em; margin: 0 0 10px; font-size: .86rem; font-weight: 700; color: #c0392b; }
+        .pay-err { min-height: 1.3em; margin: 0 0 8px; font-size: .86rem; font-weight: 700; color: #c0392b; }
         .pay-actions { display: flex; gap: 10px; }
         .pay-actions .btn { flex: 1; justify-content: center; font-family: inherit; }
         .pay-actions .btn:disabled { opacity: .6; cursor: wait; transform: none; }
-        .pay-done { text-align: center; }
+        .pay-trust { margin: 14px 0 0; text-align: center; font-size: .76rem; color: var(--muted); }
+        .pay-done { max-width: 520px; margin: 0 auto; text-align: center; }
         .pay-done .icon { width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; background: var(--maroon-soft); }
-        .pay-done .sub { max-width: 460px; margin-inline: auto; }
+        .pay-done .sub { max-width: 420px; margin-inline: auto; }
+        .pay-receipt { margin: 4px 0 20px; padding: 6px 16px; text-align: left; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
+        .pay-receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+        .pay-receipt div:last-child { border-bottom: none; }
+        .pay-receipt b { color: var(--ink); text-align: right; overflow-wrap: anywhere; }
+
+        /* ============ MY PLUS (member area) ============ */
+        .mp-hero { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 20px; align-items: center; padding: 24px 26px 20px; margin-bottom: 20px; border-radius: 24px; color: #fff; background: radial-gradient(320px 140px at 100% 0%, rgba(240, 217, 160, .30), transparent 70%), linear-gradient(135deg, var(--banner-1), var(--banner-2)); box-shadow: var(--shadow); }
+        .mp-badge { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; font-family: var(--serif); font-size: 1.7rem; font-weight: bold; box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+        .mp-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; opacity: .85; }
+        .mp-hero h3 { margin: 2px 0; font-family: var(--serif); font-size: 1.5rem; color: #fff; }
+        .mp-hero p { margin: 0; font-size: .9rem; opacity: .9; }
+        .mp-days { text-align: center; padding: 10px 20px; border-radius: 16px; background: rgba(255, 255, 255, .16); }
+        .mp-days b { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.05; }
+        .mp-days span { font-size: .68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .mp-meter { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+        .mp-meter i { display: block; height: 100%; width: 0; border-radius: 6px; background: #f0d9a0; transition: width .6s ease; }
+        .mp-hero-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .84rem; opacity: .95; }
+        .mp-hero-foot .btn { padding: 8px 20px; font-size: .86rem; font-family: inherit; }
+        .panel h3 { display: flex; align-items: center; gap: 10px; }
+        .panel h3 .hi { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); font-size: 1rem; }
+        .guide { justify-content: flex-start; }
+        .guide .gi { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); font-size: 1.15rem; }
+        .guide .gt { flex: 1; min-width: 0; }
+        .mp-empty { text-align: center; padding: 22px 12px 8px; }
+        .mp-empty .ei { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: var(--maroon-soft); }
+        .mp-empty b { display: block; font-family: var(--serif); font-size: 1.05rem; }
+        .mp-empty p { margin: 4px auto 16px; max-width: 300px; font-size: .88rem; color: var(--muted); }
+        .mp-empty .btn { padding: 10px 22px; font-size: .88rem; font-family: inherit; }
+        .mp-muted { margin: 0; font-size: .88rem; color: var(--muted); }
+        .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .hist-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .hist-row b { display: block; font-size: .92rem; }
+        .hist-row span { font-size: .78rem; color: var(--muted); }
+        .hist-right { text-align: right; flex: 0 0 auto; }
+        .hist-right strong { display: block; font-family: var(--serif); color: var(--ink); }
+        .pill { display: inline-block; margin-top: 2px; padding: 2px 10px; border-radius: 999px; font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; background: var(--maroon-soft); color: var(--maroon); }
+        .pill.approved { background: #dff3e6; color: #1e7a42; }
+        .pill.rejected { background: #fbe3df; color: #b03a2e; }
+        :root[data-theme="night"] .pill.approved { background: #1d3a29; color: #7ee2a0; }
+        :root[data-theme="night"] .pill.rejected { background: #46231f; color: #f1948a; }
+        .soon { display: inline-block; margin-left: 4px; padding: 2px 10px; border-radius: 999px; font-family: var(--sans); font-size: .66rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; background: var(--gold); color: #3b2321; }
+        @media (max-width: 700px) {
+            .mp-hero { grid-template-columns: auto 1fr; }
+            .mp-days { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+            .mp-days b { display: inline; font-size: 1.5rem; }
+        }
 
         @media (max-width: 1000px) {
             .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -423,7 +485,7 @@
             .tiles { grid-template-columns: 1fr; }
             .guide { flex-direction: column; align-items: flex-start; }
             .pay-card { padding: 22px 16px; }
-            .pay-grid { grid-template-columns: 1fr; justify-items: center; }
+            .pay-grid { grid-template-columns: 1fr; }
             .pay-steps { width: 100%; }
             .pay-actions { flex-direction: column-reverse; }
         }
@@ -743,76 +805,108 @@
 
             <!-- Payment: scan the QR code, then wait for admin approval -->
             <div id="panel-pay" role="tabpanel" aria-label="Payment" hidden>
-                <div class="pay-card" id="payForm">
-                    <h3>Pay for LokalZine Plus</h3>
-                    <p class="sub" id="paySummary"></p>
+                <ol class="pay-stepper" id="payStepper" aria-label="Checkout progress">
+                    <li class="done">Choose</li><li class="on">Pay</li><li>Verify</li>
+                </ol>
 
-                    <div class="pay-grid">
-                        <div class="pay-qr">
-                            <div class="pay-qr-box">
-                                <img id="payQr" src="images/payment-qr.png" alt="QR code for LokalZine Plus payment"
-                                     onerror="this.hidden=true;document.getElementById('payQrMissing').hidden=false">
-                                <div class="pay-qr-missing" id="payQrMissing" hidden>QR code not available yet. Please check back soon.</div>
-                            </div>
-                            <div class="pay-qr-cap">Scan to pay</div>
-                            <div class="pay-amount" id="payAmount"></div>
+                <div class="pay-grid" id="payForm">
+                    <aside class="pay-card">
+                        <div class="pay-kicker">Order summary</div>
+                        <div class="pay-line"><span id="paySumLabel"></span><b id="paySumAmt"></b></div>
+                        <div class="pay-line-sub" id="paySumSub"></div>
+                        <div class="pay-total"><span>Total due</span><b id="payAmount"></b></div>
+                        <div class="pay-qr-box">
+                            <img id="payQr" src="images/payment-qr.png" alt="QR code for LokalZine payment"
+                                 onerror="this.hidden=true;document.getElementById('payQrMissing').hidden=false">
+                            <div class="pay-qr-missing" id="payQrMissing" hidden>The payment QR code is not available yet. Please check back soon.</div>
                         </div>
+                        <div class="pay-qr-cap">Scan with GCash, Maya or any banking app</div>
+                        <a class="pay-save" href="images/payment-qr.png" download="LokalZine-payment-QR.png">Save QR image</a>
+                    </aside>
+
+                    <div class="pay-card">
+                        <h3>Complete your payment</h3>
+                        <p class="sub">It takes about a minute. Pay by QR, then enter the details from your receipt.</p>
                         <ol class="pay-steps">
-                            <li>Open GCash, Maya or your banking app and tap <b>Scan QR</b>.</li>
-                            <li>Scan this code and pay the <b>exact amount</b> shown.</li>
+                            <li>Open your e-wallet or banking app and choose <b>Scan QR</b>.</li>
+                            <li>Scan the code and pay the <b>exact amount</b> shown.</li>
                             <li>Copy the <b>reference number</b> from your receipt.</li>
-                            <li>Enter it below and submit. An admin will verify it.</li>
+                            <li>Enter it below. Our team will verify your payment.</li>
                         </ol>
-                    </div>
-
-                    <div class="pay-remind" role="note">
-                        <span class="ico" aria-hidden="true">&#128276;</span>
-                        <div><b>Reminder:</b> paying does not activate Plus right away. Your access starts only after an admin confirms your payment, usually within 24 hours. Keep your receipt until then.</div>
-                    </div>
-
-                    <div class="pay-field">
-                        <label for="payRef">Reference number</label>
-                        <input type="text" id="payRef" maxlength="30" autocomplete="off" placeholder="e.g. 1234567890123">
-                        <small>6 to 30 letters, numbers or dashes, exactly as shown on your receipt.</small>
-                    </div>
-                    <div class="pay-field">
-                        <label for="payName">Name of the sender</label>
-                        <input type="text" id="payName" maxlength="60" autocomplete="off" placeholder="Juan Dela Cruz">
-                    </div>
-                    <p class="pay-err" id="payErr" role="alert"></p>
-                    <div class="pay-actions">
-                        <button type="button" class="btn btn-ghost" id="payBack">Back</button>
-                        <button type="button" class="btn btn-primary" id="paySend">Submit payment</button>
+                        <div class="pay-remind" role="note">
+                            <span class="ico" aria-hidden="true">&#128276;</span>
+                            <div><b>Good to know:</b> your access or badge is added after an admin confirms the payment, usually within 24 hours. Keep your receipt until then.</div>
+                        </div>
+                        <div class="pay-field">
+                            <label for="payRef">Reference number</label>
+                            <input type="text" id="payRef" maxlength="30" autocomplete="off" placeholder="e.g. 1234567890123">
+                            <small>6 to 30 letters, numbers or dashes, exactly as shown on your receipt.</small>
+                        </div>
+                        <div class="pay-field">
+                            <label for="payName">Name of the sender</label>
+                            <input type="text" id="payName" maxlength="60" autocomplete="off" placeholder="Juan Dela Cruz">
+                        </div>
+                        <p class="pay-err" id="payErr" role="alert"></p>
+                        <div class="pay-actions">
+                            <button type="button" class="btn btn-ghost" id="payBack">Back</button>
+                            <button type="button" class="btn btn-primary" id="paySend">Submit for verification</button>
+                        </div>
+                        <p class="pay-trust">&#128274; Never share your PIN or OTP. We only ask for the reference number.</p>
                     </div>
                 </div>
 
                 <div class="pay-card pay-done" id="payDone" hidden>
-                    <div class="icon" aria-hidden="true">&#8987;</div>
-                    <h3>Waiting for admin approval</h3>
-                    <p class="sub">Thank you. Your payment was submitted. An admin will check your reference number, and your Plus access turns on once it is approved. You can close this window; your status is saved on your account.</p>
-                    <button type="button" class="btn btn-primary" id="payDoneBack" style="font-family:inherit;">Back to plans</button>
+                    <div class="icon" aria-hidden="true">&#9989;</div>
+                    <h3 id="payDoneTitle">Payment received for review</h3>
+                    <p class="sub" id="payDoneText"></p>
+                    <div class="pay-receipt">
+                        <div><span>Amount</span><b id="rcAmount"></b></div>
+                        <div><span>Reference no.</span><b id="rcRef"></b></div>
+                        <div><span>Status</span><b>Under review</b></div>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="payDoneBack" style="font-family:inherit;">Done</button>
                 </div>
             </div>
 
             <!-- My Plus (members only) -->
             <div id="panel-member" role="tabpanel" aria-labelledby="tab-member" hidden>
                 <div id="memberArea">
+                    <div class="mp-hero">
+                        <div class="mp-badge" aria-hidden="true">+</div>
+                        <div>
+                            <div class="mp-eyebrow">LokalZine Plus member</div>
+                            <h3 id="mpPlan">Plus</h3>
+                            <p id="mpExpiry"></p>
+                        </div>
+                        <div class="mp-days"><b id="mpDays">0</b><span>days left</span></div>
+                        <div class="mp-meter" aria-hidden="true"><i id="mpMeter"></i></div>
+                        <div class="mp-hero-foot">
+                            <span>Thank you for helping keep Filipino literature free for every student.</span>
+                            <button type="button" class="btn btn-light" id="mpRenew">Extend my access</button>
+                        </div>
+                    </div>
+
                     <div class="member-grid">
                         <div class="panel">
-                            <h3>Progress report</h3>
-                            <p class="sub">Based on the quizzes you have completed while signed in.</p>
-                            <div id="progressBody"><p class="sub">Loading your report...</p></div>
+                            <h3><span class="hi" aria-hidden="true">&#128200;</span>Progress report</h3>
+                            <p class="sub">A summary of the quizzes you complete while signed in.</p>
+                            <div id="progressBody"><p class="mp-muted">Loading your report...</p></div>
                         </div>
                         <div class="panel">
-                            <h3>Study guides</h3>
+                            <h3><span class="hi" aria-hidden="true">&#128214;</span>Study guides</h3>
                             <p class="sub">Download a PDF to read offline or print.</p>
-                            <div class="guide"><div><b>Stories Study Guide</b><span>Fables, legends and epics</span></div><button type="button" class="btn btn-ghost" data-guide="stories" data-title="The Stories study guide">Download PDF</button></div>
-                            <div class="guide"><div><b>Poems Study Guide</b><span>Themes, imagery and context</span></div><button type="button" class="btn btn-ghost" data-guide="poems" data-title="The Poems study guide">Download PDF</button></div>
-                            <div class="guide"><div><b>Essays Study Guide</b><span>Arguments and key ideas</span></div><button type="button" class="btn btn-ghost" data-guide="essays" data-title="The Essays study guide">Download PDF</button></div>
+                            <div class="guide"><div class="gi" aria-hidden="true">&#128214;</div><div class="gt"><b>Stories Study Guide</b><span>Fables, legends and epics</span></div><button type="button" class="btn btn-ghost" data-guide="stories" data-title="The Stories study guide">Download</button></div>
+                            <div class="guide"><div class="gi" aria-hidden="true">&#9997;&#65039;</div><div class="gt"><b>Poems Study Guide</b><span>Themes, imagery and context</span></div><button type="button" class="btn btn-ghost" data-guide="poems" data-title="The Poems study guide">Download</button></div>
+                            <div class="guide"><div class="gi" aria-hidden="true">&#128220;</div><div class="gt"><b>Essays Study Guide</b><span>Arguments and key ideas</span></div><button type="button" class="btn btn-ghost" data-guide="essays" data-title="The Essays study guide">Download</button></div>
                         </div>
-                        <div class="panel wide">
-                            <h3>Early access</h3>
-                            <p class="sub" style="margin:0;">New stories, poems and quizzes will appear here before they are released to everyone. Nothing new is scheduled right now, and we will announce upcoming additions on this page.</p>
+                        <div class="panel">
+                            <h3><span class="hi" aria-hidden="true">&#129534;</span>Billing history</h3>
+                            <p class="sub">Your recent payments and their status.</p>
+                            <div id="payHistory"><p class="mp-muted">Loading...</p></div>
+                        </div>
+                        <div class="panel">
+                            <h3><span class="hi" aria-hidden="true">&#10024;</span>Early access <span class="soon">Coming soon</span></h3>
+                            <p class="sub" style="margin:0;">New stories, poems and quizzes will appear here before they are released to everyone. Nothing is scheduled right now, and we will announce new additions on this page.</p>
                         </div>
                     </div>
                 </div>
@@ -823,7 +917,7 @@
                 <div class="support-card" id="support">
                     <div id="supportForm">
                         <h2>Support LokalZine</h2>
-                        <p class="lead">LokalZine is free to read. A contribution of any size helps us add new works and keep the site open to every student. Contributors receive a Supporter badge.</p>
+                        <p class="lead">LokalZine is free to read. A contribution of any size helps us add new works and keep the site open to every student. After you pay by QR, an admin confirms your contribution and a Supporter badge is added to your profile.</p>
                         <div class="amounts" id="amountChips" role="radiogroup" aria-label="Contribution amount">
                             <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="20">&#8369;20</button>
                             <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="50">&#8369;50</button>
@@ -833,8 +927,8 @@
                             <span>&#8369;</span>
                             <input type="number" id="customAmount" min="10" max="10000" step="1" inputmode="numeric" placeholder="Enter another amount">
                         </label>
-                        <button type="button" class="btn btn-primary" id="contributeBtn" style="width:100%; justify-content:center; font-family:inherit;">Contribute</button>
-                        <p class="hint">Whole amounts from &#8369;10 to &#8369;10,000.</p>
+                        <button type="button" class="btn btn-primary" id="contributeBtn" style="width:100%; justify-content:center; font-family:inherit;">Continue to payment</button>
+                        <p class="hint">Whole amounts from &#8369;10 to &#8369;10,000. Contributions are verified before the badge is added.</p>
                     </div>
 
                     <div class="thanks" id="supportThanks" hidden>
@@ -936,7 +1030,7 @@
                 plans: ['Read for free, or go further with Plus', 'Every story, poem and essay stays free. Plus adds study tools, and every subscription helps keep Filipino literature open to everyone.'],
                 member: ['Your Plus tools', 'Your progress report, study guides and early access, all in one place.'],
                 support: ['Support LokalZine', 'Any amount helps us add new works and keep the site free for every student.'],
-                pay: ['Scan the QR to pay', 'Pay with GCash, Maya or your banking app, then send us your reference number.']
+                pay: ['Complete your payment', 'Pay by QR code, then send us your reference number so we can verify it.']
             };
             let billing = 'monthly';
             let me = null;
@@ -946,6 +1040,8 @@
             let lastPay = null;       // newest payment request of this user
             let payTimer = null;
             let payBusy = false;
+            let payCtx = null;        // what is being paid: plus plan or support amount
+            let payList = [];         // all payments of this user, newest first
 
             const $ = id => document.getElementById(id);
             const overlay = $('plusOverlay');
@@ -1056,12 +1152,22 @@
                     b.setAttribute('data-open-plus', active ? 'member' : 'plans');
                 });
 
-                // pending / rejected payment notice (also disables the button while waiting)
+                // pending / rejected payment notice (also disables the button while waiting) and billing history
                 loadPayStatus();
 
                 if (!active) { if (current === 'member') selectTab('plans'); return; }
-                const plan = PLAN_INFO[me.plus.plan] ? PLAN_INFO[me.plus.plan].name : 'Plus';
+                const info = PLAN_INFO[me.plus.plan];
+                const plan = info ? info.name : 'Plus';
                 $('statusText').textContent = plan + ' plan, active until ' + LZ.date(me.plus.expiresAt) + '.';
+
+                // member header: plan, expiry date and days left
+                const exp = new Date(me.plus.expiresAt).getTime();
+                const left = isNaN(exp) ? null : Math.max(0, Math.ceil((exp - Date.now()) / 86400000));
+                const total = info ? info.days : 30;
+                $('mpPlan').textContent = plan + ' plan';
+                $('mpExpiry').textContent = 'Active until ' + LZ.date(me.plus.expiresAt);
+                $('mpDays').textContent = left === null ? '-' : String(left);
+                $('mpMeter').style.width = left === null ? '0%' : Math.min(100, Math.round(left / total * 100)) + '%';
                 loadProgress();
             }
 
@@ -1069,7 +1175,7 @@
                 const r = await LZ.api('/api/progress');
                 const box = $('progressBody');
                 box.innerHTML = '';
-                if (!r.ok) { box.appendChild(lzEl('p', 'sub', 'Your report is not available right now. Please try again later.')); return; }
+                if (!r.ok) { box.appendChild(lzEl('p', 'mp-muted', 'Your report is not available right now. Please try again later.')); return; }
                 const d = r.data;
 
                 const sorted = d.byGame.slice().sort((a, b) => b.count - a.count);
@@ -1084,6 +1190,19 @@
                     tiles.appendChild(tile);
                 });
                 box.appendChild(tiles);
+
+                // nothing played yet: a friendly empty state instead of empty bars
+                if (d.totalPlays === 0) {
+                    const empty = lzEl('div', 'mp-empty');
+                    empty.appendChild(lzEl('div', 'ei', '\uD83C\uDFAF'));
+                    empty.appendChild(lzEl('b', '', 'No quizzes completed yet'));
+                    empty.appendChild(lzEl('p', '', 'Play a quiz while signed in and your scores, favourite games and weekly activity will show up here.'));
+                    const go = document.createElement('a');
+                    go.className = 'btn btn-primary'; go.href = 'quizzes.html'; go.textContent = 'Play your first quiz';
+                    empty.appendChild(go);
+                    box.appendChild(empty);
+                    return;
+                }
 
                 const max = Math.max(1, ...d.byGame.map(g => g.count));
                 d.byGame.forEach(g => {
@@ -1117,6 +1236,29 @@
                 box.appendChild(chart);
             }
 
+            const STATUS_LABEL = { pending: 'Under review', approved: 'Confirmed', rejected: 'Not approved' };
+            function renderHistory() {
+                const box = $('payHistory');
+                if (!box) return;
+                box.innerHTML = '';
+                if (!payList.length) {
+                    box.appendChild(lzEl('p', 'mp-muted', 'No payments yet. Your payments and their status will appear here.'));
+                    return;
+                }
+                payList.slice(0, 5).forEach(p => {
+                    const row = lzEl('div', 'hist-row');
+                    const left = lzEl('div');
+                    const what = p.kind === 'support' ? 'Contribution' : 'Plus, ' + (PLAN_INFO[p.plan] ? PLAN_INFO[p.plan].name : '') + ' plan';
+                    left.appendChild(lzEl('b', '', what));
+                    left.appendChild(lzEl('span', '', LZ.date(p.createdAt) + ' \u00B7 Ref ' + p.reference));
+                    const right = lzEl('div', 'hist-right');
+                    right.appendChild(lzEl('strong', '', LZ.peso(p.amount)));
+                    right.appendChild(lzEl('em', 'pill ' + p.status, STATUS_LABEL[p.status] || p.status));
+                    row.appendChild(left); row.appendChild(right);
+                    box.appendChild(row);
+                });
+            }
+
             document.querySelectorAll('[data-guide]').forEach(btn => btn.addEventListener('click', async () => {
                 const session = await LZ.requireSession('Please log in to download your study guides.');
                 if (!session) return;
@@ -1138,25 +1280,63 @@
             }));
 
             /* ---------- Payment: QR scan -> reference no. -> waits for admin approval ---------- */
-            function openPayStep() {
-                const p = PLAN_INFO[billing];
-                $('paySummary').textContent = 'Plus, ' + p.name + ' plan (' + p.days + ' days of access)';
-                $('payAmount').textContent = LZ.peso(p.price);
+            function setStep(n) {
+                document.querySelectorAll('#payStepper li').forEach((li, i) => {
+                    li.className = i + 1 < n ? 'done' : (i + 1 === n ? 'on' : '');
+                });
+            }
+
+            // ctx = { kind: 'plus', plan } or { kind: 'support', amount }
+            function openPayStep(ctx) {
+                payCtx = ctx || { kind: 'plus', plan: billing };
+                let label, sub, amount;
+                if (payCtx.kind === 'support') {
+                    label = 'Contribution to LokalZine';
+                    sub = 'One-time support. A Supporter badge is added once confirmed.';
+                    amount = payCtx.amount;
+                } else {
+                    const p = PLAN_INFO[payCtx.plan];
+                    label = 'LokalZine Plus, ' + p.name;
+                    sub = p.days + ' days of access';
+                    amount = p.price;
+                }
+                payCtx.amountDue = amount;
+                $('paySumLabel').textContent = label;
+                $('paySumSub').textContent = sub;
+                $('paySumAmt').textContent = LZ.peso(amount);
+                $('payAmount').textContent = LZ.peso(amount);
                 $('payErr').textContent = '';
                 $('payForm').hidden = false;
                 $('payDone').hidden = true;
                 $('paySend').disabled = false;
-                $('paySend').textContent = 'Submit payment';
+                $('paySend').textContent = 'Submit for verification';
+                setStep(2);
                 selectTab('pay');
+            }
+
+            function showPayDone(ref) {
+                const sup = payCtx && payCtx.kind === 'support';
+                $('payDoneTitle').textContent = sup ? 'Contribution received for review' : 'Payment received for review';
+                $('payDoneText').textContent = sup
+                    ? 'Thank you for supporting LokalZine. An admin will verify your payment, then your Supporter badge is added to your profile. This usually takes up to 24 hours.'
+                    : 'An admin will verify your payment, and your Plus access turns on as soon as it is approved, usually within 24 hours. You can close this window; your status is saved on your account.';
+                $('rcAmount').textContent = LZ.peso(payCtx.amountDue);
+                $('rcRef').textContent = ref;
+                $('payForm').hidden = true;
+                $('payDone').hidden = false;
+                $('plusTitle').textContent = 'Payment submitted';
+                $('plusSub').textContent = 'Thank you. We will let you know here once it is confirmed.';
+                setStep(3);
             }
 
             function showPayStatus(p) {
                 const card = $('payStatusCard');
+                const sup = p && p.kind === 'support';
                 if (p && p.status === 'pending') {
                     card.className = 'status-card pending';
                     $('payStatusMark').textContent = '\u23F3';
-                    $('payStatusTitle').textContent = 'Payment under review';
-                    $('payStatusText').textContent = LZ.peso(p.amount) + ' submitted, ref ' + p.reference + '. Plus starts once an admin approves it.';
+                    $('payStatusTitle').textContent = sup ? 'Contribution under review' : 'Payment under review';
+                    $('payStatusText').textContent = LZ.peso(p.amount) + ' submitted, ref ' + p.reference + '. ' + (sup ? 'Your Supporter badge is added once an admin confirms it.' : 'Plus starts once an admin approves it.');
                     card.hidden = false;
                 } else if (p && p.status === 'rejected' && !p.seen) {
                     card.className = 'status-card rejected';
@@ -1170,13 +1350,15 @@
             }
 
             async function loadPayStatus() {
-                if (!me) { lastPay = null; showPayStatus(null); stopPayPoll(); return; }
+                if (!me) { lastPay = null; payList = []; showPayStatus(null); renderHistory(); stopPayPoll(); return; }
                 const r = await LZ.api('/api/payments/mine');
                 if (!r.ok || !r.data) { return; }
                 const prev = lastPay;
-                const p = (r.data.payments || [])[0] || null;
+                payList = r.data.payments || [];
+                const p = payList[0] || null;
                 lastPay = p;
                 showPayStatus(p);
+                renderHistory();
 
                 if (p && p.status === 'pending') {
                     $('getPlusBtn').disabled = true;
@@ -1184,14 +1366,18 @@
                     startPayPoll();
                 } else {
                     stopPayPoll();
-                    // admin just approved: refresh the account so Plus shows right away
+                    // admin just approved: refresh the account so the change shows right away
                     if (prev && prev.status === 'pending' && p && p.status === 'approved') {
                         me = await LZ.me(true);
                         renderMember();
                         lzRenderAccountExtras(me);
                         lzRenderSponsors(me);
-                        selectTab('member');
-                        ipakitaToast('Your payment was approved. You are now a LokalZine Plus member.', 'success', 'Welcome to Plus', 5000);
+                        if (p.kind === 'support') {
+                            ipakitaToast('Your contribution was confirmed. A Supporter badge now appears on your profile.', 'success', 'Thank you', 5000);
+                        } else {
+                            selectTab('member');
+                            ipakitaToast('Your payment was approved. You are now a LokalZine Plus member.', 'success', 'Welcome to Plus', 5000);
+                        }
                     }
                 }
             }
@@ -1199,7 +1385,7 @@
             function stopPayPoll() { if (payTimer) { clearInterval(payTimer); payTimer = null; } }
 
             async function submitPayment() {
-                if (payBusy) return;
+                if (payBusy || !payCtx) return;
                 const ref = $('payRef').value.trim();
                 const name = $('payName').value.trim();
                 const err = $('payErr');
@@ -1207,23 +1393,24 @@
                 if (!/^[A-Za-z0-9-]{6,30}$/.test(ref)) { err.textContent = 'Enter the reference number from your receipt (6 to 30 letters, numbers or dashes).'; return; }
                 if (name.length < 2) { err.textContent = 'Enter the name of the person who sent the payment.'; return; }
 
+                const body = payCtx.kind === 'support'
+                    ? { kind: 'support', amount: payCtx.amount, method: 'qr', reference: ref, senderName: name }
+                    : { kind: 'plus', plan: payCtx.plan, method: 'qr', reference: ref, senderName: name };
+
                 payBusy = true;
                 $('paySend').disabled = true;
                 $('paySend').textContent = 'Submitting...';
-                const r = await LZ.api('/api/payments', { method: 'POST', body: { plan: billing, method: 'qr', reference: ref, senderName: name } });
+                const r = await LZ.api('/api/payments', { method: 'POST', body: body });
                 payBusy = false;
 
                 if (r.ok && r.data && r.data.success) {
                     $('payRef').value = ''; $('payName').value = '';
-                    $('payForm').hidden = true;
-                    $('payDone').hidden = false;
-                    $('plusTitle').textContent = 'Payment submitted';
-                    $('plusSub').textContent = 'Thank you. We will review it and activate your Plus access.';
+                    showPayDone(ref.toUpperCase());
                     loadPayStatus();
                     return;
                 }
                 $('paySend').disabled = false;
-                $('paySend').textContent = 'Submit payment';
+                $('paySend').textContent = 'Submit for verification';
                 if (r.status === 401) {
                     LZ._me = null;
                     LZ.requireSession('Your session has ended. Please log in again to continue.');
@@ -1233,9 +1420,15 @@
                     err.textContent = (r.data && r.data.message) || 'We could not submit your payment. Please try again.';
                 }
             }
+            function leavePay() {
+                const back = payCtx && payCtx.kind === 'support' ? 'support' : 'plans';
+                if (back === 'support') { clearChips(); chosenAmount = null; $('customAmount').value = ''; }
+                selectTab(back);
+            }
             $('paySend').addEventListener('click', submitPayment);
-            $('payBack').addEventListener('click', () => selectTab('plans'));
-            $('payDoneBack').addEventListener('click', () => selectTab('plans'));
+            $('payBack').addEventListener('click', leavePay);
+            $('payDoneBack').addEventListener('click', leavePay);
+            $('mpRenew').addEventListener('click', () => startSubscribe());
             $('payRef').addEventListener('keydown', e => { if (e.key === 'Enter') $('payName').focus(); });
             $('payName').addEventListener('keydown', e => { if (e.key === 'Enter') submitPayment(); });
 
@@ -1251,7 +1444,7 @@
                     ipakitaToast('Your payment is still waiting for admin approval.', 'info', 'Payment pending');
                     return;
                 }
-                openPayStep();
+                openPayStep({ kind: 'plus', plan: billing });
             }
             $('getPlusBtn').addEventListener('click', startSubscribe);
 
@@ -1277,29 +1470,13 @@
                 }
                 const session = await LZ.requireSession('Please log in or create an account to contribute.');
                 if (!session) return;
-
-                const btn = $('contributeBtn');
-                btn.disabled = true;
-                const r = await LZ.api('/api/contribute', { method: 'POST', body: { amount: amount } });
-                btn.disabled = false;
-
-                if (r.ok && r.data.success) {
-                    me = await LZ.me(true);
-                    lzRenderAccountExtras(me);
-                    const first = (session.name || '').trim().split(/\s+/)[0];
-                    $('thanksTitle').textContent = first ? 'Thank you, ' + first : 'Thank you';
-                    $('thanksText').textContent = 'Your contribution of ' + LZ.peso(r.data.amount) + ' helps us add new works and keep LokalZine free for every reader. A Supporter badge now appears on your profile.';
-                    $('supportForm').hidden = true;
-                    $('supportThanks').hidden = false;
-                    ipakitaToast('Your contribution of ' + LZ.peso(r.data.amount) + ' was recorded. Thank you for your support.', 'success', 'Thank you', 4500);
-                } else if (r.status === 401) {
-                    LZ._me = null;
-                    LZ.requireSession('Your session has ended. Please log in again to contribute.');
-                } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
-                } else {
-                    ipakitaToast((r.data && r.data.message) || 'We could not record your contribution. Please try again.', 'error', 'Contribution failed');
+                me = session;
+                if (lastPay && lastPay.status === 'pending') {
+                    ipakitaToast('You already have a payment waiting for admin approval.', 'info', 'Payment pending');
+                    return;
                 }
+                // nothing is recorded until the payment is submitted and an admin confirms it
+                openPayStep({ kind: 'support', amount: amount });
             });
             $('againBtn').addEventListener('click', () => {
                 clearChips();
