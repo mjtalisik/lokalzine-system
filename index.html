@@ -391,6 +391,17 @@
         .pay-stepper li.on { color: var(--maroon); }
         .pay-stepper li.on::before { background: var(--btn); border-color: var(--btn); color: #fff; }
         .pay-stepper li.done::after, .pay-stepper li.on::after { background: var(--maroon); }
+        .pay-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .pay-method { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 1.5px solid var(--field-line); border-radius: 14px; background: var(--field-bg); color: var(--ink); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s; }
+        .pay-method i { width: 22px; height: 22px; border-radius: 50%; }
+        .pay-method:hover { border-color: var(--maroon); }
+        .pay-method[aria-checked="true"] { border-color: var(--maroon); background: var(--maroon-soft); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); color: var(--maroon); }
+        .pay-acct { margin-top: 14px; padding: 12px 14px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+        .pay-acct small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+        .pay-acct b { display: block; margin-bottom: 6px; font-size: .92rem; color: var(--ink); }
+        .pay-acct strong { display: block; font-family: var(--serif); font-size: 1.35rem; letter-spacing: 1px; color: var(--maroon); }
+        .pay-acct button { margin-top: 8px; padding: 6px 16px; border: 1px solid var(--maroon); border-radius: 999px; background: transparent; color: var(--maroon); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+        .pay-acct button:hover { background: var(--maroon-soft); }
         .pay-grid { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 22px; align-items: start; max-width: 880px; margin: 0 auto; }
         .pay-card { padding: 26px 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
         .pay-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.3rem; color: var(--maroon); }
@@ -815,21 +826,27 @@
                         <div class="pay-line"><span id="paySumLabel"></span><b id="paySumAmt"></b></div>
                         <div class="pay-line-sub" id="paySumSub"></div>
                         <div class="pay-total"><span>Total due</span><b id="payAmount"></b></div>
+                        <div class="pay-kicker">Pay with</div>
+                        <div class="pay-methods" id="payMethods" role="radiogroup" aria-label="Payment method"></div>
                         <div class="pay-qr-box">
-                            <img id="payQr" src="images/payment-qr.png" alt="QR code for LokalZine payment"
-                                 onerror="this.hidden=true;document.getElementById('payQrMissing').hidden=false">
-                            <div class="pay-qr-missing" id="payQrMissing" hidden>The payment QR code is not available yet. Please check back soon.</div>
+                            <img id="payQr" src="" alt="QR code for the selected payment method">
+                            <div class="pay-qr-missing" id="payQrMissing" hidden>QR code not available for this method yet. Please send to the account number below.</div>
                         </div>
-                        <div class="pay-qr-cap">Scan with GCash, Maya or any banking app</div>
-                        <a class="pay-save" href="images/payment-qr.png" download="LokalZine-payment-QR.png">Save QR image</a>
+                        <div class="pay-qr-cap" id="payQrCap">Scan with your app</div>
+                        <a class="pay-save" id="paySave" href="#" download>Save QR image</a>
+                        <div class="pay-acct">
+                            <small>Account name</small><b id="acctName"></b>
+                            <small>Account number</small><strong id="acctNum"></strong>
+                            <button type="button" id="acctCopy">Copy number</button>
+                        </div>
                     </aside>
 
                     <div class="pay-card">
                         <h3>Complete your payment</h3>
                         <p class="sub">It takes about a minute. Pay by QR, then enter the details from your receipt.</p>
                         <ol class="pay-steps">
-                            <li>Open your e-wallet or banking app and choose <b>Scan QR</b>.</li>
-                            <li>Scan the code and pay the <b>exact amount</b> shown.</li>
+                            <li>Pick GCash, Maya or MariBank, then open that app and tap <b>Scan QR</b> (or send to the number).</li>
+                            <li>Pay the <b>exact amount</b> shown to the account on the left.</li>
                             <li>Copy the <b>reference number</b> from your receipt.</li>
                             <li>Enter it below. Our team will verify your payment.</li>
                         </ol>
@@ -861,6 +878,7 @@
                     <p class="sub" id="payDoneText"></p>
                     <div class="pay-receipt">
                         <div><span>Amount</span><b id="rcAmount"></b></div>
+                        <div><span>Paid via</span><b id="rcMethod"></b></div>
                         <div><span>Reference no.</span><b id="rcRef"></b></div>
                         <div><span>Status</span><b>Under review</b></div>
                     </div>
@@ -1024,6 +1042,12 @@
                 monthly: { price: 49, days: 30, name: 'Monthly', unit: 'month' },
                 yearly: { price: 499, days: 365, name: 'Yearly', unit: 'year' }
             };
+            // EDIT THESE: your real account names, numbers and QR image files (put the images in /images)
+            const PAY_METHODS = [
+                { id: 'gcash', label: 'GCash', color: '#0070e0', accountName: 'LokalZine', accountNumber: '09XX XXX XXXX', qr: 'images/qr-gcash.png' },
+                { id: 'maya', label: 'Maya', color: '#00a86b', accountName: 'LokalZine', accountNumber: '09XX XXX XXXX', qr: 'images/qr-maya.png' },
+                { id: 'maribank', label: 'MariBank', color: '#f58220', accountName: 'LokalZine', accountNumber: '0000 0000 0000', qr: 'images/qr-maribank.png' }
+            ];
             const PENDING_KEY = 'lzPendingPlan';
             const ORDER = ['plans', 'member', 'support'];
             const COPY = {
@@ -1040,6 +1064,7 @@
             let lastPay = null;       // newest payment request of this user
             let payTimer = null;
             let payBusy = false;
+            let payMethod = null;     // selected payment method (gcash / maya / maribank)
             let payCtx = null;        // what is being paid: plus plan or support amount
             let payList = [];         // all payments of this user, newest first
 
@@ -1286,6 +1311,36 @@
                 });
             }
 
+            function selectMethod(id) {
+                payMethod = PAY_METHODS.find(m => m.id === id) || PAY_METHODS[0];
+                document.querySelectorAll('#payMethods .pay-method').forEach(b => b.setAttribute('aria-checked', b.dataset.id === payMethod.id ? 'true' : 'false'));
+                const img = $('payQr');
+                $('payQrMissing').hidden = true;
+                img.hidden = false;
+                img.onerror = () => { img.hidden = true; $('payQrMissing').hidden = false; };
+                img.src = payMethod.qr;
+                $('paySave').href = payMethod.qr;
+                $('paySave').setAttribute('download', 'LokalZine-' + payMethod.label + '-QR.png');
+                $('payQrCap').textContent = 'Scan with ' + payMethod.label;
+                $('acctName').textContent = payMethod.accountName;
+                $('acctNum').textContent = payMethod.accountNumber;
+            }
+            (function buildMethods() {
+                const box = $('payMethods');
+                PAY_METHODS.forEach(m => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'pay-method'; b.dataset.id = m.id;
+                    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+                    const dot = document.createElement('i'); dot.style.background = m.color;
+                    b.appendChild(dot); b.appendChild(document.createTextNode(m.label));
+                    b.addEventListener('click', () => selectMethod(m.id));
+                    box.appendChild(b);
+                });
+            })();
+            $('acctCopy').addEventListener('click', () => {
+                try { navigator.clipboard.writeText(payMethod.accountNumber.replace(/\s+/g, '')); ipakitaToast(payMethod.label + ' number copied.', 'success', 'Copied'); } catch (e) {}
+            });
+
             // ctx = { kind: 'plus', plan } or { kind: 'support', amount }
             function openPayStep(ctx) {
                 payCtx = ctx || { kind: 'plus', plan: billing };
@@ -1310,6 +1365,7 @@
                 $('payDone').hidden = true;
                 $('paySend').disabled = false;
                 $('paySend').textContent = 'Submit for verification';
+                selectMethod(payMethod ? payMethod.id : PAY_METHODS[0].id);
                 setStep(2);
                 selectTab('pay');
             }
@@ -1322,6 +1378,7 @@
                     : 'An admin will verify your payment, and your Plus access turns on as soon as it is approved, usually within 24 hours. You can close this window; your status is saved on your account.';
                 $('rcAmount').textContent = LZ.peso(payCtx.amountDue);
                 $('rcRef').textContent = ref;
+                $('rcMethod').textContent = payMethod.label;
                 $('payForm').hidden = true;
                 $('payDone').hidden = false;
                 $('plusTitle').textContent = 'Payment submitted';
@@ -1394,8 +1451,8 @@
                 if (name.length < 2) { err.textContent = 'Enter the name of the person who sent the payment.'; return; }
 
                 const body = payCtx.kind === 'support'
-                    ? { kind: 'support', amount: payCtx.amount, method: 'qr', reference: ref, senderName: name }
-                    : { kind: 'plus', plan: payCtx.plan, method: 'qr', reference: ref, senderName: name };
+                    ? { kind: 'support', amount: payCtx.amount, method: payMethod.id, reference: ref, senderName: name }
+                    : { kind: 'plus', plan: payCtx.plan, method: payMethod.id, reference: ref, senderName: name };
 
                 payBusy = true;
                 $('paySend').disabled = true;
