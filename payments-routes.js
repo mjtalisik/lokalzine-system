@@ -65,14 +65,14 @@ module.exports = function ({ store, requireAuth, requireAdmin, activatePlus, mar
             }
             if (!['gcash', 'maya', 'maribank'].includes(method)) return res.status(400).json({ message: 'Invalid payment method.' });
             const ref = String(reference || '').trim();
-            if (!/^[A-Za-z0-9-]{6,30}$/.test(ref)) return res.status(400).json({ message: 'Enter a valid reference number.' });
+            if (ref && !/^[A-Za-z0-9-]{6,30}$/.test(ref)) return res.status(400).json({ message: 'The reference number is not valid. You can leave it empty.' });
             const name = String(senderName || '').trim().slice(0, 60);
             if (name.length < 2) return res.status(400).json({ message: 'Enter the sender name.' });
 
             const mine = await store.listByUser(req.user.id);
             if (mine.some(x => x.status === 'pending'))
                 return res.status(409).json({ message: 'You already have a payment waiting for review.' });
-            if (await store.referenceExists(ref.toUpperCase()))
+            if (ref && await store.referenceExists(ref.toUpperCase()))   // reference is optional
                 return res.status(409).json({ message: 'That reference number was already submitted.' });
 
             await store.insert({
