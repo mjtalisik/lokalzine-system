@@ -271,21 +271,50 @@
         .modal-switch-text a { color: var(--maroon); text-decoration: none; font-weight: bold; }
         .modal-switch-text a:hover { text-decoration: underline; }
 
-        /* ============ LOKALZINE PLUS AND SUPPORT ============ */
+        /* ============ LOKALZINE PLUS (teaser on the page, details in the popup) ============ */
         [hidden] { display: none !important; }
-        #plus, #support { scroll-margin-top: 90px; }
-        .status-card { display: flex; align-items: center; gap: 16px; max-width: 640px; margin: 0 auto 30px; padding: 16px 20px; text-align: left; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 16px; box-shadow: var(--shadow); }
+
+        /* Header button */
+        .plus-pill { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: none; border-radius: 999px; background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(201, 162, 74, .35); transition: transform .2s; }
+        .plus-pill:hover { transform: translateY(-1px); }
+
+        /* Homepage teaser */
+        .teaser-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .teaser-card { display: flex; flex-direction: column; padding: 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: transform .25s, border-color .25s; }
+        .teaser-card:hover { transform: translateY(-4px); border-color: var(--maroon); }
+        .teaser-card .ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); color: var(--maroon); }
+        .teaser-card .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .teaser-card h3 { margin: 14px 0 6px; font-family: var(--serif); font-size: 1.15rem; color: var(--maroon); }
+        .teaser-card p { flex: 1; margin: 0 0 18px; color: var(--ink-soft); font-size: .92rem; }
+        .teaser-card .btn { justify-content: center; padding: 11px 18px; font-family: inherit; font-size: .88rem; }
+        .teaser-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 26px; color: var(--muted); font-size: .92rem; }
+        .teaser-foot .btn { padding: 9px 20px; font-family: inherit; font-size: .88rem; }
+
+        /* Popup */
+        #plusOverlay { z-index: 90000; align-items: flex-start; overflow-y: auto; padding: 4vh 16px; }
+        .plus-dialog { position: relative; width: min(960px, 100%); margin: auto; padding: 30px 32px 22px; background: var(--cream); color: var(--ink); border-top: 5px solid var(--maroon); border-radius: 24px; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); font-family: var(--sans); outline: none; }
+        .plus-head { text-align: center; margin: 0 auto 18px; max-width: 620px; }
+        .plus-kicker { font-size: .76rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+        .plus-head h2 { margin: 6px 0 8px; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+        .plus-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+        .plus-tabs { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 4px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
+        .plus-tabs button { flex: 0 0 auto; padding: 9px 22px; border: none; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+        .plus-tabs button:hover { color: var(--maroon); }
+        .plus-tabs button[aria-selected="true"] { background: var(--btn); color: #fff; }
+        .plus-foot { margin: 22px 0 0; text-align: center; font-size: .76rem; color: var(--muted); }
+
+        .status-card { display: flex; align-items: center; gap: 16px; max-width: 640px; margin: 0 auto 24px; padding: 16px 20px; text-align: left; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 16px; box-shadow: var(--shadow); }
         .status-card .mark { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; font-family: var(--serif); font-weight: bold; font-size: 1.3rem; }
         .status-card b { display: block; font-family: var(--serif); font-size: 1.05rem; }
         .status-card span { font-size: .88rem; color: var(--muted); }
-        .billing { display: flex; justify-content: center; margin-bottom: 28px; }
+        .billing { display: flex; justify-content: center; margin-bottom: 24px; }
         .billing-toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
         .billing-toggle::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--btn); transition: transform .3s ease; }
         .billing-toggle.is-yearly::before { transform: translateX(100%); }
         .billing-toggle button { position: relative; z-index: 1; border: none; background: transparent; padding: 9px 26px; font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink-soft); cursor: pointer; border-radius: 999px; transition: color .3s; }
         .billing-toggle button[aria-checked="true"] { color: #fff; }
-        .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 880px; margin: 0 auto; }
-        .plan { display: flex; flex-direction: column; padding: 32px 30px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; }
+        .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .plan { display: flex; flex-direction: column; padding: 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; }
         .plan.featured { border-color: var(--maroon); border-top-width: 5px; box-shadow: var(--shadow); }
         .plan h3 { margin: 0; font-family: var(--serif); font-size: 1.35rem; color: var(--maroon); }
         .plan .tagline { margin: 4px 0 18px; font-size: .92rem; color: var(--muted); }
@@ -298,10 +327,10 @@
         .plan li::before { content: "\2713"; position: absolute; left: 0; top: 7px; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: bold; color: #fff; background: var(--maroon); }
         .plan .btn { width: 100%; justify-content: center; font-family: inherit; }
         .plan .btn:disabled { opacity: .6; cursor: wait; transform: none; }
-        .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-        .benefit { padding: 24px 24px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
-        .benefit h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.12rem; color: var(--maroon); }
-        .benefit p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+        .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+        .benefit { padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+        .benefit h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.08rem; color: var(--maroon); }
+        .benefit p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
         .member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
         .panel { padding: 26px 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; min-width: 0; }
         .panel h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.25rem; color: var(--maroon); }
@@ -329,9 +358,10 @@
         .guide b { display: block; font-family: var(--serif); font-size: 1rem; }
         .guide span { font-size: .84rem; color: var(--muted); }
         .guide .btn { padding: 9px 18px; font-size: .86rem; flex: 0 0 auto; font-family: inherit; }
-        .support-card { max-width: 660px; margin: 0 auto; padding: 36px 36px 32px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
+        .support-card { max-width: 660px; margin: 0 auto; padding: 32px 32px 28px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; }
         .support-card h2 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); }
         .support-card .lead { margin: 0 auto 24px; max-width: 480px; color: var(--ink-soft); }
+        #supportForm > h2 { display: none; }
         .amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
         .amount-chip { padding: 16px 8px; border: 1.5px solid var(--field-line); border-radius: 16px; background: var(--field-bg); color: var(--ink); font-family: var(--serif); font-size: 1.35rem; font-weight: bold; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
         .amount-chip:hover { border-color: var(--maroon); }
@@ -349,6 +379,9 @@
         @media (max-width: 1000px) {
             .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .member-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) {
+            .teaser-cards { grid-template-columns: 1fr; }
         }
         @media (max-width: 700px) {
             .plans, .benefits { grid-template-columns: 1fr; }
@@ -376,13 +409,15 @@
             .perk { border-right: none; border-bottom: 1px solid var(--line); }
             .perk:last-child { border-bottom: none; }
             .modal-card { padding: 0 22px 26px; }
+            .plus-dialog { padding: 26px 18px 18px; border-radius: 20px; }
+            .plus-pill { padding: 8px 12px; font-size: .8rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .blob { animation: none; }
             .reveal { opacity: 1; transform: none; transition: none; }
             .profile-dropdown.show-menu { animation: none; }
-            .toast-notification, .btn, .step, .hero h1 em, .pd-links a, .btn-action { transition: none; }
+            .toast-notification, .btn, .step, .hero h1 em, .pd-links a, .btn-action, .teaser-card, .plus-pill, .plus-tabs button { transition: none; }
         }
     </style>
 </head>
@@ -407,6 +442,7 @@
                 <input type="text" id="searchInput" placeholder="Search stories, poems..." oninput="liveSearch()" autocomplete="off" aria-label="Search">
                 <div class="search-results-dropdown" id="searchResults"></div>
             </div>
+            <button type="button" class="plus-pill" id="headerPlusBtn" data-open-plus="plans">&#10022; Go Plus</button>
             <div class="theme-picker">
                 <button type="button" class="theme-btn" id="themeBtn" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" title="Theme">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
@@ -490,7 +526,7 @@
                 <div class="hero-cta">
                     <a href="stories.html" id="randomStory" class="btn btn-primary">&#127922; Read a Random Story</a>
                     <a href="about.html" class="btn btn-ghost">Our Mission</a>
-                    <a href="#plus" class="btn btn-ghost">Explore Plus</a>
+                    <a href="#plus" class="btn btn-ghost" data-open-plus="plans">Explore Plus</a>
                 </div>
             </div>
 
@@ -537,119 +573,36 @@
             </div>
         </section>
 
-        <!-- ============ LOKALZINE PLUS ============ -->
-        <section class="section reveal" id="plus">
+        <!-- ============ LOKALZINE PLUS (short teaser, details open in a popup) ============ -->
+        <section class="section reveal" id="membership">
             <div class="section-head">
                 <div class="kicker">LokalZine Plus</div>
-                <h2>Read for free, or go further with Plus</h2>
-                <p>Study tools for serious readers. Every subscription helps keep Filipino literature open to everyone.</p>
+                <h2>Study smarter, and help keep LokalZine free</h2>
+                <p>Reading stays free for everyone. Plus gives you tools to study with, starting at <b id="teaserPrice">&#8369;49</b> a month.</p>
             </div>
-
-            <div class="status-card" id="statusCard" hidden>
-                <div class="mark" aria-hidden="true">+</div>
-                <div><b>You are a Plus member</b><span id="statusText"></span></div>
-            </div>
-
-            <div class="billing">
-                <div class="billing-toggle" id="billingToggle" role="radiogroup" aria-label="Billing period">
-                    <button type="button" role="radio" data-billing="monthly" aria-checked="true">Monthly</button>
-                    <button type="button" role="radio" data-billing="yearly" aria-checked="false">Yearly</button>
+            <div class="teaser-cards">
+                <div class="teaser-card">
+                    <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+                    <h3>PDF study guides</h3>
+                    <p>Printable summaries, themes and review questions for stories, poems and essays.</p>
+                    <button type="button" class="btn btn-primary" data-open-plus="plans" data-sub="Subscribe for study guides" data-mem="Open my study guides">Subscribe for study guides</button>
+                </div>
+                <div class="teaser-card">
+                    <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg></div>
+                    <h3>Progress reports</h3>
+                    <p>See the quizzes you finished, the games you play most and your activity this week.</p>
+                    <button type="button" class="btn btn-primary" data-open-plus="plans" data-sub="Subscribe for progress reports" data-mem="View my progress">Subscribe for progress reports</button>
+                </div>
+                <div class="teaser-card">
+                    <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+                    <h3>Ad-free and early access</h3>
+                    <p>Read without sponsor placements and see new works before everyone else.</p>
+                    <button type="button" class="btn btn-primary" data-open-plus="plans" data-sub="Subscribe for early access" data-mem="See what is new">Subscribe for early access</button>
                 </div>
             </div>
-
-            <div class="plans">
-                <article class="plan">
-                    <h3>Free</h3>
-                    <p class="tagline">Everything you need to start reading.</p>
-                    <div class="price"><b>&#8369;0</b><span>forever</span></div>
-                    <p class="price-note">No account needed to read.</p>
-                    <ul>
-                        <li>All stories, poems and essays</li>
-                        <li>Every quiz and interactive activity</li>
-                        <li>Daily leaderboard and saved scores</li>
-                    </ul>
-                    <a href="stories.html" class="btn btn-ghost">Start reading</a>
-                </article>
-
-                <article class="plan featured">
-                    <h3>Plus</h3>
-                    <p class="tagline">Tools for deeper study, and a way to give back.</p>
-                    <div class="price"><b id="plusPrice">&#8369;49</b><span id="plusUnit">/ month</span></div>
-                    <p class="price-note" id="plusNote">Billed monthly.</p>
-                    <ul>
-                        <li>Everything in Free</li>
-                        <li>Downloadable PDF study guides</li>
-                        <li>Detailed progress reports</li>
-                        <li>Ad-free reading</li>
-                        <li>Early access to new content</li>
-                        <li>Supporter badge on your profile</li>
-                    </ul>
-                    <button type="button" class="btn btn-primary" id="getPlusBtn">Subscribe</button>
-                </article>
-            </div>
-
-            <div class="benefits">
-                <div class="benefit"><h3>PDF study guides</h3><p>Printable guides with summaries, themes and review questions for each category.</p></div>
-                <div class="benefit"><h3>Detailed progress reports</h3><p>See how many quizzes you have completed, which games you play most, and your activity this week.</p></div>
-                <div class="benefit"><h3>Ad-free reading</h3><p>Sponsor placements are hidden while you are signed in as a Plus member.</p></div>
-                <div class="benefit"><h3>Early access</h3><p>New stories, poems and quizzes are shared with Plus members before the public release.</p></div>
-                <div class="benefit"><h3>Supporter badge</h3><p>A small badge on your profile, in thanks for helping keep LokalZine free.</p></div>
-                <div class="benefit"><h3>Straightforward terms</h3><p>Choose monthly or yearly. The yearly plan saves you more than a month of fees.</p></div>
-            </div>
-        </section>
-
-        <!-- ============ MEMBER AREA (Plus members only) ============ -->
-        <section class="section" id="memberArea" hidden>
-            <div class="section-head">
-                <div class="kicker">Member area</div>
-                <h2>Your Plus tools</h2>
-                <p>Your progress and study materials, all in one place.</p>
-            </div>
-            <div class="member-grid">
-                <div class="panel">
-                    <h3>Progress report</h3>
-                    <p class="sub">Based on the quizzes you have completed while signed in.</p>
-                    <div id="progressBody"><p class="sub">Loading your report...</p></div>
-                </div>
-                <div class="panel">
-                    <h3>Study guides</h3>
-                    <p class="sub">Download a PDF to read offline or print.</p>
-                    <div class="guide"><div><b>Stories Study Guide</b><span>Fables, legends and epics</span></div><button type="button" class="btn btn-ghost" data-guide="stories" data-title="The Stories study guide">Download PDF</button></div>
-                    <div class="guide"><div><b>Poems Study Guide</b><span>Themes, imagery and context</span></div><button type="button" class="btn btn-ghost" data-guide="poems" data-title="The Poems study guide">Download PDF</button></div>
-                    <div class="guide"><div><b>Essays Study Guide</b><span>Arguments and key ideas</span></div><button type="button" class="btn btn-ghost" data-guide="essays" data-title="The Essays study guide">Download PDF</button></div>
-                </div>
-                <div class="panel wide">
-                    <h3>Early access</h3>
-                    <p class="sub" style="margin:0;">New stories, poems and quizzes will appear here before they are released to everyone. Nothing new is scheduled right now, and we will announce upcoming additions on this page.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ SUPPORT LOKALZINE ============ -->
-        <section class="section reveal" id="support">
-            <div class="support-card">
-                <div id="supportForm">
-                    <h2>Support LokalZine</h2>
-                    <p class="lead">LokalZine is free to read. A contribution of any size helps us add new works and keep the site open to every student. Contributors receive a Supporter badge.</p>
-                    <div class="amounts" id="amountChips" role="radiogroup" aria-label="Contribution amount">
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="20">&#8369;20</button>
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="50">&#8369;50</button>
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="100">&#8369;100</button>
-                    </div>
-                    <label class="custom-amount" for="customAmount">
-                        <span>&#8369;</span>
-                        <input type="number" id="customAmount" min="10" max="10000" step="1" inputmode="numeric" placeholder="Enter another amount">
-                    </label>
-                    <button type="button" class="btn btn-primary" id="contributeBtn" style="width:100%; justify-content:center; font-family:inherit;">Contribute</button>
-                    <p class="hint">Whole amounts from &#8369;10 to &#8369;10,000.</p>
-                </div>
-
-                <div class="thanks" id="supportThanks" hidden>
-                    <div class="heart" aria-hidden="true">&#10084;&#65039;</div>
-                    <h2 id="thanksTitle">Thank you</h2>
-                    <p class="lead" id="thanksText"></p>
-                    <button type="button" class="btn btn-ghost" id="againBtn" style="font-family:inherit;">Contribute again</button>
-                </div>
+            <div class="teaser-foot">
+                <span>Prefer to give once? Any amount helps.</span>
+                <button type="button" class="btn btn-ghost" data-open-plus="support">Support LokalZine</button>
             </div>
         </section>
 
@@ -668,11 +621,137 @@
             <div class="footer-brand">LokalZine</div>
             <p class="footer-tag">Filipino Literature for a Brighter Future</p>
             <a href="about.html" class="footer-about">About Us</a>
-            <a href="#plus" class="footer-about" style="margin-left: 16px;">LokalZine Plus</a>
+            <a href="#plus" class="footer-about" style="margin-left: 16px;" data-open-plus="plans">LokalZine Plus</a>
             <p class="footer-note">LokalZine is a student project. No real payments are processed.</p>
             <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- ============ LOKALZINE PLUS POPUP (opens from the homepage buttons) ============ -->
+    <div id="plusOverlay" class="modal-overlay">
+        <div class="plus-dialog" id="plusDialog" role="dialog" aria-modal="true" aria-labelledby="plusTitle" tabindex="-1">
+            <button type="button" class="modal-close-btn" id="plusClose" aria-label="Close">&times;</button>
+            <div class="plus-head">
+                <div class="plus-kicker">LokalZine Plus</div>
+                <h2 id="plusTitle"></h2>
+                <p id="plusSub"></p>
+            </div>
+            <div class="plus-tabs" id="plusTabs" role="tablist" aria-label="LokalZine Plus">
+                <button type="button" role="tab" id="tab-plans" data-tab="plans" aria-controls="panel-plans" aria-selected="true">Plans</button>
+                <button type="button" role="tab" id="tab-member" data-tab="member" aria-controls="panel-member" aria-selected="false" hidden>My Plus</button>
+                <button type="button" role="tab" id="tab-support" data-tab="support" aria-controls="panel-support" aria-selected="false">Support</button>
+            </div>
+
+            <!-- Plans -->
+            <div id="panel-plans" role="tabpanel" aria-labelledby="tab-plans">
+                <div class="status-card" id="statusCard" hidden>
+                    <div class="mark" aria-hidden="true">+</div>
+                    <div><b>You are a Plus member</b><span id="statusText"></span></div>
+                </div>
+
+                <div class="billing">
+                    <div class="billing-toggle" id="billingToggle" role="radiogroup" aria-label="Billing period">
+                        <button type="button" role="radio" data-billing="monthly" aria-checked="true">Monthly</button>
+                        <button type="button" role="radio" data-billing="yearly" aria-checked="false">Yearly</button>
+                    </div>
+                </div>
+
+                <div class="plans">
+                    <article class="plan">
+                        <h3>Free</h3>
+                        <p class="tagline">Everything you need to start reading.</p>
+                        <div class="price"><b>&#8369;0</b><span>forever</span></div>
+                        <p class="price-note">No account needed to read.</p>
+                        <ul>
+                            <li>All stories, poems and essays</li>
+                            <li>Every quiz and interactive activity</li>
+                            <li>Daily leaderboard and saved scores</li>
+                        </ul>
+                        <a href="stories.html" class="btn btn-ghost">Start reading</a>
+                    </article>
+
+                    <article class="plan featured">
+                        <h3>Plus</h3>
+                        <p class="tagline">Tools for deeper study, and a way to give back.</p>
+                        <div class="price"><b id="plusPrice">&#8369;49</b><span id="plusUnit">/ month</span></div>
+                        <p class="price-note" id="plusNote">Billed monthly.</p>
+                        <ul>
+                            <li>Everything in Free</li>
+                            <li>Downloadable PDF study guides</li>
+                            <li>Detailed progress reports</li>
+                            <li>Ad-free reading</li>
+                            <li>Early access to new content</li>
+                            <li>Supporter badge on your profile</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary" id="getPlusBtn">Subscribe</button>
+                    </article>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefit"><h3>PDF study guides</h3><p>Printable guides with summaries, themes and review questions for each category.</p></div>
+                    <div class="benefit"><h3>Detailed progress reports</h3><p>See how many quizzes you have completed, which games you play most, and your activity this week.</p></div>
+                    <div class="benefit"><h3>Ad-free reading</h3><p>Sponsor placements are hidden while you are signed in as a Plus member.</p></div>
+                    <div class="benefit"><h3>Early access</h3><p>New stories, poems and quizzes are shared with Plus members before the public release.</p></div>
+                    <div class="benefit"><h3>Supporter badge</h3><p>A small badge on your profile, in thanks for helping keep LokalZine free.</p></div>
+                    <div class="benefit"><h3>Straightforward terms</h3><p>Choose monthly or yearly. The yearly plan saves you more than a month of fees.</p></div>
+                </div>
+            </div>
+
+            <!-- My Plus (members only) -->
+            <div id="panel-member" role="tabpanel" aria-labelledby="tab-member" hidden>
+                <div id="memberArea">
+                    <div class="member-grid">
+                        <div class="panel">
+                            <h3>Progress report</h3>
+                            <p class="sub">Based on the quizzes you have completed while signed in.</p>
+                            <div id="progressBody"><p class="sub">Loading your report...</p></div>
+                        </div>
+                        <div class="panel">
+                            <h3>Study guides</h3>
+                            <p class="sub">Download a PDF to read offline or print.</p>
+                            <div class="guide"><div><b>Stories Study Guide</b><span>Fables, legends and epics</span></div><button type="button" class="btn btn-ghost" data-guide="stories" data-title="The Stories study guide">Download PDF</button></div>
+                            <div class="guide"><div><b>Poems Study Guide</b><span>Themes, imagery and context</span></div><button type="button" class="btn btn-ghost" data-guide="poems" data-title="The Poems study guide">Download PDF</button></div>
+                            <div class="guide"><div><b>Essays Study Guide</b><span>Arguments and key ideas</span></div><button type="button" class="btn btn-ghost" data-guide="essays" data-title="The Essays study guide">Download PDF</button></div>
+                        </div>
+                        <div class="panel wide">
+                            <h3>Early access</h3>
+                            <p class="sub" style="margin:0;">New stories, poems and quizzes will appear here before they are released to everyone. Nothing new is scheduled right now, and we will announce upcoming additions on this page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support -->
+            <div id="panel-support" role="tabpanel" aria-labelledby="tab-support" hidden>
+                <div class="support-card" id="support">
+                    <div id="supportForm">
+                        <h2>Support LokalZine</h2>
+                        <p class="lead">LokalZine is free to read. A contribution of any size helps us add new works and keep the site open to every student. Contributors receive a Supporter badge.</p>
+                        <div class="amounts" id="amountChips" role="radiogroup" aria-label="Contribution amount">
+                            <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="20">&#8369;20</button>
+                            <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="50">&#8369;50</button>
+                            <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="100">&#8369;100</button>
+                        </div>
+                        <label class="custom-amount" for="customAmount">
+                            <span>&#8369;</span>
+                            <input type="number" id="customAmount" min="10" max="10000" step="1" inputmode="numeric" placeholder="Enter another amount">
+                        </label>
+                        <button type="button" class="btn btn-primary" id="contributeBtn" style="width:100%; justify-content:center; font-family:inherit;">Contribute</button>
+                        <p class="hint">Whole amounts from &#8369;10 to &#8369;10,000.</p>
+                    </div>
+
+                    <div class="thanks" id="supportThanks" hidden>
+                        <div class="heart" aria-hidden="true">&#10084;&#65039;</div>
+                        <h2 id="thanksTitle">Thank you</h2>
+                        <p class="lead" id="thanksText"></p>
+                        <button type="button" class="btn btn-ghost" id="againBtn" style="font-family:inherit;">Contribute again</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="plus-foot">LokalZine is a student project. No real payment is made.</p>
+        </div>
+    </div>
 
     <!-- ============ AUTH MODAL ============ -->
     <div id="authModalOverlay" class="modal-overlay">
@@ -747,7 +826,7 @@
     <script src="monetization.js"></script>
 
     <script>
-        /* ===== LokalZine Plus, member area and support ===== */
+        /* ===== LokalZine Plus: popup, member area and support ===== */
         (function () {
             // Prices shown here are replaced by the server's prices when the page loads.
             const PLAN_INFO = {
@@ -755,12 +834,95 @@
                 yearly: { price: 499, days: 365, name: 'Yearly', unit: 'year' }
             };
             const PENDING_KEY = 'lzPendingPlan';
+            const ORDER = ['plans', 'member', 'support'];
+            const COPY = {
+                plans: ['Read for free, or go further with Plus', 'Every story, poem and essay stays free. Plus adds study tools, and every subscription helps keep Filipino literature open to everyone.'],
+                member: ['Your Plus tools', 'Your progress report, study guides and early access, all in one place.'],
+                support: ['Support LokalZine', 'Any amount helps us add new works and keep the site free for every student.']
+            };
             let billing = 'monthly';
             let me = null;
             let chosenAmount = null;
+            let current = 'plans';
+            let lastFocus = null;
 
             const $ = id => document.getElementById(id);
+            const overlay = $('plusOverlay');
+            const dialog = $('plusDialog');
+            const tab = n => $('tab-' + n);
+            const panel = n => $('panel-' + n);
+            const isOpen = () => overlay.style.display === 'flex';
+            const authOpen = () => { const a = $('authModalOverlay'); return !!a && a.style.display === 'flex'; };
 
+            /* ---------- popup: open, close, tabs ---------- */
+            function selectTab(name) {
+                if (!tab(name) || tab(name).hidden) name = 'plans';
+                ORDER.forEach(n => {
+                    const on = n === name;
+                    tab(n).setAttribute('aria-selected', on ? 'true' : 'false');
+                    tab(n).tabIndex = on ? 0 : -1;
+                    panel(n).hidden = !on;
+                });
+                $('plusTitle').textContent = COPY[name][0];
+                $('plusSub').textContent = COPY[name][1];
+                overlay.scrollTop = 0;
+                current = name;
+            }
+            function openPlus(name) {
+                lastFocus = document.activeElement;
+                overlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                selectTab(name || 'plans');
+                dialog.focus({ preventScroll: true });
+            }
+            function closePlus() {
+                overlay.style.display = 'none';
+                document.body.style.overflow = '';
+                if (/^#(plus|support|member)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+                if (lastFocus && lastFocus.focus) lastFocus.focus();
+            }
+
+            $('plusClose').addEventListener('click', closePlus);
+            overlay.addEventListener('mousedown', e => { if (e.target === overlay) closePlus(); });
+            $('plusTabs').addEventListener('click', e => {
+                const t = e.target.closest('[data-tab]');
+                if (t) selectTab(t.dataset.tab);
+            });
+            $('plusTabs').addEventListener('keydown', e => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                const tabs = ORDER.filter(n => !tab(n).hidden);
+                const next = tabs[(tabs.indexOf(current) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                selectTab(next);
+                tab(next).focus();
+            });
+            document.addEventListener('keydown', e => {
+                if (!isOpen() || authOpen()) return;
+                if (e.key === 'Escape') { closePlus(); return; }
+                if (e.key !== 'Tab') return;
+                const items = Array.prototype.filter.call(
+                    dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,[tabindex]:not([tabindex="-1"])'),
+                    el => el.offsetParent !== null);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            });
+
+            // Any button or link marked data-open-plus opens the popup (and old #plus / #support links still work)
+            document.addEventListener('click', e => {
+                const trigger = e.target.closest('[data-open-plus]');
+                if (trigger) { e.preventDefault(); openPlus(trigger.getAttribute('data-open-plus')); return; }
+                const link = e.target.closest('a[href]');
+                const m = link && /^(\.\/|index\.html)?#(plus|support|member)$/.exec(link.getAttribute('href'));
+                if (m) { e.preventDefault(); openPlus(m[2] === 'plus' ? 'plans' : m[2]); }
+            });
+            function fromHash() {
+                const m = /^#(plus|support|member)$/.exec(location.hash);
+                if (m) openPlus(m[1] === 'plus' ? 'plans' : m[1]);
+            }
+            window.addEventListener('hashchange', fromHash);
+
+            /* ---------- pricing ---------- */
             function renderPricing() {
                 const p = PLAN_INFO[billing];
                 $('plusPrice').textContent = LZ.peso(p.price);
@@ -769,17 +931,28 @@
                 $('plusNote').textContent = billing === 'yearly' && saving > 0
                     ? 'Billed yearly. You save ' + LZ.peso(saving) + ' compared with monthly billing.'
                     : 'Billed monthly.';
+                $('teaserPrice').textContent = LZ.peso(PLAN_INFO.monthly.price);
                 $('billingToggle').classList.toggle('is-yearly', billing === 'yearly');
                 document.querySelectorAll('#billingToggle button').forEach(b => b.setAttribute('aria-checked', b.dataset.billing === billing ? 'true' : 'false'));
             }
             document.querySelectorAll('#billingToggle button').forEach(b => b.addEventListener('click', () => { billing = b.dataset.billing; renderPricing(); }));
 
+            /* ---------- member state: tab, labels and report ---------- */
             function renderMember() {
                 const active = !!(me && me.plus);
                 $('statusCard').hidden = !active;
-                $('memberArea').hidden = !active;
+                tab('member').hidden = !active;
                 $('getPlusBtn').textContent = active ? 'Extend my Plus access' : 'Subscribe';
-                if (!active) return;
+
+                // wording on the homepage follows whether the person is a member
+                $('headerPlusBtn').innerHTML = active ? '&#10022; My Plus' : '&#10022; Go Plus';
+                $('headerPlusBtn').setAttribute('data-open-plus', active ? 'member' : 'plans');
+                document.querySelectorAll('.teaser-card .btn').forEach(b => {
+                    b.textContent = active ? b.dataset.mem : b.dataset.sub;
+                    b.setAttribute('data-open-plus', active ? 'member' : 'plans');
+                });
+
+                if (!active) { if (current === 'member') selectTab('plans'); return; }
                 const plan = PLAN_INFO[me.plus.plan] ? PLAN_INFO[me.plus.plan].name : 'Plus';
                 $('statusText').textContent = plan + ' plan, active until ' + LZ.date(me.plus.expiresAt) + '.';
                 loadProgress();
@@ -870,6 +1043,7 @@
                     renderMember();
                     lzRenderAccountExtras(me);
                     lzRenderSponsors(me);
+                    selectTab('member');   // show the new member tools right away
                     ipakitaToast('You are now a LokalZine Plus member. Thank you for subscribing.', 'success', 'Welcome to Plus', 4500);
                     return;
                 }
@@ -966,14 +1140,16 @@
                 me = await LZ.me();
                 renderMember();
 
-                // Returning from the log in window: finish the subscription the person asked for
+                // Returning from the log in window: reopen the popup and finish the subscription
                 let pending = null;
                 try { pending = sessionStorage.getItem(PENDING_KEY); sessionStorage.removeItem(PENDING_KEY); } catch (err) {}
                 if (pending && PLAN_INFO[pending] && me) {
                     billing = pending;
                     renderPricing();
-                    $('plus').scrollIntoView();
+                    openPlus('plans');
                     subscribeNow();
+                } else {
+                    fromHash();
                 }
             });
         })();
