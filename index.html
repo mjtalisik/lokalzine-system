@@ -1472,6 +1472,8 @@
                     LZ.requireSession('Your session has ended. Please log in again to continue.');
                 } else if (r.status === 0) {
                     err.textContent = 'Unable to reach the server. Please check your connection and try again.';
+                } else if (r.status === 404) {
+                    err.textContent = 'Payments are not switched on yet, so nothing was sent. Please try again later.';
                 } else {
                     err.textContent = (r.data && r.data.message) || 'We could not submit your payment. Please try again.';
                 }
