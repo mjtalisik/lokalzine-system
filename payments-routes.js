@@ -63,7 +63,7 @@ module.exports = function ({ store, requireAuth, requireAdmin, activatePlus, mar
                 if (!p) return res.status(400).json({ message: 'Choose a valid plan.' });
                 amount = p.amount; days = p.days; planKey = plan;   // price comes from the server, never the browser
             }
-            if (method !== 'qr') return res.status(400).json({ message: 'Invalid payment method.' });
+            if (!['gcash', 'maya', 'maribank'].includes(method)) return res.status(400).json({ message: 'Invalid payment method.' });
             const ref = String(reference || '').trim();
             if (!/^[A-Za-z0-9-]{6,30}$/.test(ref)) return res.status(400).json({ message: 'Enter a valid reference number.' });
             const name = String(senderName || '').trim().slice(0, 60);
