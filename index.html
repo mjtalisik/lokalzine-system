@@ -152,6 +152,7 @@
         .footer-tag { margin: 0 0 8px; font-size: .9rem; color: var(--footer-ink); opacity: .8; }
         .footer-about { display: inline-block; margin-bottom: 14px; font-size: .88rem; color: #f0d9a0; text-decoration: underline; }
         .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+        .footer-note { margin: 0 0 10px; font-size: .76rem; opacity: .65; }
 
         /* ============ SCROLL REVEAL ============ */
         .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
@@ -314,6 +315,7 @@
             <a href="essays.html">Essays</a>
             <a href="quizzes.html">Quizzes</a>
             <a href="activities.html">Activities</a>
+            <a href="plus.html">Plus</a>
         </nav>
         <div class="header-right">
             <div class="search-bar search-bar-container">
@@ -392,6 +394,9 @@
         </div>
     </header>
 
+    <!-- ============ SPONSOR STRIP (set the partner in monetization.js) ============ -->
+    <div id="sponsorStrip" hidden></div>
+
     <!-- ============ HERO ============ -->
     <section class="hero">
         <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
@@ -464,6 +469,7 @@
             <div class="footer-brand">LokalZine</div>
             <p class="footer-tag">Filipino Literature for a Brighter Future</p>
             <a href="about.html" class="footer-about">About Us</a>
+            <p class="footer-note">LokalZine is a student project. No real payments are processed.</p>
             <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
         </div>
     </footer>
@@ -538,6 +544,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="monetization.js"></script>
 
     <script>
         (function () {
