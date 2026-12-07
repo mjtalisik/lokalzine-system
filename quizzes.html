@@ -98,6 +98,15 @@
         .play { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .92rem; color: #fff; background: var(--c1); padding: 11px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s, gap .2s; }
         .play:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(60,30,25,.22); gap: 12px; }
 
+        /* ===== PLUS CARD (one-click subscribe) ===== */
+        .plus-card { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 22px 26px; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 20px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
+        .plus-card h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.25rem; color: var(--maroon); }
+        .plus-card p { margin: 0; font-size: .92rem; color: var(--muted); max-width: 420px; }
+        .plus-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .plus-actions .play { --c1: var(--maroon); }
+        .plus-actions .play.alt { --c1: var(--gold); color: #3b2321; }
+        .plus-actions .play:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
+
         /* ===== HOW IT WORKS ===== */
         .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
         .step { background: transparent; border: 1.5px dashed #d8c6a0; border-radius: 18px; padding: 18px 20px; }
@@ -349,8 +358,17 @@
                 </article>
             </div>
 
-            <!-- Sponsor card (set the partner in monetization.js) -->
-            <div id="sponsorCard" hidden></div>
+            <!-- LokalZine Plus: one click subscribe, no payment step -->
+            <div class="plus-card" id="plusCard">
+                <div>
+                    <h3>LokalZine Plus</h3>
+                    <p id="plusCardText">PDF study guides, progress reports and ad-free reading. Subscribe with one click.</p>
+                </div>
+                <div class="plus-actions" id="plusActions">
+                    <button type="button" class="play" data-plan="monthly" id="subMonthly">Subscribe &#8369;49 / month</button>
+                    <button type="button" class="play alt" data-plan="yearly" id="subYearly">Yearly &#8369;499</button>
+                </div>
+            </div>
 
             <div class="steps" aria-label="How it works">
                 <div class="step"><div class="n">1</div><b>Pick a quiz</b><span>Choose the level that feels right.</span></div>
@@ -576,7 +594,7 @@
                         }
                     }, 1500);
                 } else {
-                    ipakitaToast('❌ Incorrect email or password.');
+                    ipakitaToast('❌ ' + (result.message || 'Incorrect email or password.'));
                 }
             } catch (err) {
                 ipakitaToast('⚠️ Could not connect to the server. Please try again.');
@@ -595,6 +613,85 @@
 
     <script src="script.js"></script>
     <script src="monetization.js"></script>
+
+    <script>
+        // One-click Plus subscription (no payment step). The server sets the price.
+        (function () {
+            const KEYS = ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'];
+            const PRICES = { monthly: 49, yearly: 499 };
+            const $ = id => document.getElementById(id);
+
+            function labels(member) {
+                $('subMonthly').textContent = (member ? 'Extend ' : 'Subscribe ') + LZ.peso(PRICES.monthly) + ' / month';
+                $('subYearly').textContent = (member ? 'Extend yearly ' : 'Yearly ') + LZ.peso(PRICES.yearly);
+            }
+
+            function showMember(me) {
+                const member = !!(me && me.plus);
+                $('plusCardText').textContent = member
+                    ? 'You are a Plus member until ' + LZ.date(me.plus.expiresAt) + '. You can extend your access below.'
+                    : 'PDF study guides, progress reports and ad-free reading. Subscribe with one click.';
+                labels(member);
+            }
+
+            function openLogin() {
+                pendingQuizUrl = null;
+                lipatForm('loginView', 'signupView');
+                $('authModalOverlay').style.display = 'flex';
+                $('quizLoginEmail').focus();
+            }
+
+            async function subscribe(plan, btn) {
+                let me = await LZ.me();
+                if (!me) {
+                    if (LZ.offline) { ipakitaToast('⚠️ Could not connect to the server. Please try again.'); return; }
+                    if (LZ.loggedIn()) {
+                        // The saved login is no longer valid on the server
+                        KEYS.forEach(k => localStorage.removeItem(k));
+                        LZ._me = null;
+                        ipakitaToast('Please log in again to subscribe.');
+                    } else {
+                        ipakitaToast('Please log in or create an account to subscribe.');
+                    }
+                    openLogin();
+                    return;
+                }
+
+                const buttons = document.querySelectorAll('#plusActions button');
+                buttons.forEach(b => { b.disabled = true; });
+                const r = await LZ.api('/api/subscribe', { method: 'POST', body: { plan: plan } });
+                buttons.forEach(b => { b.disabled = false; });
+
+                if (r.ok && r.data.success) {
+                    me = await LZ.me(true);
+                    showMember(me);
+                    ipakitaToast('🎉 You are now a LokalZine Plus member!');
+                } else if (r.status === 401) {
+                    LZ._me = null;
+                    KEYS.forEach(k => localStorage.removeItem(k));
+                    ipakitaToast('Your session ended. Please log in again.');
+                    openLogin();
+                } else if (r.status === 0) {
+                    ipakitaToast('⚠️ Could not connect to the server. Please try again.');
+                } else {
+                    ipakitaToast('❌ ' + ((r.data && r.data.message) || 'Subscription failed. Please try again.'));
+                }
+            }
+
+            document.querySelectorAll('#plusActions button').forEach(btn => {
+                btn.addEventListener('click', () => subscribe(btn.dataset.plan, btn));
+            });
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                const plans = await LZ.api('/api/plans');
+                if (plans.ok && plans.data.plans) {
+                    ['monthly', 'yearly'].forEach(k => { if (plans.data.plans[k]) PRICES[k] = plans.data.plans[k].amount; });
+                }
+                labels(false);
+                showMember(await LZ.me());
+            });
+        })();
+    </script>
 
     <script>
         // Leaderboard display (uses getLeaderboard / escapeHtml / displayName from script.js)
