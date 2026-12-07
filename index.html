@@ -842,33 +842,31 @@
                     </aside>
 
                     <div class="pay-card">
-                        <h3>Complete your payment</h3>
-                        <p class="sub">It takes about a minute. Pay by QR, then enter the details from your receipt.</p>
+                        <h3>Almost done</h3>
+                        <p class="sub">Send your payment, then tell us who paid so we can confirm it.</p>
                         <ol class="pay-steps">
-                            <li>Pick GCash, Maya or MariBank, then open that app and tap <b>Scan QR</b> (or send to the number).</li>
-                            <li>Pay the <b>exact amount</b> shown to the account on the left.</li>
-                            <li>Copy the <b>reference number</b> from your receipt.</li>
-                            <li>Enter it below. Our team will verify your payment.</li>
+                            <li>Choose GCash, Maya or MariBank and pay the <b>exact amount</b> shown.</li>
+                            <li>Type the <b>name of the sender</b> below.</li>
+                            <li>Press submit. We will confirm your payment.</li>
                         </ol>
                         <div class="pay-remind" role="note">
                             <span class="ico" aria-hidden="true">&#128276;</span>
-                            <div><b>Good to know:</b> your access or badge is added after an admin confirms the payment, usually within 24 hours. Keep your receipt until then.</div>
-                        </div>
-                        <div class="pay-field">
-                            <label for="payRef">Reference number</label>
-                            <input type="text" id="payRef" maxlength="30" autocomplete="off" placeholder="e.g. 1234567890123">
-                            <small>6 to 30 letters, numbers or dashes, exactly as shown on your receipt.</small>
+                            <div>Your access or badge is added once an admin confirms the payment, usually within 24 hours.</div>
                         </div>
                         <div class="pay-field">
                             <label for="payName">Name of the sender</label>
-                            <input type="text" id="payName" maxlength="60" autocomplete="off" placeholder="Juan Dela Cruz">
+                            <input type="text" id="payName" maxlength="60" autocomplete="off" placeholder="The name on your GCash, Maya or bank account">
+                        </div>
+                        <div class="pay-field">
+                            <label for="payRef">Reference number <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                            <input type="text" id="payRef" maxlength="30" autocomplete="off" placeholder="From your receipt, helps us confirm faster">
                         </div>
                         <p class="pay-err" id="payErr" role="alert"></p>
                         <div class="pay-actions">
                             <button type="button" class="btn btn-ghost" id="payBack">Back</button>
-                            <button type="button" class="btn btn-primary" id="paySend">Submit for verification</button>
+                            <button type="button" class="btn btn-primary" id="paySend">I have paid, submit</button>
                         </div>
-                        <p class="pay-trust">&#128274; Never share your PIN or OTP. We only ask for the reference number.</p>
+                        <p class="pay-trust">&#128274; Never share your PIN or OTP. We will never ask for them.</p>
                     </div>
                 </div>
 
@@ -879,7 +877,7 @@
                     <div class="pay-receipt">
                         <div><span>Amount</span><b id="rcAmount"></b></div>
                         <div><span>Paid via</span><b id="rcMethod"></b></div>
-                        <div><span>Reference no.</span><b id="rcRef"></b></div>
+                        <div id="rcRefRow"><span>Reference no.</span><b id="rcRef"></b></div>
                         <div><span>Status</span><b>Under review</b></div>
                     </div>
                     <button type="button" class="btn btn-primary" id="payDoneBack" style="font-family:inherit;">Done</button>
@@ -1275,7 +1273,7 @@
                     const left = lzEl('div');
                     const what = p.kind === 'support' ? 'Contribution' : 'Plus, ' + (PLAN_INFO[p.plan] ? PLAN_INFO[p.plan].name : '') + ' plan';
                     left.appendChild(lzEl('b', '', what));
-                    left.appendChild(lzEl('span', '', LZ.date(p.createdAt) + ' \u00B7 Ref ' + p.reference));
+                    left.appendChild(lzEl('span', '', LZ.date(p.createdAt) + (p.reference ? ' \u00B7 Ref ' + p.reference : '')));
                     const right = lzEl('div', 'hist-right');
                     right.appendChild(lzEl('strong', '', LZ.peso(p.amount)));
                     right.appendChild(lzEl('em', 'pill ' + p.status, STATUS_LABEL[p.status] || p.status));
@@ -1364,7 +1362,7 @@
                 $('payForm').hidden = false;
                 $('payDone').hidden = true;
                 $('paySend').disabled = false;
-                $('paySend').textContent = 'Submit for verification';
+                $('paySend').textContent = 'I have paid, submit';
                 selectMethod(payMethod ? payMethod.id : PAY_METHODS[0].id);
                 setStep(2);
                 selectTab('pay');
@@ -1378,6 +1376,7 @@
                     : 'An admin will verify your payment, and your Plus access turns on as soon as it is approved, usually within 24 hours. You can close this window; your status is saved on your account.';
                 $('rcAmount').textContent = LZ.peso(payCtx.amountDue);
                 $('rcRef').textContent = ref;
+                $('rcRefRow').hidden = !ref;
                 $('rcMethod').textContent = payMethod.label;
                 $('payForm').hidden = true;
                 $('payDone').hidden = false;
@@ -1393,7 +1392,7 @@
                     card.className = 'status-card pending';
                     $('payStatusMark').textContent = '\u23F3';
                     $('payStatusTitle').textContent = sup ? 'Contribution under review' : 'Payment under review';
-                    $('payStatusText').textContent = LZ.peso(p.amount) + ' submitted, ref ' + p.reference + '. ' + (sup ? 'Your Supporter badge is added once an admin confirms it.' : 'Plus starts once an admin approves it.');
+                    $('payStatusText').textContent = LZ.peso(p.amount) + ' submitted' + (p.reference ? ', ref ' + p.reference : '') + '. ' + (sup ? 'Your Supporter badge is added once an admin confirms it.' : 'Plus starts once an admin approves it.');
                     card.hidden = false;
                 } else if (p && p.status === 'rejected' && !p.seen) {
                     card.className = 'status-card rejected';
@@ -1447,8 +1446,8 @@
                 const name = $('payName').value.trim();
                 const err = $('payErr');
                 err.textContent = '';
-                if (!/^[A-Za-z0-9-]{6,30}$/.test(ref)) { err.textContent = 'Enter the reference number from your receipt (6 to 30 letters, numbers or dashes).'; return; }
-                if (name.length < 2) { err.textContent = 'Enter the name of the person who sent the payment.'; return; }
+                if (name.length < 2) { err.textContent = 'Please enter the name of the person who sent the payment.'; return; }
+                if (ref && !/^[A-Za-z0-9-]{6,30}$/.test(ref)) { err.textContent = 'The reference number should be 6 to 30 letters, numbers or dashes. You can also leave it empty.'; return; }
 
                 const body = payCtx.kind === 'support'
                     ? { kind: 'support', amount: payCtx.amount, method: payMethod.id, reference: ref, senderName: name }
@@ -1467,7 +1466,7 @@
                     return;
                 }
                 $('paySend').disabled = false;
-                $('paySend').textContent = 'Submit for verification';
+                $('paySend').textContent = 'I have paid, submit';
                 if (r.status === 401) {
                     LZ._me = null;
                     LZ.requireSession('Your session has ended. Please log in again to continue.');
@@ -1486,8 +1485,8 @@
             $('payBack').addEventListener('click', leavePay);
             $('payDoneBack').addEventListener('click', leavePay);
             $('mpRenew').addEventListener('click', () => startSubscribe());
-            $('payRef').addEventListener('keydown', e => { if (e.key === 'Enter') $('payName').focus(); });
-            $('payName').addEventListener('keydown', e => { if (e.key === 'Enter') submitPayment(); });
+            $('payName').addEventListener('keydown', e => { if (e.key === 'Enter') $('payRef').focus(); });
+            $('payRef').addEventListener('keydown', e => { if (e.key === 'Enter') submitPayment(); });
 
             /* ---------- Subscribe: log in first, then pay by QR. Nothing is activated here. ---------- */
             async function startSubscribe() {
