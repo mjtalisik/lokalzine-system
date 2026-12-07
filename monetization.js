@@ -5,7 +5,7 @@
 // 1) SPONSOR_CONFIG   : the partner shown on the home and quizzes pages
 // 2) LZ               : small helper for talking to the server
 // 3) Account menu     : Plus / Supporter badges and the Admin link
-// 4) Page shell       : theme picker + account card for plus.html / admin.html
+// 4) Page shell       : theme picker + account card for admin.html
 // ========================================================
 
 // ---------- EDIT THE SPONSOR HERE (one place for every page) ----------
