@@ -18,6 +18,9 @@
     </script>
     <link rel="stylesheet" href="shell.css">
     <style>
+        /* Safety net: these stay hidden even if shell.css fails to load */
+        [hidden] { display: none !important; }
+
         .page-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 40px 0 8px; }
         .page-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
         .page-head p { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
@@ -26,14 +29,14 @@
         .btn-danger { background: transparent; color: #c0392b; border-color: #c0392b; }
         .btn-danger:hover { background: #c0392b; color: #fff; }
 
-        /* sign in and access messages */
         .gate { max-width: 440px; margin: 56px auto 0; padding: 0 0 4px; }
         .gate .modal-card { width: 100%; margin: 0 auto; }
         .denied { max-width: 520px; margin: 64px auto 0; padding: 34px 30px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
         .denied h2 { margin: 0 0 8px; font-family: var(--serif); }
         .denied p { margin: 0 0 20px; color: var(--muted); }
 
-        /* stat cards */
+        .warn { margin-top: 20px; padding: 14px 18px; border-radius: 14px; background: #fff3cd; color: #5c4400; border: 1px solid #e6c963; font-size: .9rem; line-height: 1.5; }
+
         .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
         .card { padding: 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
         .card span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
@@ -47,6 +50,7 @@
         .panel h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.2rem; color: var(--maroon); }
         .panel .sub { margin: 0 0 16px; font-size: .86rem; color: var(--muted); }
         .panel.full { grid-column: 1 / -1; }
+        .panel-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
         .chart .chart-stack { max-width: 30px; }
 
         .game-row { margin-bottom: 14px; }
@@ -58,12 +62,29 @@
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: .9rem; }
         th { text-align: left; padding: 10px 12px; font-size: .74rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); white-space: nowrap; }
-        td { padding: 12px; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+        td { padding: 12px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
         td.amount, th.amount { text-align: right; white-space: nowrap; }
         td.amount { font-weight: 700; color: var(--maroon); }
         td.date { white-space: nowrap; color: var(--muted); }
+        td small { display: block; color: var(--muted); font-size: .78rem; }
         .empty { padding: 22px 8px; text-align: center; color: var(--muted); font-size: .92rem; }
+
+        .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+        .pill.ok { background: #dff3e4; color: #1d6b34; }
+        .pill.refunded { background: #f6dcd8; color: #a02f23; }
+        .pill.plus { background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; }
+        .pill.none { background: var(--line); color: var(--muted); }
+
+        .row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .mini { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--field-line); background: transparent; color: var(--maroon); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .mini:hover { background: var(--maroon-soft); border-color: var(--maroon); }
+        .mini:disabled { opacity: .5; cursor: wait; }
+        .mini.danger { color: #c0392b; border-color: #c0392b; }
+        .mini.danger:hover { background: #c0392b; color: #fff; }
+        .mini-select { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--field-line); background: var(--field-bg); color: var(--ink); font: inherit; font-size: .8rem; }
+        .search-input { width: 240px; max-width: 100%; padding: 9px 14px; border: 1px solid var(--field-line); border-radius: 999px; font: inherit; font-size: .9rem; background: var(--field-bg); color: var(--ink); outline: none; }
+        .search-input:focus { border-color: var(--maroon); }
 
         .reset-input { width: 100%; padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 10px; font: inherit; font-size: .95rem; background: var(--field-bg); color: var(--ink); outline: none; }
         .reset-input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); }
@@ -93,6 +114,7 @@
         <nav aria-label="Main">
             <a href="index.html">Home</a>
             <a href="quizzes.html">Quizzes</a>
+            <a href="plus.html">Plus</a>
             <a href="admin.html" class="active" aria-current="page">Admin</a>
         </nav>
         <div class="header-right">
@@ -112,7 +134,7 @@
     </header>
 
     <main class="container">
-        <!-- Sign in (shown when nobody is logged in) -->
+        <!-- Sign in -->
         <section class="gate" id="signinView" hidden>
             <div class="modal-card" style="display:block;">
                 <div class="modal-brand">
@@ -162,6 +184,8 @@
                 </div>
             </div>
 
+            <div class="warn" id="storageWarn" hidden></div>
+
             <div class="cards">
                 <div class="card lead"><span>Total revenue</span><b id="revTotal">&#8369;0</b><small>Subscriptions and contributions combined</small></div>
                 <div class="card"><span>Subscriptions</span><b id="revSubs">&#8369;0</b><small id="revSubsNote"></small></div>
@@ -184,23 +208,41 @@
                     <p class="sub">All recorded plays</p>
                     <div id="gameList"></div>
                 </div>
+
                 <div class="panel full">
-                    <h3>Recent transactions</h3>
-                    <p class="sub" id="txNote">The 15 most recent</p>
+                    <h3>Transactions</h3>
+                    <p class="sub" id="txNote">Subscriptions and contributions</p>
                     <div class="table-wrap">
                         <table>
-                            <thead><tr><th>Name</th><th>Type</th><th class="amount">Amount</th><th>Date</th></tr></thead>
+                            <thead><tr><th>Customer</th><th>Type</th><th class="amount">Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
                             <tbody id="txBody"></tbody>
                         </table>
                     </div>
                     <div class="empty" id="txEmpty" hidden>No transactions yet. Subscriptions and contributions will appear here.</div>
+                </div>
+
+                <div class="panel full">
+                    <div class="panel-top">
+                        <div>
+                            <h3>Users</h3>
+                            <p class="sub" id="userNote">Manage accounts and Plus access</p>
+                        </div>
+                        <input type="search" class="search-input" id="userSearch" placeholder="Search name or email" aria-label="Search users">
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>User</th><th>Plus</th><th class="amount">Contributed</th><th class="amount">Plays</th><th>Joined</th><th>Actions</th></tr></thead>
+                            <tbody id="userBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty" id="userEmpty" hidden>No users found.</div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Reset confirmation -->
-    <div id="resetOverlay" class="modal-overlay">
+    <div id="resetOverlay" class="modal-overlay" style="display:none;">
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
             <button class="modal-close-btn" id="resetClose" aria-label="Close">&times;</button>
             <div class="modal-brand">
@@ -217,6 +259,19 @@
         </div>
     </div>
 
+    <!-- Generic confirmation (refund, revoke, delete) -->
+    <div id="confirmOverlay" class="modal-overlay" style="display:none;">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="modal-brand">
+                <div class="brand-name">Please confirm</div>
+            </div>
+            <h2 id="confirmTitle">Are you sure?</h2>
+            <p class="modal-subtitle" id="confirmText"></p>
+            <button type="button" class="modal-btn-submit danger" id="confirmYes">Confirm</button>
+            <button type="button" class="modal-btn-quiet" id="confirmNo">Cancel</button>
+        </div>
+    </div>
+
     <script src="script.js"></script>
     <script src="monetization.js"></script>
 
@@ -226,19 +281,33 @@
             const views = ['signinView', 'deniedView', 'dashboard'];
             function show(name) { views.forEach(v => { $(v).hidden = (v !== name); }); }
 
-            function signOut() {
-                ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'].forEach(k => localStorage.removeItem(k));
-                window.location.reload();
+            /* ---------- Fallbacks so this page works even if script.js is missing a helper ---------- */
+            function toast(msg, type, title, ms) {
+                if (typeof ipakitaToast === 'function') return ipakitaToast(msg, type, title, ms);
+                const el = document.createElement('div');
+                el.textContent = (title ? title + ': ' : '') + msg;
+                el.style.cssText = 'position:fixed;right:16px;bottom:16px;max-width:340px;padding:12px 16px;border-radius:12px;color:#fff;font:600 .9rem system-ui;z-index:999999;background:' + (type === 'error' ? '#c0392b' : type === 'warning' ? '#b9770e' : '#27774a');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), ms || 4000);
             }
+            if (typeof window.togglePassword !== 'function') {
+                window.togglePassword = function (id, btn) {
+                    const input = $(id);
+                    const showIt = input.type === 'password';
+                    input.type = showIt ? 'text' : 'password';
+                    btn.textContent = showIt ? 'Hide' : 'Show';
+                };
+            }
+            function rememberName(email, name) { if (typeof saveName === 'function') { try { saveName(email, name); } catch (e) {} } }
+
+            const SESSION_KEYS = ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'];
+            function signOut() { SESSION_KEYS.forEach(k => localStorage.removeItem(k)); window.location.reload(); }
 
             /* ---------- Sign in ---------- */
             async function signIn() {
                 const email = $('adminEmail').value.trim();
                 const password = $('adminPassword').value;
-                if (!email || !password) {
-                    ipakitaToast('Please enter your email and password.', 'warning', 'Missing information');
-                    return;
-                }
+                if (!email || !password) { toast('Please enter your email and password.', 'warning', 'Missing information'); return; }
                 const btn = $('signinBtn');
                 btn.disabled = true;
                 const r = await LZ.api('/login', { method: 'POST', body: { email: email, password: password } });
@@ -248,14 +317,14 @@
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('userEmail', email);
                     localStorage.setItem('authToken', r.data.token || '');
-                    saveName(email, r.data.name);
+                    rememberName(email, r.data.name);
                     $('adminPassword').value = '';
                     LZ._me = null;
                     load();
                 } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
+                    toast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
                 } else {
-                    ipakitaToast((r.data && r.data.message) || 'The email or password you entered is incorrect.', 'error', 'Sign in failed');
+                    toast((r.data && r.data.message) || 'The email or password you entered is incorrect.', 'error', 'Sign in failed');
                 }
             }
             $('signinBtn').addEventListener('click', signIn);
@@ -264,31 +333,41 @@
             }));
 
             /* ---------- Load and draw ---------- */
+            let allUsers = [];
+
             async function load() {
                 if (!LZ.token()) { show('signinView'); return; }
 
-                // The server decides who is an admin: 401 means not signed in, 403 means not an admin.
-                const r = await LZ.api('/admin/stats');
+                const results = await Promise.all([LZ.api('/admin/stats'), LZ.api('/admin/users')]);
+                const r = results[0];
+                const u = results[1];
+
                 if (r.status === 401) {
-                    ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'].forEach(k => localStorage.removeItem(k));
+                    SESSION_KEYS.forEach(k => localStorage.removeItem(k));
                     $('signinMessage').textContent = 'Your session has ended. Please sign in again.';
                     show('signinView');
                     return;
                 }
                 if (r.status === 403) { show('deniedView'); return; }
-                if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
-                    return;
-                }
-                if (!r.ok) {
-                    ipakitaToast('The dashboard could not be loaded. Please try again.', 'error', 'Something went wrong');
-                    return;
-                }
+                if (r.status === 0) { toast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem'); return; }
+                if (!r.ok) { toast('The dashboard could not be loaded. Please try again.', 'error', 'Something went wrong'); return; }
+
+                allUsers = (u.ok && u.data.users) ? u.data.users : [];
                 render(r.data);
+                renderUsers();
                 show('dashboard');
             }
 
             function render(d) {
+                const warn = $('storageWarn');
+                if (d.storage !== 'firestore') {
+                    warn.textContent = 'Warning: data is NOT being saved permanently. Accounts, subscriptions and logins will disappear whenever Render restarts the server. ' +
+                        (d.storageNote ? '(' + d.storageNote + ') ' : '') + 'Add the FIREBASE_SERVICE_ACCOUNT environment variable on Render to fix this.';
+                    warn.hidden = false;
+                } else {
+                    warn.hidden = true;
+                }
+
                 $('revTotal').textContent = LZ.peso(d.revenue.total);
                 $('revSubs').textContent = LZ.peso(d.revenue.subscriptions);
                 $('revCons').textContent = LZ.peso(d.revenue.contributions);
@@ -352,6 +431,13 @@
                 });
             }
 
+            function miniBtn(label, danger, onClick) {
+                const b = lzEl('button', 'mini' + (danger ? ' danger' : ''), label);
+                b.type = 'button';
+                b.addEventListener('click', onClick);
+                return b;
+            }
+
             function renderTransactions(d) {
                 const body = $('txBody');
                 body.innerHTML = '';
@@ -359,18 +445,114 @@
                 $('txNote').textContent = d.transactionCount > d.recent.length
                     ? 'The ' + d.recent.length + ' most recent of ' + d.transactionCount
                     : (d.transactionCount ? d.transactionCount + (d.transactionCount === 1 ? ' transaction in total' : ' transactions in total') : 'Subscriptions and contributions');
+
                 d.recent.forEach(t => {
                     const tr = document.createElement('tr');
-                    tr.appendChild(lzEl('td', '', t.name));
+                    const who = lzEl('td', '', t.name);
+                    who.appendChild(lzEl('small', '', t.email));
+                    tr.appendChild(who);
                     tr.appendChild(lzEl('td', '', t.type));
                     tr.appendChild(lzEl('td', 'amount', LZ.peso(t.amount)));
+                    const st = lzEl('td');
+                    st.appendChild(lzEl('span', 'pill ' + (t.status === 'Refunded' ? 'refunded' : 'ok'), t.status));
+                    tr.appendChild(st);
                     tr.appendChild(lzEl('td', 'date', LZ.dateTime(t.createdAt)));
+                    const act = lzEl('td');
+                    if (t.status === 'Completed' && t.amount > 0) {
+                        act.appendChild(miniBtn('Refund', true, () => confirmThen(
+                            'Refund this transaction?',
+                            LZ.peso(t.amount) + ' from ' + t.name + ' (' + t.type + ') will be marked as refunded. If it is a subscription, their Plus access ends now.',
+                            'Refund',
+                            () => doAction('/admin/refund', { id: t.id }, 'Refunded')
+                        )));
+                    } else {
+                        act.appendChild(lzEl('small', '', '\u2014'));
+                    }
+                    tr.appendChild(act);
                     body.appendChild(tr);
                 });
             }
 
+            function renderUsers() {
+                const q = $('userSearch').value.trim().toLowerCase();
+                const list = allUsers.filter(u => !q || u.name.toLowerCase().indexOf(q) !== -1 || u.email.toLowerCase().indexOf(q) !== -1);
+                const body = $('userBody');
+                body.innerHTML = '';
+                $('userEmpty').hidden = list.length > 0;
+                $('userNote').textContent = allUsers.length + (allUsers.length === 1 ? ' user' : ' users') + (q ? ' (' + list.length + ' shown)' : '');
+
+                list.forEach(u => {
+                    const tr = document.createElement('tr');
+                    const who = lzEl('td', '', u.name);
+                    who.appendChild(lzEl('small', '', u.email));
+                    tr.appendChild(who);
+
+                    const plus = lzEl('td');
+                    if (u.plus) {
+                        plus.appendChild(lzEl('span', 'pill plus', 'Plus ' + u.plus.plan));
+                        plus.appendChild(lzEl('small', '', 'Until ' + LZ.date(u.plus.expiresAt)));
+                    } else {
+                        plus.appendChild(lzEl('span', 'pill none', 'Free'));
+                    }
+                    tr.appendChild(plus);
+                    tr.appendChild(lzEl('td', 'amount', LZ.peso(u.contributed)));
+                    tr.appendChild(lzEl('td', 'amount', String(u.plays)));
+                    tr.appendChild(lzEl('td', 'date', LZ.dateTime(u.createdAt)));
+
+                    const act = lzEl('td');
+                    const box = lzEl('div', 'row-actions');
+                    const sel = lzEl('select', 'mini-select');
+                    sel.setAttribute('aria-label', 'Plan to give ' + u.name);
+                    [['monthly', 'Monthly'], ['yearly', 'Yearly']].forEach(p => {
+                        const o = lzEl('option', '', p[1]); o.value = p[0]; sel.appendChild(o);
+                    });
+                    box.appendChild(sel);
+                    box.appendChild(miniBtn(u.plus ? 'Extend Plus' : 'Give Plus', false, () => doAction('/admin/grant', { email: u.email, plan: sel.value }, 'Plus granted')));
+                    if (u.plus) {
+                        box.appendChild(miniBtn('Revoke', true, () => confirmThen(
+                            'End Plus access?', u.name + ' will lose Plus access immediately.', 'End access',
+                            () => doAction('/admin/revoke', { email: u.email }, 'Access ended')
+                        )));
+                    }
+                    box.appendChild(miniBtn('Delete', true, () => confirmThen(
+                        'Delete this user?', u.name + ' (' + u.email + ') will be removed and any Plus access ends. Their transaction history is kept.', 'Delete user',
+                        () => doAction('/admin/delete-user', { email: u.email }, 'User deleted')
+                    )));
+                    act.appendChild(box);
+                    tr.appendChild(act);
+                    body.appendChild(tr);
+                });
+            }
+            $('userSearch').addEventListener('input', renderUsers);
+
+            /* ---------- Actions ---------- */
+            async function doAction(path, body, title) {
+                const r = await LZ.api(path, { method: 'POST', body: body });
+                if (r.ok && r.data.success) {
+                    toast(r.data.message || 'Done.', 'success', title);
+                    load();
+                } else if (r.status === 0) {
+                    toast('Unable to reach the server. Please try again.', 'error', 'Connection problem');
+                } else {
+                    toast((r.data && r.data.message) || 'That action failed. Please try again.', 'error', 'Action failed');
+                }
+            }
+
+            let pendingConfirm = null;
+            function confirmThen(title, text, label, fn) {
+                $('confirmTitle').textContent = title;
+                $('confirmText').textContent = text;
+                $('confirmYes').textContent = label;
+                pendingConfirm = fn;
+                $('confirmOverlay').style.display = 'flex';
+            }
+            function closeConfirm() { $('confirmOverlay').style.display = 'none'; pendingConfirm = null; }
+            $('confirmNo').addEventListener('click', closeConfirm);
+            $('confirmOverlay').addEventListener('mousedown', e => { if (e.target === $('confirmOverlay')) closeConfirm(); });
+            $('confirmYes').addEventListener('click', () => { const fn = pendingConfirm; closeConfirm(); if (fn) fn(); });
+
             /* ---------- Buttons ---------- */
-            $('refreshBtn').addEventListener('click', async () => { await load(); ipakitaToast('The dashboard now shows the latest figures.', 'success', 'Refreshed', 2500); });
+            $('refreshBtn').addEventListener('click', async () => { await load(); toast('The dashboard now shows the latest figures.', 'success', 'Refreshed', 2500); });
             $('signOutBtn').addEventListener('click', signOut);
             $('deniedSignOut').addEventListener('click', signOut);
 
@@ -381,7 +563,7 @@
             $('resetClose').addEventListener('click', closeReset);
             $('resetCancel').addEventListener('click', closeReset);
             $('resetOverlay').addEventListener('mousedown', e => { if (e.target === $('resetOverlay')) closeReset(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReset(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeReset(); closeConfirm(); } });
             $('resetInput').addEventListener('input', () => { $('resetConfirm').disabled = $('resetInput').value.trim() !== 'RESET'; });
             $('resetConfirm').addEventListener('click', async () => {
                 const btn = $('resetConfirm');
@@ -389,11 +571,11 @@
                 const r = await LZ.api('/admin/reset', { method: 'POST', body: { confirm: 'RESET' } });
                 if (r.ok && r.data.success) {
                     closeReset();
-                    ipakitaToast(r.data.message, 'success', 'Data reset');
+                    toast(r.data.message, 'success', 'Data reset');
                     load();
                 } else {
                     btn.disabled = false;
-                    ipakitaToast((r.data && r.data.message) || 'The data could not be reset. Please try again.', 'error', 'Reset failed');
+                    toast((r.data && r.data.message) || 'The data could not be reset. Please try again.', 'error', 'Reset failed');
                 }
             });
 
