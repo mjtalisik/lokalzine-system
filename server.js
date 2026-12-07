@@ -462,6 +462,8 @@ function serveStatic(pathname, res) {
     let rel;
     try { rel = decodeURIComponent(pathname); } catch (err) { return notFound(res); }
     if (rel === '/') rel = '/index.html';
+    // The Plus page now lives on the home page
+    if (rel === '/plus.html') { res.writeHead(301, { Location: '/#plus' }); return res.end(); }
 
     const filePath = path.join(ROOT, rel);
     if (filePath.indexOf(ROOT + path.sep) !== 0) return notFound(res);
