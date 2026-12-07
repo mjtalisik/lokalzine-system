@@ -307,6 +307,9 @@
         .status-card .mark { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; font-family: var(--serif); font-weight: bold; font-size: 1.3rem; }
         .status-card b { display: block; font-family: var(--serif); font-size: 1.05rem; }
         .status-card span { font-size: .88rem; color: var(--muted); }
+        .status-card.pending .mark { background: var(--maroon-soft); font-size: 1.1rem; }
+        .status-card.rejected { border-left-color: #c0392b; }
+        .status-card.rejected .mark { background: var(--maroon-soft); font-size: 1.1rem; }
         .billing { display: flex; justify-content: center; margin-bottom: 24px; }
         .billing-toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
         .billing-toggle::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--btn); transition: transform .3s ease; }
@@ -326,7 +329,7 @@
         .plan li { position: relative; padding: 6px 0 6px 30px; font-size: .94rem; color: var(--ink-soft); }
         .plan li::before { content: "\2713"; position: absolute; left: 0; top: 7px; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: bold; color: #fff; background: var(--maroon); }
         .plan .btn { width: 100%; justify-content: center; font-family: inherit; }
-        .plan .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+        .plan .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
         .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
         .benefit { padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
         .benefit h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.08rem; color: var(--maroon); }
@@ -376,6 +379,37 @@
         .modal-btn-quiet { width: 100%; padding: 11px; background: transparent; color: var(--ink-soft); border: none; border-radius: 25px; font-size: .9rem; font-weight: 600; cursor: pointer; margin-top: 4px; font-family: inherit; }
         .modal-btn-quiet:hover { color: var(--maroon); }
         .modal-footnote { margin: 18px 0 0; text-align: center; font-size: .74rem; color: var(--muted); }
+
+        /* ============ PAYMENT STEP (QR scan + admin approval) ============ */
+        .pay-card { max-width: 680px; margin: 0 auto; padding: 28px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+        .pay-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.3rem; color: var(--maroon); }
+        .pay-card .sub { margin: 0 0 18px; font-size: .92rem; color: var(--muted); }
+        .pay-grid { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; margin-bottom: 18px; }
+        .pay-qr { text-align: center; }
+        .pay-qr-box { display: flex; align-items: center; justify-content: center; width: 220px; height: 220px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+        .pay-qr-box img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+        .pay-qr-missing { padding: 10px; font-size: .82rem; color: #5a4a47; line-height: 1.4; }
+        .pay-qr-cap { margin-top: 8px; font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+        .pay-amount { display: inline-block; margin-top: 4px; padding: 4px 14px; border-radius: 999px; background: var(--maroon-soft); font-family: var(--serif); font-size: 1.1rem; font-weight: bold; color: var(--maroon); }
+        .pay-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+        .pay-steps li { position: relative; padding: 7px 0 7px 38px; font-size: .92rem; color: var(--ink-soft); counter-increment: s; }
+        .pay-steps li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: bold; color: #fff; background: var(--maroon); }
+        .pay-remind { display: flex; gap: 12px; margin-bottom: 18px; padding: 14px 16px; background: var(--maroon-soft); border: 1px solid var(--maroon); border-radius: 14px; font-size: .88rem; color: var(--ink); line-height: 1.5; }
+        .pay-remind .ico { flex: 0 0 auto; font-size: 1.2rem; line-height: 1.3; }
+        .pay-remind b { color: var(--maroon); }
+        .pay-field { display: flex; flex-direction: column; margin-bottom: 14px; text-align: left; }
+        .pay-field label { font-size: .82rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+        .pay-field input { padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 10px; background: var(--field-bg); color: var(--ink); font: inherit; font-size: .95rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+        .pay-field input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); }
+        .pay-field small { margin-top: 5px; font-size: .76rem; color: var(--muted); }
+        .pay-err { min-height: 1.3em; margin: 0 0 10px; font-size: .86rem; font-weight: 700; color: #c0392b; }
+        .pay-actions { display: flex; gap: 10px; }
+        .pay-actions .btn { flex: 1; justify-content: center; font-family: inherit; }
+        .pay-actions .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+        .pay-done { text-align: center; }
+        .pay-done .icon { width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; background: var(--maroon-soft); }
+        .pay-done .sub { max-width: 460px; margin-inline: auto; }
+
         @media (max-width: 1000px) {
             .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .member-grid { grid-template-columns: 1fr; }
@@ -388,6 +422,10 @@
             .support-card { padding: 28px 20px 26px; }
             .tiles { grid-template-columns: 1fr; }
             .guide { flex-direction: column; align-items: flex-start; }
+            .pay-card { padding: 22px 16px; }
+            .pay-grid { grid-template-columns: 1fr; justify-items: center; }
+            .pay-steps { width: 100%; }
+            .pay-actions { flex-direction: column-reverse; }
         }
 
         /* ============ RESPONSIVE ============ */
@@ -622,7 +660,7 @@
             <p class="footer-tag">Filipino Literature for a Brighter Future</p>
             <a href="about.html" class="footer-about">About Us</a>
             <a href="#plus" class="footer-about" style="margin-left: 16px;" data-open-plus="plans">LokalZine Plus</a>
-            <p class="footer-note">LokalZine is a student project. No real payments are processed.</p>
+            <p class="footer-note">LokalZine is a student project. Plus payments are checked by an admin before access is activated.</p>
             <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
         </div>
     </footer>
@@ -647,6 +685,12 @@
                 <div class="status-card" id="statusCard" hidden>
                     <div class="mark" aria-hidden="true">+</div>
                     <div><b>You are a Plus member</b><span id="statusText"></span></div>
+                </div>
+
+                <!-- Latest payment status (pending / rejected) -->
+                <div class="status-card" id="payStatusCard" hidden>
+                    <div class="mark" id="payStatusMark" aria-hidden="true"></div>
+                    <div><b id="payStatusTitle"></b><span id="payStatusText"></span></div>
                 </div>
 
                 <div class="billing">
@@ -694,6 +738,59 @@
                     <div class="benefit"><h3>Early access</h3><p>New stories, poems and quizzes are shared with Plus members before the public release.</p></div>
                     <div class="benefit"><h3>Supporter badge</h3><p>A small badge on your profile, in thanks for helping keep LokalZine free.</p></div>
                     <div class="benefit"><h3>Straightforward terms</h3><p>Choose monthly or yearly. The yearly plan saves you more than a month of fees.</p></div>
+                </div>
+            </div>
+
+            <!-- Payment: scan the QR code, then wait for admin approval -->
+            <div id="panel-pay" role="tabpanel" aria-label="Payment" hidden>
+                <div class="pay-card" id="payForm">
+                    <h3>Pay for LokalZine Plus</h3>
+                    <p class="sub" id="paySummary"></p>
+
+                    <div class="pay-grid">
+                        <div class="pay-qr">
+                            <div class="pay-qr-box">
+                                <img id="payQr" src="images/payment-qr.png" alt="QR code for LokalZine Plus payment"
+                                     onerror="this.hidden=true;document.getElementById('payQrMissing').hidden=false">
+                                <div class="pay-qr-missing" id="payQrMissing" hidden>QR code not available yet. Please check back soon.</div>
+                            </div>
+                            <div class="pay-qr-cap">Scan to pay</div>
+                            <div class="pay-amount" id="payAmount"></div>
+                        </div>
+                        <ol class="pay-steps">
+                            <li>Open GCash, Maya or your banking app and tap <b>Scan QR</b>.</li>
+                            <li>Scan this code and pay the <b>exact amount</b> shown.</li>
+                            <li>Copy the <b>reference number</b> from your receipt.</li>
+                            <li>Enter it below and submit. An admin will verify it.</li>
+                        </ol>
+                    </div>
+
+                    <div class="pay-remind" role="note">
+                        <span class="ico" aria-hidden="true">&#128276;</span>
+                        <div><b>Reminder:</b> paying does not activate Plus right away. Your access starts only after an admin confirms your payment, usually within 24 hours. Keep your receipt until then.</div>
+                    </div>
+
+                    <div class="pay-field">
+                        <label for="payRef">Reference number</label>
+                        <input type="text" id="payRef" maxlength="30" autocomplete="off" placeholder="e.g. 1234567890123">
+                        <small>6 to 30 letters, numbers or dashes, exactly as shown on your receipt.</small>
+                    </div>
+                    <div class="pay-field">
+                        <label for="payName">Name of the sender</label>
+                        <input type="text" id="payName" maxlength="60" autocomplete="off" placeholder="Juan Dela Cruz">
+                    </div>
+                    <p class="pay-err" id="payErr" role="alert"></p>
+                    <div class="pay-actions">
+                        <button type="button" class="btn btn-ghost" id="payBack">Back</button>
+                        <button type="button" class="btn btn-primary" id="paySend">Submit payment</button>
+                    </div>
+                </div>
+
+                <div class="pay-card pay-done" id="payDone" hidden>
+                    <div class="icon" aria-hidden="true">&#8987;</div>
+                    <h3>Waiting for admin approval</h3>
+                    <p class="sub">Thank you. Your payment was submitted. An admin will check your reference number, and your Plus access turns on once it is approved. You can close this window; your status is saved on your account.</p>
+                    <button type="button" class="btn btn-primary" id="payDoneBack" style="font-family:inherit;">Back to plans</button>
                 </div>
             </div>
 
@@ -749,7 +846,7 @@
                 </div>
             </div>
 
-            <p class="plus-foot">LokalZine is a student project. No real payment is made.</p>
+            <p class="plus-foot">LokalZine is a student project. Plus access starts after an admin confirms your payment.</p>
         </div>
     </div>
 
@@ -826,7 +923,7 @@
     <script src="monetization.js"></script>
 
     <script>
-        /* ===== LokalZine Plus: popup, member area and support ===== */
+        /* ===== LokalZine Plus: popup, QR payment (admin approval), member area and support ===== */
         (function () {
             // Prices shown here are replaced by the server's prices when the page loads.
             const PLAN_INFO = {
@@ -838,13 +935,17 @@
             const COPY = {
                 plans: ['Read for free, or go further with Plus', 'Every story, poem and essay stays free. Plus adds study tools, and every subscription helps keep Filipino literature open to everyone.'],
                 member: ['Your Plus tools', 'Your progress report, study guides and early access, all in one place.'],
-                support: ['Support LokalZine', 'Any amount helps us add new works and keep the site free for every student.']
+                support: ['Support LokalZine', 'Any amount helps us add new works and keep the site free for every student.'],
+                pay: ['Scan the QR to pay', 'Pay with GCash, Maya or your banking app, then send us your reference number.']
             };
             let billing = 'monthly';
             let me = null;
             let chosenAmount = null;
             let current = 'plans';
             let lastFocus = null;
+            let lastPay = null;       // newest payment request of this user
+            let payTimer = null;
+            let payBusy = false;
 
             const $ = id => document.getElementById(id);
             const overlay = $('plusOverlay');
@@ -856,13 +957,15 @@
 
             /* ---------- popup: open, close, tabs ---------- */
             function selectTab(name) {
-                if (!tab(name) || tab(name).hidden) name = 'plans';
+                if (name !== 'pay' && (!tab(name) || tab(name).hidden)) name = 'plans';
                 ORDER.forEach(n => {
                     const on = n === name;
                     tab(n).setAttribute('aria-selected', on ? 'true' : 'false');
                     tab(n).tabIndex = on ? 0 : -1;
                     panel(n).hidden = !on;
                 });
+                panel('pay').hidden = name !== 'pay';
+                $('plusTabs').hidden = name === 'pay';
                 $('plusTitle').textContent = COPY[name][0];
                 $('plusSub').textContent = COPY[name][1];
                 overlay.scrollTop = 0;
@@ -942,6 +1045,7 @@
                 const active = !!(me && me.plus);
                 $('statusCard').hidden = !active;
                 tab('member').hidden = !active;
+                $('getPlusBtn').disabled = false;
                 $('getPlusBtn').textContent = active ? 'Extend my Plus access' : 'Subscribe';
 
                 // wording on the homepage follows whether the person is a member
@@ -951,6 +1055,9 @@
                     b.textContent = active ? b.dataset.mem : b.dataset.sub;
                     b.setAttribute('data-open-plus', active ? 'member' : 'plans');
                 });
+
+                // pending / rejected payment notice (also disables the button while waiting)
+                loadPayStatus();
 
                 if (!active) { if (current === 'member') selectTab('plans'); return; }
                 const plan = PLAN_INFO[me.plus.plan] ? PLAN_INFO[me.plus.plan].name : 'Plus';
@@ -1030,43 +1137,121 @@
                 }
             }));
 
-            /* ---------- Subscribe: one click, no payment step ---------- */
-            async function subscribeNow() {
-                const btn = $('getPlusBtn');
-                btn.disabled = true;
-                btn.textContent = 'Subscribing...';
-                const r = await LZ.api('/api/subscribe', { method: 'POST', body: { plan: billing } });
-                btn.disabled = false;
+            /* ---------- Payment: QR scan -> reference no. -> waits for admin approval ---------- */
+            function openPayStep() {
+                const p = PLAN_INFO[billing];
+                $('paySummary').textContent = 'Plus, ' + p.name + ' plan (' + p.days + ' days of access)';
+                $('payAmount').textContent = LZ.peso(p.price);
+                $('payErr').textContent = '';
+                $('payForm').hidden = false;
+                $('payDone').hidden = true;
+                $('paySend').disabled = false;
+                $('paySend').textContent = 'Submit payment';
+                selectTab('pay');
+            }
 
-                if (r.ok && r.data.success) {
-                    me = await LZ.me(true);
-                    renderMember();
-                    lzRenderAccountExtras(me);
-                    lzRenderSponsors(me);
-                    selectTab('member');   // show the new member tools right away
-                    ipakitaToast('You are now a LokalZine Plus member. Thank you for subscribing.', 'success', 'Welcome to Plus', 4500);
-                    return;
-                }
-
-                renderMember(); // puts the button text back
-                if (r.status === 401) {
-                    LZ._me = null;
-                    LZ.requireSession('Your session has ended. Please log in again to subscribe.');
-                } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
+            function showPayStatus(p) {
+                const card = $('payStatusCard');
+                if (p && p.status === 'pending') {
+                    card.className = 'status-card pending';
+                    $('payStatusMark').textContent = '\u23F3';
+                    $('payStatusTitle').textContent = 'Payment under review';
+                    $('payStatusText').textContent = LZ.peso(p.amount) + ' submitted, ref ' + p.reference + '. Plus starts once an admin approves it.';
+                    card.hidden = false;
+                } else if (p && p.status === 'rejected' && !p.seen) {
+                    card.className = 'status-card rejected';
+                    $('payStatusMark').textContent = '\u26A0';
+                    $('payStatusTitle').textContent = 'Your last payment was not approved';
+                    $('payStatusText').textContent = (p.reason ? p.reason + ' ' : '') + 'You can submit a new payment.';
+                    card.hidden = false;
                 } else {
-                    ipakitaToast((r.data && r.data.message) || 'We could not complete your subscription. Please try again.', 'error', 'Subscription failed');
+                    card.hidden = true;
                 }
             }
 
+            async function loadPayStatus() {
+                if (!me) { lastPay = null; showPayStatus(null); stopPayPoll(); return; }
+                const r = await LZ.api('/api/payments/mine');
+                if (!r.ok || !r.data) { return; }
+                const prev = lastPay;
+                const p = (r.data.payments || [])[0] || null;
+                lastPay = p;
+                showPayStatus(p);
+
+                if (p && p.status === 'pending') {
+                    $('getPlusBtn').disabled = true;
+                    $('getPlusBtn').textContent = 'Waiting for admin approval';
+                    startPayPoll();
+                } else {
+                    stopPayPoll();
+                    // admin just approved: refresh the account so Plus shows right away
+                    if (prev && prev.status === 'pending' && p && p.status === 'approved') {
+                        me = await LZ.me(true);
+                        renderMember();
+                        lzRenderAccountExtras(me);
+                        lzRenderSponsors(me);
+                        selectTab('member');
+                        ipakitaToast('Your payment was approved. You are now a LokalZine Plus member.', 'success', 'Welcome to Plus', 5000);
+                    }
+                }
+            }
+            function startPayPoll() { if (!payTimer) payTimer = setInterval(loadPayStatus, 30000); }
+            function stopPayPoll() { if (payTimer) { clearInterval(payTimer); payTimer = null; } }
+
+            async function submitPayment() {
+                if (payBusy) return;
+                const ref = $('payRef').value.trim();
+                const name = $('payName').value.trim();
+                const err = $('payErr');
+                err.textContent = '';
+                if (!/^[A-Za-z0-9-]{6,30}$/.test(ref)) { err.textContent = 'Enter the reference number from your receipt (6 to 30 letters, numbers or dashes).'; return; }
+                if (name.length < 2) { err.textContent = 'Enter the name of the person who sent the payment.'; return; }
+
+                payBusy = true;
+                $('paySend').disabled = true;
+                $('paySend').textContent = 'Submitting...';
+                const r = await LZ.api('/api/payments', { method: 'POST', body: { plan: billing, method: 'qr', reference: ref, senderName: name } });
+                payBusy = false;
+
+                if (r.ok && r.data && r.data.success) {
+                    $('payRef').value = ''; $('payName').value = '';
+                    $('payForm').hidden = true;
+                    $('payDone').hidden = false;
+                    $('plusTitle').textContent = 'Payment submitted';
+                    $('plusSub').textContent = 'Thank you. We will review it and activate your Plus access.';
+                    loadPayStatus();
+                    return;
+                }
+                $('paySend').disabled = false;
+                $('paySend').textContent = 'Submit payment';
+                if (r.status === 401) {
+                    LZ._me = null;
+                    LZ.requireSession('Your session has ended. Please log in again to continue.');
+                } else if (r.status === 0) {
+                    err.textContent = 'Unable to reach the server. Please check your connection and try again.';
+                } else {
+                    err.textContent = (r.data && r.data.message) || 'We could not submit your payment. Please try again.';
+                }
+            }
+            $('paySend').addEventListener('click', submitPayment);
+            $('payBack').addEventListener('click', () => selectTab('plans'));
+            $('payDoneBack').addEventListener('click', () => selectTab('plans'));
+            $('payRef').addEventListener('keydown', e => { if (e.key === 'Enter') $('payName').focus(); });
+            $('payName').addEventListener('keydown', e => { if (e.key === 'Enter') submitPayment(); });
+
+            /* ---------- Subscribe: log in first, then pay by QR. Nothing is activated here. ---------- */
             async function startSubscribe() {
-                // Remembered so the subscription finishes after the person logs in (the page reloads)
+                // Remembered so the payment step opens after the person logs in (the page reloads)
                 try { sessionStorage.setItem(PENDING_KEY, billing); } catch (err) {}
                 const session = await LZ.requireSession('Please log in or create an account to subscribe.');
                 if (!session) return;
                 try { sessionStorage.removeItem(PENDING_KEY); } catch (err) {}
                 me = session;
-                subscribeNow();
+                if (lastPay && lastPay.status === 'pending') {
+                    ipakitaToast('Your payment is still waiting for admin approval.', 'info', 'Payment pending');
+                    return;
+                }
+                openPayStep();
             }
             $('getPlusBtn').addEventListener('click', startSubscribe);
 
@@ -1140,14 +1325,20 @@
                 me = await LZ.me();
                 renderMember();
 
-                // Returning from the log in window: reopen the popup and finish the subscription
+                // Returning from the log in window: reopen the popup on the payment step
                 let pending = null;
                 try { pending = sessionStorage.getItem(PENDING_KEY); sessionStorage.removeItem(PENDING_KEY); } catch (err) {}
                 if (pending && PLAN_INFO[pending] && me) {
                     billing = pending;
                     renderPricing();
                     openPlus('plans');
-                    subscribeNow();
+                    const r = await LZ.api('/api/payments/mine');
+                    const latest = r.ok && r.data && r.data.payments ? r.data.payments[0] : null;
+                    if (latest && latest.status === 'pending') {
+                        ipakitaToast('Your payment is still waiting for admin approval.', 'info', 'Payment pending');
+                    } else {
+                        openPayStep();
+                    }
                 } else {
                     fromHash();
                 }
