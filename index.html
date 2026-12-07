@@ -3,1197 +3,883 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LokalZine - Filipino Literature</title>
-    <meta name="description" content="Read Filipino stories, poems, and essays. Take quizzes and try interactive activities that bring our literature to life.">
-    <meta name="theme-color" content="#801a24">
+    <title>Quizzes - LokalZine</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23801a24'/%3E%3Cpath d='M32 20c-5-3-11-4-17-3v26c6-1 12 0 17 3 5-3 11-4 17-3V17c-6-1-12 0-17 3z' fill='%23fffdf9'/%3E%3Cpath d='M32 20v26' stroke='%23801a24' stroke-width='2.5'/%3E%3C/svg%3E">
-
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('lokalzine-theme');
-                if (t && t !== 'maroon') document.documentElement.setAttribute('data-theme', t);
-            } catch (e) {}
-        })();
-    </script>
+    <!-- This page is fully self-styled so it matches Stories / Poems / Essays. style.css is no longer needed here. -->
     <style>
         :root {
-            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-soft: #f3e6e3; --gold: #c9a24a; --maroon-rgb: 128, 26, 36;
-            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --ink-soft: #5a4a47; --muted: #7d6b68; --line: #e6d9c2;
-            --field-line: #d9c9ad; --field-bg: #ffffff; --header-bg: rgba(255, 253, 249, .92);
-            --btn: #801a24; --btn-hover: #5f1119; --banner-1: #801a24; --banner-2: #a8333f;
-            --footer-bg: #3b1317; --footer-ink: #f1e7d0;
-            --shadow: 0 10px 30px rgba(74, 44, 42, 0.12);
+            --maroon: #801a24; --maroon-dark: #5f1119; --maroon-deep: #3d0d12; --maroon-soft: #f3e6e3;
+            --gold: #c9a24a; --gold-soft: #f3e7c6;
+            --green: #3d6447; --green-soft: #e3ede5;
+            --cream: #f7f1e3; --paper: #fffdf9; --ink: #3b2321; --body: #4a3633; --muted: #7d6b68; --line: #e6d9c2;
             --serif: 'Georgia', 'Times New Roman', serif;
             --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
-        /* ---------- THEMES (add a new one by copying a block) ---------- */
-        :root[data-theme="night"] {
-            color-scheme: dark;
-            --maroon: #e0707b; --maroon-dark: #f08c96; --maroon-soft: #3a2326; --gold: #d9b45f; --maroon-rgb: 224, 112, 123;
-            --cream: #171011; --paper: #221719; --ink: #f3e8e4; --ink-soft: #cdbdb8; --muted: #a39490; --line: #3a2b2d;
-            --field-line: #4d3c3f; --field-bg: #1b1214; --header-bg: rgba(34, 23, 25, .92);
-            --btn: #a8333f; --btn-hover: #c2414e; --banner-1: #801a24; --banner-2: #a8333f;
-            --footer-bg: #0f0809; --footer-ink: #e9ddd6;
-            --shadow: 0 10px 30px rgba(0, 0, 0, .4);
-        }
-        :root[data-theme="forest"] {
-            --maroon: #2f6b3f; --maroon-dark: #1f4a2b; --maroon-soft: #e1eedd; --gold: #b8943a; --maroon-rgb: 47, 107, 63;
-            --cream: #eef3ea; --paper: #fbfdf9; --ink: #1f2e22; --ink-soft: #3f5243; --muted: #6b7d6f; --line: #d5e0cf;
-            --field-line: #c3d2bd; --field-bg: #ffffff; --header-bg: rgba(251, 253, 249, .92);
-            --btn: #2f6b3f; --btn-hover: #1f4a2b; --banner-1: #2f6b3f; --banner-2: #4a8c5a;
-            --footer-bg: #15301c; --footer-ink: #e3eddc;
-            --shadow: 0 10px 30px rgba(31, 74, 43, 0.14);
-        }
-        :root[data-theme="ocean"] {
-            --maroon: #1f5f8b; --maroon-dark: #14425f; --maroon-soft: #dcecf7; --gold: #d09a3c; --maroon-rgb: 31, 95, 139;
-            --cream: #eaf2f7; --paper: #fbfdff; --ink: #1a2a38; --ink-soft: #3d5367; --muted: #6a7f90; --line: #d3e1ec;
-            --field-line: #bfd2e1; --field-bg: #ffffff; --header-bg: rgba(251, 253, 255, .92);
-            --btn: #1f5f8b; --btn-hover: #14425f; --banner-1: #1f5f8b; --banner-2: #3d82b0;
-            --footer-bg: #0f2a3d; --footer-ink: #dcebf5;
-            --shadow: 0 10px 30px rgba(20, 66, 95, 0.14);
-        }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; transition: background .3s, color .3s; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
         a { color: inherit; }
         :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
-        .container { width: min(1400px, 100% - 48px); margin-inline: auto; }
+        .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
-        /* ============ HEADER ============ */
-        header {
-            position: sticky; top: 0; z-index: 3000; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-            padding: 12px max(24px, calc((100% - 1400px) / 2)); background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
-        }
+        /* ===== HEADER ===== */
+        header { position: sticky; top: 0; z-index: 3000; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 12px max(20px, calc((100% - 1180px) / 2)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .logo a { text-decoration: none; }
         .logo h2 { margin: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--maroon); line-height: 1.1; }
-        .logo p { margin: 0; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+        .logo p { margin: 0; font-size: .64rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
         nav { display: flex; gap: 4px; }
-        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--ink-soft); padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+        nav a { text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--body); padding: 8px 15px; border-radius: 999px; transition: background .2s, color .2s; }
         nav a:hover { background: var(--maroon-soft); color: var(--maroon); }
-        nav a.active { background: var(--btn); color: #fff; }
-        .header-right { display: flex; align-items: center; gap: 14px; }
-        .search-bar-container { position: relative; display: inline-block; }
-        .search-bar input {
-            width: 230px; padding: 10px 16px 10px 38px; border: 1px solid var(--field-line); border-radius: 999px;
-            background: var(--field-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23801a24' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center / 16px;
-            font: inherit; font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s, width .25s;
+        nav a.active { background: var(--maroon); color: #fff; }
+        header::after { content: ""; } /* empty right column keeps the menu truly centered */
+        nav { justify-self: center; }
+        .header-right { display: none; } /* kept in the DOM in case script.js looks for it */
+
+        /* ===== HERO ===== */
+        .weave {
+            background-image:
+                linear-gradient(135deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(225deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(315deg, rgba(255,255,255,.055) 25%, transparent 25%),
+                linear-gradient(45deg,  rgba(255,255,255,.055) 25%, transparent 25%);
+            background-size: 28px 28px;
+            background-position: -14px 0, -14px 0, 0 0, 0 0;
         }
-        .search-bar input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); width: 270px; }
-        .search-results-dropdown { display: none; position: absolute; top: 112%; left: 0; width: 100%; min-width: 290px; background: var(--paper); border: 1px solid var(--maroon); border-radius: 12px; box-shadow: 0 12px 30px rgba(var(--maroon-rgb), .16); z-index: 2000; max-height: 320px; overflow-y: auto; font-family: var(--serif); }
-        .search-results-dropdown .result-item { padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: background .2s; }
-        .search-results-dropdown .result-item:last-child { border-bottom: none; }
-        .search-results-dropdown .result-item:hover { background: var(--cream); }
-        .search-results-dropdown .result-title { font-weight: bold; color: var(--maroon); font-size: 1rem; }
-        .search-results-dropdown .result-type { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; font-family: var(--sans); }
-        .search-results-dropdown .no-results { padding: 16px; text-align: center; color: var(--muted); font-style: italic; font-size: .95rem; }
+        .hero { position: relative; overflow: hidden; color: #fff; background-color: var(--maroon-dark); border-bottom: 4px solid var(--gold); }
+        .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 400px at 85% 0%, rgba(201,162,74,.28), transparent 60%), linear-gradient(120deg, #4a0e15 0%, #6e1520 55%, #801a24 100%); }
+        .hero .weave { position: absolute; inset: 0; opacity: .9; }
+        .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; padding: 64px 0 60px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .74rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #f0d9a0; }
+        .eyebrow::before { content: ""; width: 28px; height: 1px; background: #f0d9a0; }
+        .hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 5.4vw, 3.7rem); line-height: 1.08; margin: 14px 0 14px; font-weight: normal; }
+        .hero h1 em { color: #f0d9a0; }
+        .hero p.lead { margin: 0 0 26px; max-width: 520px; color: #f1e0d6; font-size: 1.05rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .btn-gold { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: var(--gold); color: #3b2321; font-weight: 700; padding: 13px 26px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.28); transition: transform .2s; }
+        .btn-gold:hover { transform: translateY(-2px); }
+        .my-rank { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: .9rem; color: #fff; backdrop-filter: blur(4px); }
+        .my-rank strong { color: #f0d9a0; }
+        .stats { display: grid; grid-template-columns: repeat(3, auto); border: 1px solid rgba(255,255,255,.22); border-radius: 18px; background: rgba(255,255,255,.07); backdrop-filter: blur(6px); overflow: hidden; }
+        .stat { padding: 18px 26px; text-align: center; border-left: 1px solid rgba(255,255,255,.18); }
+        .stat:first-child { border-left: none; }
+        .stat b { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1.1; color: #f0d9a0; font-weight: normal; }
+        .stat span { font-size: .66rem; letter-spacing: 1.6px; text-transform: uppercase; color: #e8cfc4; font-weight: 700; }
 
-        /* ============ HERO ============ */
-        .hero { position: relative; overflow: hidden; padding: 56px 0 90px; background: radial-gradient(900px 420px at 88% -10%, rgba(201, 162, 74, .28), transparent 60%), radial-gradient(700px 420px at -10% 110%, rgba(var(--maroon-rgb), .12), transparent 60%), var(--cream); }
-        .blob { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; animation: floaty 9s ease-in-out infinite; }
-        .blob.b1 { width: 180px; height: 180px; left: -50px; top: 90px; background: rgba(201, 162, 74, .18); }
-        .blob.b2 { width: 110px; height: 110px; right: 42%; bottom: 60px; background: rgba(var(--maroon-rgb), .10); animation-delay: -3s; }
-        .blob.b3 { width: 70px; height: 70px; right: 6%; top: 60px; background: rgba(201, 162, 74, .28); animation-delay: -6s; }
-        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
-        .hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 50px; align-items: center; }
-        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--maroon); background: var(--maroon-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
-        .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201, 162, 74, .25); }
-        .hero h1 { font-family: var(--serif); font-size: clamp(2.3rem, 4.8vw, 3.8rem); line-height: 1.1; margin: 0 0 18px; }
-        .hero h1 em { font-style: italic; color: var(--maroon); display: inline-block; transition: opacity .35s ease, transform .35s ease; }
-        .hero h1 em.swap { opacity: 0; transform: translateY(10px); }
-        .hero-lead { font-size: 1.08rem; color: var(--ink-soft); max-width: 520px; margin: 0 0 28px; }
-        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: .95rem; padding: 13px 26px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
-        .btn-primary { background: var(--btn); color: #fff; box-shadow: 0 8px 20px rgba(var(--maroon-rgb), .28); }
-        .btn-primary:hover { background: var(--btn-hover); transform: translateY(-2px); }
-        .btn-ghost { background: transparent; color: var(--maroon); border-color: var(--field-line); }
-        .btn-ghost:hover { background: var(--maroon-soft); border-color: var(--maroon); }
-        .btn-light { background: #fff; color: var(--maroon); }
-        .btn-light:hover { transform: translateY(-2px); background: #fdf3ea; }
+        /* ===== MAIN LAYOUT ===== */
+        .main-content { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; align-items: start; padding: 56px 0 10px; }
+        .section-head .kicker { font-size: .74rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+        .section-head h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); margin: 4px 0 4px; font-weight: normal; }
+        .section-head p { margin: 0 0 22px; color: var(--muted); }
 
-        .hero-visual { position: relative; }
-        .hero-visual::before { content: ""; position: absolute; inset: 6% -4% -6% 8%; border-radius: 32px; background: linear-gradient(135deg, var(--banner-1), var(--banner-2)); transform: rotate(3deg); opacity: .14; }
-        .responsive-hero-img { position: relative; display: block; width: 100%; max-height: 430px; object-fit: contain; border-radius: 24px; filter: drop-shadow(0 18px 30px rgba(74, 44, 42, .2)); }
+        /* ===== QUIZ CARDS ===== */
+        .quiz-list { display: flex; flex-direction: column; gap: 20px; position: relative; }
+        .quiz-card { --c1: var(--green); --c2: #4e7a59; --tint: var(--green-soft); position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 6px 18px rgba(60,30,25,.06); transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .quiz-card:hover { transform: translateY(-5px); border-color: var(--c1); box-shadow: 0 18px 36px rgba(60,30,25,.14); }
+        .quiz-card.medium { --c1: #b8862f; --c2: #d9a94a; --tint: var(--gold-soft); }
+        .quiz-card.hard { --c1: var(--maroon); --c2: #a8333f; --tint: var(--maroon-soft); }
+        .quiz-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 12px; background-color: var(--c1); color: #fff; text-align: center; }
+        .quiz-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, var(--c2), var(--c1)); opacity: .9; }
+        .quiz-art .weave { position: absolute; inset: 0; }
+        .quiz-art > * { position: relative; }
+        .level-no { font-size: .68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .9; }
+        .quiz-emoji { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; font-size: 2.7rem; border-radius: 26px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); box-shadow: 0 10px 22px rgba(0,0,0,.18); transition: transform .3s; }
+        .quiz-card:hover .quiz-emoji { transform: rotate(-6deg) scale(1.06); }
+        .badge { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--c1); }
+        .quiz-body { padding: 24px 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+        .quiz-body h3 { margin: 0; font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: var(--ink); }
+        .quiz-body p { margin: 0; color: var(--body); font-size: .95rem; line-height: 1.6; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { font-size: .76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--c1); }
+        .quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+        .difficulty { display: flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .pips { display: flex; gap: 4px; }
+        .pips i { width: 22px; height: 6px; border-radius: 4px; background: var(--line); }
+        .pips i.on { background: var(--c1); }
+        .play { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .92rem; color: #fff; background: var(--c1); padding: 11px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s, gap .2s; }
+        .play:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(60,30,25,.22); gap: 12px; }
 
-        /* ============ INFO STRIP ============ */
-        .perks { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -48px; position: relative; z-index: 5; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
-        .perk { display: flex; align-items: center; gap: 14px; padding: 24px 22px; border-right: 1px solid var(--line); }
-        .perk:last-child { border-right: none; }
-        .perk-icon { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); color: var(--maroon); }
-        .perk-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .perk h3 { font-family: var(--serif); font-size: 1rem; margin: 0 0 2px; }
-        .perk p { margin: 0; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+        /* ===== PLUS CARD (one-click subscribe) ===== */
+        .plus-card { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 22px 26px; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 20px; box-shadow: 0 6px 18px rgba(60,30,25,.06); }
+        .plus-card h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 1.25rem; color: var(--maroon); }
+        .plus-card p { margin: 0; font-size: .92rem; color: var(--muted); max-width: 420px; }
+        .plus-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .plus-actions .play { --c1: var(--maroon); }
+        .plus-actions .play.alt { --c1: var(--gold); color: #3b2321; }
+        .plus-actions .play:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
 
-        /* ============ SECTIONS ============ */
-        .section { padding: 56px 0 0; }
-        .section-head { text-align: center; margin-bottom: 34px; }
-        .section-head .kicker { font-size: .78rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
-        .section-head h2 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 6px 0 8px; }
-        .section-head p { color: var(--muted); margin: 0 auto; max-width: 560px; }
+        /* ===== HOW IT WORKS ===== */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+        .step { background: transparent; border: 1.5px dashed #d8c6a0; border-radius: 18px; padding: 18px 20px; }
+        .step .n { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); color: var(--maroon); font-weight: bold; font-size: .9rem; margin-bottom: 8px; font-family: var(--serif); }
+        .step b { display: block; font-family: var(--serif); font-size: 1.02rem; color: var(--ink); }
+        .step span { font-size: .86rem; color: var(--muted); }
 
-        /* Steps */
-        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        .step { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 30px 24px; position: relative; overflow: hidden; transition: transform .25s, border-color .25s; }
-        .step:hover { transform: translateY(-5px); border-color: var(--maroon); }
-        .step .num { font-family: var(--serif); font-size: 4.2rem; font-weight: bold; color: var(--maroon-soft); line-height: 1; position: absolute; top: 4px; right: 16px; }
-        .step h3 { font-family: var(--serif); margin: 0 0 8px; font-size: 1.25rem; color: var(--maroon); position: relative; }
-        .step p { margin: 0; color: var(--ink-soft); font-size: .94rem; position: relative; }
+        /* ===== LEADERBOARD ===== */
+        .leaderboard-section { position: sticky; top: 88px; }
+        .leaderboard-card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 28px rgba(60,30,25,.08); }
+        .lb-head { position: relative; padding: 22px 24px 18px; color: #fff; background: linear-gradient(135deg, var(--maroon-dark), var(--maroon)); }
+        .lb-head .weave { position: absolute; inset: 0; }
+        .lb-head > * { position: relative; }
+        .lb-head h2 { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: normal; }
+        .lb-head p { margin: 2px 0 0; font-size: .82rem; color: #f1e0d6; }
+        .lb-body { padding: 16px 18px 18px; }
+        .lb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 16px; background: var(--cream); border-radius: 14px; }
+        .lb-tab { border: none; border-radius: 10px; background: transparent; padding: 9px 6px; font: inherit; font-size: .8rem; font-weight: 700; color: var(--body); cursor: pointer; transition: background .2s, color .2s; }
+        .lb-tab:hover { background: #fff; }
+        .lb-tab.active, .lb-tab.active:hover { background: var(--maroon); color: #fff; }
 
-        /* Fact banner */
-        .fact-banner { margin-top: 56px; border-radius: 26px; padding: 46px 34px; text-align: center; color: #fff; background: linear-gradient(135deg, var(--banner-1) 0%, var(--banner-2) 100%); position: relative; overflow: hidden; }
-        .fact-banner::after { content: "\201C"; position: absolute; top: -34px; left: 24px; font-family: var(--serif); font-size: 13rem; color: rgba(255, 255, 255, .08); line-height: 1; }
-        .fact-banner .kicker { font-size: .75rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #f0d9a0; }
-        .fact-banner p { position: relative; font-family: var(--serif); font-size: clamp(1.1rem, 2.2vw, 1.5rem); max-width: 780px; margin: 10px auto 0; line-height: 1.55; transition: opacity .35s; }
-        .fact-next { position: relative; margin-top: 20px; font: inherit; font-size: .85rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 20px; border-radius: 999px; cursor: pointer; transition: background .2s; }
-        .fact-next:hover { background: rgba(255, 255, 255, .26); }
+        .podium { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 8px 4px 0; margin-bottom: 14px; }
+        .pod { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .pod-av { position: relative; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: bold; font-size: 1.3rem; color: #fff; background: var(--maroon); border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--line); }
+        .pod.p1 .pod-av { width: 64px; height: 64px; font-size: 1.6rem; box-shadow: 0 0 0 3px var(--gold); background: linear-gradient(135deg, #a8333f, var(--maroon-dark)); }
+        .pod.p2 .pod-av { box-shadow: 0 0 0 2px #b8b2a8; }
+        .pod.p3 .pod-av { box-shadow: 0 0 0 2px #c58a5a; }
+        .crown { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 1.3rem; }
+        .pod-name { margin-top: 8px; width: 100%; font-weight: 700; font-size: .84rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pod-score { font-size: .74rem; font-weight: 700; color: var(--maroon); margin-bottom: 8px; white-space: nowrap; }
+        .pod-bar { width: 100%; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; border-radius: 12px 12px 0 0; font-size: 1.4rem; background: linear-gradient(180deg, var(--maroon-soft), #ead7d2); color: var(--maroon); }
+        .pod.p1 .pod-bar { height: 96px; background: linear-gradient(180deg, var(--gold-soft), #ecd9a2); }
+        .pod.p2 .pod-bar { height: 70px; }
+        .pod.p3 .pod-bar { height: 52px; }
+        .you-chip { display: inline-block; margin-left: 4px; padding: 1px 7px; background: var(--maroon); color: #fff; border-radius: 999px; font-size: .62rem; vertical-align: middle; letter-spacing: .5px; }
 
-        /* ============ FOOTER ============ */
-        footer { margin-top: 56px; background: var(--footer-bg); color: var(--footer-ink); padding: 38px 0 22px; text-align: center; }
+        .lb-list { list-style: none; margin: 0; padding: 0; }
+        .lb-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 11px 10px; border-bottom: 1px solid #f1e7d8; font-size: .88rem; }
+        .lb-row:last-child { border-bottom: none; }
+        .lb-row.is-me { background: var(--maroon-soft); border-radius: 12px; border-bottom-color: transparent; }
+        .lb-rank { font-family: var(--serif); font-weight: bold; color: var(--muted); text-align: center; }
+        .lb-name { font-weight: 700; color: var(--ink); word-break: break-word; }
+        .lb-score { font-weight: 700; color: var(--maroon); white-space: nowrap; font-size: .8rem; }
+        .lb-empty { text-align: center; padding: 26px 14px 18px; color: var(--muted); font-size: .9rem; }
+        .lb-empty .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+        .lb-empty b { display: block; font-family: var(--serif); font-size: 1.1rem; color: var(--ink); margin-bottom: 4px; }
+        .lb-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #f1e7d8; text-align: center; font-size: .74rem; color: var(--muted); }
+        .lb-note.plain { margin-top: 0; border-top: none; padding-top: 4px; }
+        .lb-reset { font-weight: 700; color: var(--maroon); }
+
+        /* ===== TODAY / HISTORY SLIDE SWITCH ===== */
+        .lb-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 14px; background: var(--cream); border-radius: 999px; }
+        .lb-switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--maroon); transition: transform .3s ease; }
+        .lb-switch.is-history::before { transform: translateX(100%); }
+        .lb-switch button { position: relative; z-index: 1; border: none; background: transparent; padding: 9px 6px; font: inherit; font-size: .84rem; font-weight: 700; color: var(--body); cursor: pointer; border-radius: 999px; transition: color .3s; }
+        .lb-switch button.active { color: #fff; }
+        .lb-slider { overflow: hidden; transition: height .3s ease; }
+        .lb-track { display: flex; align-items: flex-start; width: 200%; transition: transform .35s ease; }
+        .lb-track.is-history { transform: translateX(-50%); }
+        .lb-panel { flex: 0 0 50%; width: 50%; min-width: 0; transition: visibility 0s; }
+        .lb-panel.off { visibility: hidden; transition: visibility 0s .35s; }
+
+        /* ===== PAST CHAMPIONS (inside the history slide) ===== */
+        .hist-list { display: flex; flex-direction: column; gap: 10px; max-height: 430px; overflow-y: auto; }
+        .hist-day { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--cream); }
+        .hist-date { font-family: var(--serif); font-weight: bold; color: var(--maroon); margin-bottom: 6px; }
+        .hist-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px; font-size: .86rem; padding: 3px 0; }
+        .hist-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hist-score { color: var(--maroon); font-weight: 700; white-space: nowrap; }
+
+        /* ===== FOOTER ===== */
+        footer { margin-top: 80px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
         .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
-        .footer-tag { margin: 0 0 8px; font-size: .9rem; color: var(--footer-ink); opacity: .8; }
-        .footer-about { display: inline-block; margin-bottom: 14px; font-size: .88rem; color: #f0d9a0; text-decoration: underline; }
-        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .8rem; color: #b9a98c; }
+        .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
         .footer-note { margin: 0 0 10px; font-size: .76rem; opacity: .65; }
+        .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; color: #b9a98c; }
 
-        /* ============ SCROLL REVEAL ============ */
-        .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
-        .reveal.in { opacity: 1; transform: none; }
-
-        /* ============ PROFILE BUTTON ============ */
-        .profile-icon { position: relative; width: 42px; height: 42px; cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--field-line); transition: border-color .2s, box-shadow .2s; }
-        .profile-icon:hover { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(var(--maroon-rgb), .08); }
-        #profileIconText { font-size: 1.15rem; line-height: 1; }
-        #profileIconText.is-initial { font-family: var(--serif); font-weight: bold; font-size: 1.1rem; color: var(--maroon); }
-        .status-dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: #a7a09a; border: 2px solid var(--paper); border-radius: 50%; }
-        .status-dot.online { background: #27ae60; }
-
-        /* ============ PROFILE DROPDOWN (redesigned) ============ */
-        .profile-dropdown { position: absolute; top: 54px; right: 0; width: min(340px, 92vw); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 54px rgba(0, 0, 0, .22); display: none; z-index: 10000; text-align: left; font-family: var(--sans); cursor: default; overflow: hidden; }
-        .profile-dropdown.show-menu { display: block; animation: dropIn .18s ease-out; }
-        @keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-        /* Top banner with avatar, name and email */
-        .pd-cover { position: relative; padding: 22px 20px 18px; color: #fff; background: radial-gradient(260px 120px at 100% 0%, rgba(240, 217, 160, .30), transparent 70%), linear-gradient(135deg, var(--banner-1), var(--banner-2)); }
-        .pd-user { display: flex; align-items: center; gap: 14px; }
-        .pd-avatar { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.7rem; font-weight: bold; color: #fff; background: rgba(255, 255, 255, .20); border: 2px solid rgba(255, 255, 255, .6); box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
-        .pd-who { min-width: 0; }
-        .pd-name { font-family: var(--serif); font-size: 1.2rem; font-weight: bold; line-height: 1.2; word-break: break-word; }
-        .pd-sub { margin-top: 2px; font-size: .78rem; color: rgba(255, 255, 255, .85); word-break: break-all; }
-        .pd-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: .66rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
-        .pd-status i { width: 7px; height: 7px; border-radius: 50%; background: #a7a09a; }
-        .pd-status.online i { background: #7ee2a0; box-shadow: 0 0 0 3px rgba(126, 226, 160, .25); }
-
-        /* Today's numbers */
-        .pd-stats { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 14px 2px; }
-        .pd-stat { text-align: center; padding: 10px 4px 9px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
-        .pd-stat b { display: block; font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; color: var(--maroon); }
-        .pd-stat span { font-size: .6rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); }
-
-        /* Sections */
-        .dropdown-section { padding: 14px 16px 6px; background: var(--paper); }
-        .dropdown-section + .dropdown-section { padding-top: 10px; }
-        .dropdown-section-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .68rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
-        .dropdown-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-        .activity-text { font-size: .85rem; color: var(--ink-soft); line-height: 1.45; }
-
-        .act-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
-        .act-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--maroon-soft); font-size: 1rem; }
-        .act-txt { min-width: 0; font-size: .85rem; color: var(--ink); line-height: 1.35; }
-        .act-txt small { display: block; font-size: .72rem; color: var(--muted); }
-
-        .sc-item { padding: 7px 0; }
-        .sc-top { display: flex; justify-content: space-between; gap: 10px; font-size: .84rem; color: var(--ink-soft); margin-bottom: 5px; }
-        .sc-top strong { color: var(--maroon); white-space: nowrap; }
-        .sc-bar { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
-        .sc-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--banner-1), var(--gold)); }
-        .sc-empty { text-align: center; padding: 6px 0 2px; }
-        .sc-empty a { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--maroon); text-decoration: none; }
-        .sc-empty a:hover { text-decoration: underline; }
-
-        /* Quick links (logged in) */
-        .pd-links { display: none; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px 4px; }
-        .pd-links a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 12px; text-decoration: none; font-size: .84rem; font-weight: 700; color: var(--maroon); background: var(--maroon-soft); transition: transform .2s, background .2s; }
-        .pd-links a:hover { transform: translateY(-2px); }
-
-        /* Guest welcome panel */
-        .pd-guest { display: none; padding: 16px 18px 6px; }
-        .pd-guest h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
-        .pd-guest ul { list-style: none; margin: 0; padding: 0; }
-        .pd-guest li { position: relative; padding: 4px 0 4px 26px; font-size: .86rem; color: var(--ink-soft); }
-        .pd-guest li::before { content: "\2713"; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: bold; color: #fff; background: var(--maroon); }
-
-        .dropdown-footer { padding: 12px 14px 14px; }
-        .btn-action { width: 100%; border: 1.5px solid transparent; padding: 11px 12px; font-size: .92rem; font-weight: bold; cursor: pointer; border-radius: 999px; text-align: center; font-family: inherit; transition: background .2s, color .2s, border-color .2s, transform .2s; }
-        .btn-login-style { background: var(--btn); color: #fff; box-shadow: 0 8px 18px rgba(var(--maroon-rgb), .25); }
-        .btn-login-style:hover { background: var(--btn-hover); transform: translateY(-1px); }
-        .btn-logout-style { background: transparent; color: var(--ink-soft); border-color: var(--field-line); }
-        .btn-logout-style:hover { background: var(--maroon-soft); color: var(--maroon); border-color: var(--maroon); }
-
-        /* ============ THEME PICKER ============ */
-        .theme-picker { position: relative; }
-        .theme-btn { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--field-line); color: var(--maroon); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
-        .theme-btn:hover { border-color: var(--maroon); box-shadow: 0 0 0 4px rgba(var(--maroon-rgb), .08); }
-        .theme-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-        .theme-menu { display: none; position: absolute; top: 54px; right: 0; width: 200px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 36px rgba(0, 0, 0, .16); z-index: 10000; }
-        .theme-menu.open { display: block; animation: dropIn .18s ease-out; }
-        .theme-menu-title { font-size: .72rem; font-weight: bold; color: var(--maroon); padding: 6px 10px 8px; letter-spacing: .5px; text-transform: uppercase; }
-        .theme-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: none; background: transparent; border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; transition: background .2s; }
-        .theme-option:hover { background: var(--maroon-soft); }
-        .theme-option[aria-checked="true"] { background: var(--maroon-soft); color: var(--maroon); }
-        .theme-option .swatch { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--field-line); }
-        .theme-option .check { margin-left: auto; font-size: .85rem; opacity: 0; }
-        .theme-option[aria-checked="true"] .check { opacity: 1; }
-
-        /* ============ TOAST ============ */
-        .toast-notification { position: fixed; top: 25px; right: -400px; background: var(--paper); color: var(--ink); padding: 14px 22px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); border-left: 5px solid var(--maroon); font-family: var(--sans); font-size: .9rem; font-weight: bold; z-index: 100001; transition: right .4s cubic-bezier(.175, .885, .32, 1.275); }
-        .toast-notification.toast-show { right: 25px; }
-
-        /* ============ AUTH MODAL ============ */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(48, 28, 26, .55); backdrop-filter: blur(3px); display: none; justify-content: center; align-items: center; z-index: 99999; padding: 16px; }
-        .modal-card { background: var(--paper); padding: 0 36px 32px; width: 420px; max-width: 100%; max-height: 94vh; overflow-y: auto; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); position: relative; color: var(--ink); font-family: var(--sans); border-top: 5px solid var(--maroon); }
+        /* ===== LOG IN / SIGN UP MODAL ===== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(48, 28, 26, .6); backdrop-filter: blur(3px); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
+        .modal-card { background: var(--paper); padding: 0 36px 32px; width: 420px; max-width: 100%; max-height: 94vh; overflow-y: auto; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.3); position: relative; color: var(--ink); font-family: var(--sans); border-top: 5px solid var(--maroon); animation: pop .25s ease-out; }
+        @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
         .modal-brand { text-align: center; padding: 26px 0 6px; }
         .modal-brand .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: bold; color: var(--maroon); }
         .modal-brand .brand-tag { font-size: .72rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
-        .modal-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; }
+        .modal-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
         .modal-close-btn:hover { background: var(--maroon-soft); color: var(--maroon); }
-        .modal-card h2 { font-size: 1.45rem; margin: 18px 0 6px; color: var(--ink); text-align: center; font-family: var(--serif); }
+        .modal-card h2 { font-family: var(--serif); font-size: 1.45rem; margin: 18px 0 6px; color: var(--ink); text-align: center; }
         .modal-subtitle { font-size: .88rem; color: var(--muted); margin: 0 0 22px; text-align: center; line-height: 1.5; }
-        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; position: relative; }
+        .modal-input-group { margin-bottom: 16px; display: flex; flex-direction: column; text-align: left; }
         .modal-input-group label { font-size: .82rem; font-weight: bold; margin-bottom: 6px; color: var(--ink); }
-        .modal-input-group input { padding: 12px 14px; border: 1px solid var(--field-line); border-radius: 10px; font-size: .95rem; outline: none; background: var(--field-bg); width: 100%; color: var(--ink); font-family: inherit; transition: border-color .2s, box-shadow .2s; }
-        .modal-input-group input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); }
+        .modal-input-group input { padding: 12px 14px; border: 1px solid #d9c9ad; border-radius: 12px; font-size: .95rem; outline: none; background: #fff; width: 100%; font-family: inherit; transition: border-color .2s, box-shadow .2s; }
+        .modal-input-group input::placeholder { color: #b3a7a3; }
+        .modal-input-group input:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(128, 26, 36, .15); }
         .password-wrap { position: relative; }
         .password-wrap input { padding-right: 64px; }
-        .password-toggle-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: .82rem; color: var(--maroon); font-weight: bold; padding: 6px 8px; font-family: inherit; }
-        .forgot-password-link { font-size: .82rem; color: var(--maroon); text-decoration: none; align-self: flex-end; margin-top: 8px; font-weight: bold; }
-        .modal-btn-submit { width: 100%; padding: 13px; background: var(--btn); color: #fff; border: none; border-radius: 25px; font-size: .98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit; transition: background .2s; }
-        .modal-btn-submit:hover { background: var(--btn-hover); }
+        .password-toggle-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: .82rem; color: var(--maroon); font-weight: bold; padding: 6px 8px; border-radius: 6px; font-family: inherit; }
+        .password-toggle-btn:hover { background: var(--maroon-soft); }
+        .modal-btn-submit { width: 100%; padding: 13px; background: var(--maroon); color: #fff; border: none; border-radius: 999px; font-size: .98rem; font-weight: bold; cursor: pointer; margin-top: 6px; font-family: inherit; transition: background .2s, box-shadow .2s; }
+        .modal-btn-submit:hover { background: var(--maroon-dark); box-shadow: 0 6px 16px rgba(128, 26, 36, .25); }
+        .modal-btn-submit:disabled { opacity: .7; cursor: wait; }
         .modal-switch-text { text-align: center; margin: 22px 0 0; font-size: .88rem; color: var(--muted); }
         .modal-switch-text a { color: var(--maroon); text-decoration: none; font-weight: bold; }
         .modal-switch-text a:hover { text-decoration: underline; }
 
-        /* ============ LOKALZINE PLUS, SUPPORT AND CHECKOUT ============ */
-        [hidden] { display: none !important; }
-        #plus, #support { scroll-margin-top: 90px; }
-        .status-card { display: flex; align-items: center; gap: 16px; max-width: 640px; margin: 0 auto 30px; padding: 16px 20px; text-align: left; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: 16px; box-shadow: var(--shadow); }
-        .status-card .mark { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; font-family: var(--serif); font-weight: bold; font-size: 1.3rem; }
-        .status-card b { display: block; font-family: var(--serif); font-size: 1.05rem; }
-        .status-card span { font-size: .88rem; color: var(--muted); }
-        .billing { display: flex; justify-content: center; margin-bottom: 28px; }
-        .billing-toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; }
-        .billing-toggle::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--btn); transition: transform .3s ease; }
-        .billing-toggle.is-yearly::before { transform: translateX(100%); }
-        .billing-toggle button { position: relative; z-index: 1; border: none; background: transparent; padding: 9px 26px; font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink-soft); cursor: pointer; border-radius: 999px; transition: color .3s; }
-        .billing-toggle button[aria-checked="true"] { color: #fff; }
-        .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 880px; margin: 0 auto; }
-        .plan { display: flex; flex-direction: column; padding: 32px 30px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; }
-        .plan.featured { border-color: var(--maroon); border-top-width: 5px; box-shadow: var(--shadow); }
-        .plan h3 { margin: 0; font-family: var(--serif); font-size: 1.35rem; color: var(--maroon); }
-        .plan .tagline { margin: 4px 0 18px; font-size: .92rem; color: var(--muted); }
-        .price { display: flex; align-items: baseline; gap: 6px; }
-        .price b { font-family: var(--serif); font-size: 3.1rem; line-height: 1; color: var(--ink); }
-        .price span { color: var(--muted); font-size: .95rem; }
-        .price-note { min-height: 1.5em; margin: 6px 0 22px; font-size: .85rem; color: var(--muted); }
-        .plan ul { list-style: none; margin: 0 0 26px; padding: 0; flex: 1; }
-        .plan li { position: relative; padding: 6px 0 6px 30px; font-size: .94rem; color: var(--ink-soft); }
-        .plan li::before { content: "\2713"; position: absolute; left: 0; top: 7px; width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: bold; color: #fff; background: var(--maroon); }
-        .plan .btn { width: 100%; justify-content: center; font-family: inherit; }
-        .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-        .benefit { padding: 24px 24px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
-        .benefit h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.12rem; color: var(--maroon); }
-        .benefit p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
-        .member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-        .panel { padding: 26px 26px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; min-width: 0; }
-        .panel h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.25rem; color: var(--maroon); }
-        .panel .sub { margin: 0 0 18px; font-size: .9rem; color: var(--muted); }
-        .panel.wide { grid-column: 1 / -1; }
-        .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
-        .tile { padding: 12px 10px; text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
-        .tile b { display: block; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; color: var(--maroon); overflow-wrap: anywhere; }
-        .tile span { font-size: .72rem; color: var(--muted); }
-        .game-row { margin-bottom: 12px; }
-        .game-row .top { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; color: var(--ink-soft); margin-bottom: 5px; }
-        .game-row .top strong { color: var(--maroon); }
-        .game-row .bar { height: 7px; border-radius: 7px; background: var(--line); overflow: hidden; }
-        .game-row .bar i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--banner-1), var(--gold)); }
-        .chart-title { margin: 20px 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-        .chart { display: flex; align-items: stretch; gap: 8px; height: 130px; padding-top: 6px; }
-        .chart-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
-        .chart-plot { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
-        .chart-stack { width: 100%; max-width: 36px; min-height: 3px; display: flex; flex-direction: column-reverse; border-radius: 8px 8px 0 0; overflow: hidden; background: var(--line); }
-        .chart-stack .seg-a { background: var(--maroon); }
-        .chart-val { font-size: .66rem; font-weight: 700; color: var(--muted); height: 16px; line-height: 16px; }
-        .chart-label { margin-top: 6px; font-size: .72rem; color: var(--muted); }
-        .guide { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-        .guide:last-child { border-bottom: none; padding-bottom: 0; }
-        .guide b { display: block; font-family: var(--serif); font-size: 1rem; }
-        .guide span { font-size: .84rem; color: var(--muted); }
-        .guide .btn { padding: 9px 18px; font-size: .86rem; flex: 0 0 auto; font-family: inherit; }
-        .support-card { max-width: 660px; margin: 0 auto; padding: 36px 36px 32px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); }
-        .support-card h2 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); }
-        .support-card .lead { margin: 0 auto 24px; max-width: 480px; color: var(--ink-soft); }
-        .amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-        .amount-chip { padding: 16px 8px; border: 1.5px solid var(--field-line); border-radius: 16px; background: var(--field-bg); color: var(--ink); font-family: var(--serif); font-size: 1.35rem; font-weight: bold; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
-        .amount-chip:hover { border-color: var(--maroon); }
-        .amount-chip[aria-checked="true"] { background: var(--btn); border-color: var(--btn); color: #fff; }
-        .custom-amount { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 16px; border: 1.5px solid var(--field-line); border-radius: 16px; background: var(--field-bg); transition: border-color .2s, box-shadow .2s; }
-        .custom-amount:focus-within { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(var(--maroon-rgb), .12); }
-        .custom-amount span { font-family: var(--serif); font-size: 1.2rem; font-weight: bold; color: var(--muted); }
-        .custom-amount input { flex: 1; min-width: 0; padding: 14px 0; border: none; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; }
-        .support-card .hint { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
-        .thanks .heart { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: var(--maroon-soft); }
-        .summary { margin: 0 0 20px; padding: 6px 18px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
-        .summary-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
-        .summary-row:last-child { border-bottom: none; }
-        .summary-row span { color: var(--muted); }
-        .summary-row b { text-align: right; overflow-wrap: anywhere; }
-        .summary-row.total b { font-family: var(--serif); font-size: 1.25rem; color: var(--maroon); }
-        .modal-btn-submit:disabled { opacity: .55; cursor: not-allowed; }
-        .modal-btn-quiet { width: 100%; padding: 11px; background: transparent; color: var(--ink-soft); border: none; border-radius: 25px; font-size: .9rem; font-weight: 600; cursor: pointer; margin-top: 4px; font-family: inherit; }
-        .modal-btn-quiet:hover { color: var(--maroon); }
-        .modal-footnote { margin: 18px 0 0; text-align: center; font-size: .74rem; color: var(--muted); }
-        @media (max-width: 1000px) {
-            .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .member-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 700px) {
-            .plans, .benefits { grid-template-columns: 1fr; }
-            .support-card { padding: 28px 20px 26px; }
-            .tiles { grid-template-columns: 1fr; }
-            .guide { flex-direction: column; align-items: flex-start; }
-        }
+        /* ===== TOAST ===== */
+        .toast-notification { position: fixed; top: 25px; right: -420px; background: var(--paper); color: var(--ink); padding: 14px 22px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.2); border-left: 5px solid var(--maroon); font-family: var(--sans); font-size: .92rem; font-weight: bold; z-index: 10000; transition: right .4s cubic-bezier(.175, .885, .32, 1.275); }
+        .toast-notification.toast-show { right: 25px; }
 
-        /* ============ RESPONSIVE ============ */
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 1000px) {
-            header { flex-wrap: wrap; }
+            header { display: flex; flex-wrap: wrap; }
+            header::after { display: none; }
             nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
             nav::-webkit-scrollbar { display: none; }
             nav a { white-space: nowrap; }
-            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-            .perks { grid-template-columns: repeat(2, 1fr); }
-            .perk:nth-child(2) { border-right: none; }
-            .perk:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-            .steps { grid-template-columns: 1fr; }
+            .hero-inner { grid-template-columns: 1fr; padding: 48px 0 44px; }
+            .stats { justify-self: start; }
+            .main-content { grid-template-columns: minmax(0, 1fr); }
+            .leaderboard-section { position: static; }
         }
-        @media (max-width: 600px) {
-            .search-bar input, .search-bar input:focus { width: 160px; }
-            .hero { padding: 44px 0 90px; }
-            .perks { grid-template-columns: 1fr; }
-            .perk { border-right: none; border-bottom: 1px solid var(--line); }
-            .perk:last-child { border-bottom: none; }
+        @media (max-width: 640px) {
+            .quiz-card { grid-template-columns: 1fr; }
+            .quiz-art { flex-direction: row; justify-content: flex-start; gap: 16px; padding: 18px 20px; text-align: left; }
+            .quiz-emoji { width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; }
+            .quiz-art .level-wrap { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+            .quiz-body { padding: 20px; }
+            .steps { grid-template-columns: 1fr; }
+            .stat { padding: 14px 16px; }
             .modal-card { padding: 0 22px 26px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .blob { animation: none; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .profile-dropdown.show-menu { animation: none; }
-            .toast-notification, .btn, .step, .hero h1 em, .pd-links a, .btn-action { transition: none; }
+            .quiz-card, .quiz-emoji, .play, .btn-gold, .toast-notification { transition: none; }
+            .modal-card { animation: none; }
         }
     </style>
 </head>
 <body>
-    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite"></div>
 
     <header>
         <div class="logo">
-            <h2>LokalZine</h2>
-            <p>Read. Reflect. Appreciate.</p>
+            <a href="index.html">
+                <h2>LokalZine</h2>
+                <p>Read. Reflect. Appreciate.</p>
+            </a>
         </div>
         <nav aria-label="Main">
-            <a href="./" class="active">Home</a>
+            <a href="index.html">Home</a>
             <a href="stories.html">Stories</a>
             <a href="poems.html">Poems</a>
             <a href="essays.html">Essays</a>
-            <a href="quizzes.html">Quizzes</a>
+            <a href="quizzes.html" class="active" aria-current="page">Quizzes</a>
             <a href="activities.html">Activities</a>
         </nav>
+        <!-- Search bar and icon stay hidden here to keep the nav aligned -->
         <div class="header-right">
-            <div class="search-bar search-bar-container">
-                <input type="text" id="searchInput" placeholder="Search stories, poems..." oninput="liveSearch()" autocomplete="off" aria-label="Search">
-                <div class="search-results-dropdown" id="searchResults"></div>
-            </div>
-            <div class="theme-picker">
-                <button type="button" class="theme-btn" id="themeBtn" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" title="Theme">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
-                </button>
-                <div class="theme-menu" id="themeMenu" role="radiogroup" aria-label="Theme">
-                    <div class="theme-menu-title">Theme</div>
-                    <button type="button" class="theme-option" role="radio" data-theme="maroon" aria-checked="true"><span class="swatch" style="background: linear-gradient(135deg, #801a24 50%, #f7f1e3 50%);"></span>Classic<span class="check">&#10003;</span></button>
-                    <button type="button" class="theme-option" role="radio" data-theme="night" aria-checked="false"><span class="swatch" style="background: linear-gradient(135deg, #171011 50%, #e0707b 50%);"></span>Night<span class="check">&#10003;</span></button>
-                    <button type="button" class="theme-option" role="radio" data-theme="forest" aria-checked="false"><span class="swatch" style="background: linear-gradient(135deg, #2f6b3f 50%, #eef3ea 50%);"></span>Forest<span class="check">&#10003;</span></button>
-                    <button type="button" class="theme-option" role="radio" data-theme="ocean" aria-checked="false"><span class="swatch" style="background: linear-gradient(135deg, #1f5f8b 50%, #eaf2f7 50%);"></span>Ocean<span class="check">&#10003;</span></button>
-                </div>
-            </div>
-
-            <!-- ============ ACCOUNT MENU ============ -->
-            <div class="profile-icon" onclick="toggleProfileMenu(event)" title="Account">
-                <span id="profileIconText">👤</span>
-                <div class="status-dot" id="statusDot"></div>
-                <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
-
-                    <!-- Banner: avatar, name, email, status -->
-                    <div class="pd-cover">
-                        <div class="pd-user">
-                            <div class="pd-avatar" id="dropdownAvatar">👤</div>
-                            <div class="pd-who">
-                                <div class="pd-name" id="userEmailDisplay">Guest User</div>
-                                <div class="pd-sub" id="userEmailSub">Log in to save your progress</div>
-                                <span class="pd-status" id="pdStatus"><i></i><em style="font-style:normal" id="pdStatusText">Guest</em></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Today's numbers (logged in only) -->
-                    <div class="pd-stats" id="pdStats">
-                        <div class="pd-stat"><b id="pdRank">&mdash;</b><span>Rank today</span></div>
-                        <div class="pd-stat"><b id="pdPoints">0</b><span>Points today</span></div>
-                        <div class="pd-stat"><b id="pdGames">0</b><span>Quizzes today</span></div>
-                    </div>
-
-                    <!-- Welcome panel (guests only) -->
-                    <div class="pd-guest" id="guestPanel">
-                        <h4>Join LokalZine, it's free</h4>
-                        <ul>
-                            <li>Save your best quiz scores</li>
-                            <li>Compete on the daily leaderboard</li>
-                            <li>Pick up where you left off</li>
-                        </ul>
-                    </div>
-
-                    <div class="dropdown-section" id="activitySection">
-                        <div class="dropdown-section-title">Recent Activity</div>
-                        <div class="activity-text" id="recentActivityBox">No activities recorded yet.</div>
-                    </div>
-                    <div class="dropdown-section" id="scoresSection" style="display: none;">
-                        <div class="dropdown-section-title">Today's Scores</div>
-                        <div class="activity-text" id="myScoresBox">Play a quiz to set your first score.</div>
-                    </div>
-
-                    <!-- Quick links (logged in only) -->
-                    <div class="pd-links" id="pdLinks">
-                        <a href="quizzes.html#leaderboard">🏅 Leaderboard</a>
-                        <a href="quizzes.html">🎮 Play a Quiz</a>
-                    </div>
-
-                    <div class="dropdown-footer">
-                        <button class="btn-action btn-login-style" id="loginActionBtn" onclick="buksanAuthModal(event)">Log In / Sign Up</button>
-                        <button class="btn-action btn-logout-style" id="logoutActionBtn" onclick="pindotLogOut(event)" style="display: none;">Log Out</button>
-                    </div>
-                </div>
-            </div>
+            <div class="search-bar"><input type="text" placeholder="Search..."></div>
+            <div class="profile-icon">👤</div>
         </div>
     </header>
 
-    <!-- ============ SPONSOR STRIP (set the partner in monetization.js) ============ -->
-    <div id="sponsorStrip" hidden></div>
-
     <!-- ============ HERO ============ -->
     <section class="hero">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="weave" aria-hidden="true"></div>
         <div class="container hero-inner">
-            <div class="hero-text">
-                <span class="eyebrow">Filipino Literature, Made Lokal</span>
-                <h1>Discover the beauty of Filipino <em id="rotWord">stories</em></h1>
-                <p class="hero-lead">Explore stories, poems, and essays that reflect our culture, identity, and values. Learn, think, and be inspired — all in one place.</p>
-                <div class="hero-cta">
-                    <a href="stories.html" id="randomStory" class="btn btn-primary">&#127922; Read a Random Story</a>
-                    <a href="about.html" class="btn btn-ghost">Our Mission</a>
-                    <a href="#plus" class="btn btn-ghost">Explore Plus</a>
+            <div>
+                <div class="eyebrow">Laro &amp; Karunungan</div>
+                <h1>Test what you <em>know</em>.</h1>
+                <p class="lead">Play short, friendly games built from the stories, poems and legends you have been reading. Climb the leaderboard and master Filipino literature one round at a time.</p>
+                <div class="hero-actions">
+                    <a href="#quizzes" class="btn-gold">Choose a quiz &darr;</a>
+                    <span class="my-rank" id="myRank" hidden></span>
                 </div>
             </div>
-
-            <div class="hero-visual">
-                <img src="images/hero.png" alt="Filipino Literature Illustration" class="responsive-hero-img">
+            <div class="stats" aria-label="Quiz facts">
+                <div class="stat"><b>3</b><span>Quizzes</span></div>
+                <div class="stat"><b>3</b><span>Levels</span></div>
+                <div class="stat"><b>Free</b><span>To play</span></div>
             </div>
         </div>
     </section>
 
-    <!-- ============ WHY LOKALZINE (info only, not links) ============ -->
-    <div class="container">
-        <section class="perks reveal" aria-label="What LokalZine offers">
-            <div class="perk">
-                <div class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.2 5.3 8 4.8 4 5v13c4-.2 6.2.3 8 1.5 1.8-1.2 4-1.7 8-1.5V5c-4-.2-6.2.3-8 1.5z"/><path d="M12 6.5v13"/></svg></div>
-                <div><h3>Authentic Works</h3><p>Epics, legends, fables, and poems from across the Philippines</p></div>
-            </div>
-            <div class="perk">
-                <div class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/></svg></div>
-                <div><h3>Learn by Testing</h3><p>Quizzes and activities after every reading</p></div>
-            </div>
-            <div class="perk">
-                <div class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
-                <div><h3>Track Your Scores</h3><p>Log in to save your best results and recent activity</p></div>
-            </div>
-            <div class="perk">
-                <div class="perk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-                <div><h3>Free and Open</h3><p>No cost, read at your own pace, on any device</p></div>
-            </div>
-        </section>
-    </div>
+    <main class="container main-content">
 
-    <main class="container">
-        <!-- ============ HOW IT WORKS ============ -->
-        <section class="section reveal">
-            <div class="section-head">
-                <div class="kicker">How It Works</div>
-                <h2>From reading to understanding</h2>
-                <p>Three simple steps to get more out of every piece you read.</p>
-            </div>
-            <div class="steps">
-                <div class="step"><span class="num">1</span><h3>Read</h3><p>Pick a story, poem, or essay and read it at your own pace.</p></div>
-                <div class="step"><span class="num">2</span><h3>Reflect</h3><p>Think about the themes, the characters, and what the story says about our culture.</p></div>
-                <div class="step"><span class="num">3</span><h3>Practice</h3><p>Take a quiz or try an interactive activity, and save your best scores when you log in.</p></div>
-            </div>
-        </section>
-
-        <!-- ============ LOKALZINE PLUS ============ -->
-        <section class="section reveal" id="plus">
-            <div class="section-head">
-                <div class="kicker">LokalZine Plus</div>
-                <h2>Read for free, or go further with Plus</h2>
-                <p>Study tools for serious readers. Every subscription helps keep Filipino literature open to everyone.</p>
+        <!-- ============ QUIZZES ============ -->
+        <div id="quizSelectionView">
+            <div class="section-head" id="quizzes">
+                <div class="kicker">Pick your challenge</div>
+                <h2>Interactive Quizzes</h2>
+                <p>Start easy, then work your way up. Test your knowledge, dig into deeper meanings, and master classical Filipino literature.</p>
             </div>
 
-            <div class="status-card" id="statusCard" hidden>
-                <div class="mark" aria-hidden="true">+</div>
-                <div><b>You are a Plus member</b><span id="statusText"></span></div>
-            </div>
-
-            <div class="billing">
-                <div class="billing-toggle" id="billingToggle" role="radiogroup" aria-label="Billing period">
-                    <button type="button" role="radio" data-billing="monthly" aria-checked="true">Monthly</button>
-                    <button type="button" role="radio" data-billing="yearly" aria-checked="false">Yearly</button>
-                </div>
-            </div>
-
-            <div class="plans">
-                <article class="plan">
-                    <h3>Free</h3>
-                    <p class="tagline">Everything you need to start reading.</p>
-                    <div class="price"><b>&#8369;0</b><span>forever</span></div>
-                    <p class="price-note">No account needed to read.</p>
-                    <ul>
-                        <li>All stories, poems and essays</li>
-                        <li>Every quiz and interactive activity</li>
-                        <li>Daily leaderboard and saved scores</li>
-                        <li>Light sponsor placements</li>
-                    </ul>
-                    <a href="stories.html" class="btn btn-ghost">Start reading</a>
-                </article>
-
-                <article class="plan featured">
-                    <h3>Plus</h3>
-                    <p class="tagline">Tools for deeper study, and a way to give back.</p>
-                    <div class="price"><b id="plusPrice">&#8369;49</b><span id="plusUnit">/ month</span></div>
-                    <p class="price-note" id="plusNote">Billed monthly.</p>
-                    <ul>
-                        <li>Everything in Free</li>
-                        <li>Downloadable PDF study guides</li>
-                        <li>Detailed progress reports</li>
-                        <li>Ad-free reading</li>
-                        <li>Early access to new content</li>
-                        <li>Supporter badge on your profile</li>
-                    </ul>
-                    <button type="button" class="btn btn-primary" id="getPlusBtn">Get Plus</button>
-                </article>
-            </div>
-
-            <div class="benefits">
-                <div class="benefit"><h3>PDF study guides</h3><p>Printable guides with summaries, themes and review questions for each category.</p></div>
-                <div class="benefit"><h3>Detailed progress reports</h3><p>See how many quizzes you have completed, which games you play most, and your activity this week.</p></div>
-                <div class="benefit"><h3>Ad-free reading</h3><p>Sponsor placements are hidden while you are signed in as a Plus member.</p></div>
-                <div class="benefit"><h3>Early access</h3><p>New stories, poems and quizzes are shared with Plus members before the public release.</p></div>
-                <div class="benefit"><h3>Supporter badge</h3><p>A small badge on your profile, in thanks for helping keep LokalZine free.</p></div>
-                <div class="benefit"><h3>Straightforward terms</h3><p>Choose monthly or yearly. The yearly plan saves you more than a month of fees.</p></div>
-            </div>
-        </section>
-
-        <!-- ============ MEMBER AREA (Plus members only) ============ -->
-        <section class="section" id="memberArea" hidden>
-            <div class="section-head">
-                <div class="kicker">Member area</div>
-                <h2>Your Plus tools</h2>
-                <p>Your progress and study materials, all in one place.</p>
-            </div>
-            <div class="member-grid">
-                <div class="panel">
-                    <h3>Progress report</h3>
-                    <p class="sub">Based on the quizzes you have completed while signed in.</p>
-                    <div id="progressBody"><p class="sub">Loading your report...</p></div>
-                </div>
-                <div class="panel">
-                    <h3>Study guides</h3>
-                    <p class="sub">Download a PDF to read offline or print.</p>
-                    <div class="guide"><div><b>Stories Study Guide</b><span>Fables, legends and epics</span></div><button type="button" class="btn btn-ghost" data-guide="stories" data-title="The Stories study guide">Download PDF</button></div>
-                    <div class="guide"><div><b>Poems Study Guide</b><span>Themes, imagery and context</span></div><button type="button" class="btn btn-ghost" data-guide="poems" data-title="The Poems study guide">Download PDF</button></div>
-                    <div class="guide"><div><b>Essays Study Guide</b><span>Arguments and key ideas</span></div><button type="button" class="btn btn-ghost" data-guide="essays" data-title="The Essays study guide">Download PDF</button></div>
-                </div>
-                <div class="panel wide">
-                    <h3>Early access</h3>
-                    <p class="sub" style="margin:0;">New stories, poems and quizzes will appear here before they are released to everyone. Nothing new is scheduled right now, and we will announce upcoming additions on this page.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ SUPPORT LOKALZINE ============ -->
-        <section class="section reveal" id="support">
-            <div class="support-card">
-                <div id="supportForm">
-                    <h2>Support LokalZine</h2>
-                    <p class="lead">LokalZine is free to read. A contribution of any size helps us add new works and keep the site open to every student. Contributors receive a Supporter badge.</p>
-                    <div class="amounts" id="amountChips" role="radiogroup" aria-label="Contribution amount">
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="20">&#8369;20</button>
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="50">&#8369;50</button>
-                        <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="100">&#8369;100</button>
+            <div class="quiz-list">
+                <!-- Level 1: Easy -->
+                <article class="quiz-card reading-card easy">
+                    <div class="quiz-art">
+                        <div class="weave" aria-hidden="true"></div>
+                        <span class="level-no">Level 1</span>
+                        <div class="quiz-emoji" aria-hidden="true">🏆</div>
+                        <span class="badge">Easy</span>
                     </div>
-                    <label class="custom-amount" for="customAmount">
-                        <span>&#8369;</span>
-                        <input type="number" id="customAmount" min="10" max="10000" step="1" inputmode="numeric" placeholder="Enter another amount">
-                    </label>
-                    <button type="button" class="btn btn-primary" id="contributeBtn" style="width:100%; justify-content:center; font-family:inherit;">Contribute</button>
-                    <p class="hint">Whole amounts from &#8369;10 to &#8369;10,000.</p>
-                </div>
+                    <div class="quiz-body">
+                        <h3>Alamat at Pabula Trivia</h3>
+                        <p>Challenge your comprehension and memory on lessons from "Ang Pagong at ang Matsing" and popular folklore icons.</p>
+                        <div class="chips"><span class="chip">Fables</span><span class="chip">Folklore</span></div>
+                        <div class="quiz-foot">
+                            <div class="difficulty">Difficulty <span class="pips" aria-label="1 of 3"><i class="on"></i><i></i><i></i></span></div>
+                            <a href="#" class="play" onclick="buksanPopUp('trivia.html'); return false;">Start Quiz <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </div>
+                </article>
 
-                <div class="thanks" id="supportThanks" hidden>
-                    <div class="heart" aria-hidden="true">&#10084;&#65039;</div>
-                    <h2 id="thanksTitle">Thank you</h2>
-                    <p class="lead" id="thanksText"></p>
-                    <button type="button" class="btn btn-ghost" id="againBtn" style="font-family:inherit;">Contribute again</button>
+                <!-- Level 2: Medium -->
+                <article class="quiz-card reading-card medium">
+                    <div class="quiz-art">
+                        <div class="weave" aria-hidden="true"></div>
+                        <span class="level-no">Level 2</span>
+                        <div class="quiz-emoji" aria-hidden="true">✍️</div>
+                        <span class="badge">Medium</span>
+                    </div>
+                    <div class="quiz-body">
+                        <h3>Wika Word Scramble</h3>
+                        <p>Can you fill in the missing rhyming words or un-jumble letters from timeless compositions?</p>
+                        <div class="chips"><span class="chip">Vocabulary</span><span class="chip">Poetry</span></div>
+                        <div class="quiz-foot">
+                            <div class="difficulty">Difficulty <span class="pips" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i></i></span></div>
+                            <a href="#" class="play" onclick="buksanPopUp('scramble.html'); return false;">Start Quiz <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Level 3: Hard -->
+                <article class="quiz-card reading-card hard">
+                    <div class="quiz-art">
+                        <div class="weave" aria-hidden="true"></div>
+                        <span class="level-no">Level 3</span>
+                        <div class="quiz-emoji" aria-hidden="true">🗺️</div>
+                        <span class="badge">Hard</span>
+                    </div>
+                    <div class="quiz-body">
+                        <h3>Mitolohiya Matching Game</h3>
+                        <p>Connect legendary Philippine deities, epic regional heroes, and magical guardians to their historical domains.</p>
+                        <div class="chips"><span class="chip">Myths</span><span class="chip">Heroes</span></div>
+                        <div class="quiz-foot">
+                            <div class="difficulty">Difficulty <span class="pips" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+                            <a href="#" class="play" onclick="buksanPopUp('mitolohiya-game.html'); return false;">Start Quiz <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- LokalZine Plus: one click subscribe, no payment step -->
+            <div class="plus-card" id="plusCard">
+                <div>
+                    <h3>LokalZine Plus</h3>
+                    <p id="plusCardText">PDF study guides, progress reports and ad-free reading. Subscribe with one click.</p>
+                </div>
+                <div class="plus-actions" id="plusActions">
+                    <button type="button" class="play" data-plan="monthly" id="subMonthly">Subscribe &#8369;49 / month</button>
+                    <button type="button" class="play alt" data-plan="yearly" id="subYearly">Yearly &#8369;499</button>
+                </div>
+            </div>
+
+            <div class="steps" aria-label="How it works">
+                <div class="step"><div class="n">1</div><b>Pick a quiz</b><span>Choose the level that feels right.</span></div>
+                <div class="step"><div class="n">2</div><b>Log in to save</b><span>Your scores stay with your account.</span></div>
+                <div class="step"><div class="n">3</div><b>Climb the board</b><span>The board resets every day. Be today's champion!</span></div>
+            </div>
+        </div>
+
+        <!-- ============ LEADERBOARD ============ -->
+        <section class="leaderboard-section" id="leaderboard">
+            <div class="leaderboard-card">
+                <div class="lb-head">
+                    <div class="weave" aria-hidden="true"></div>
+                    <h2>🏅 Leaderboard</h2>
+                    <p>Today's best score in each quiz counts.</p>
+                </div>
+                <div class="lb-body">
+                    <div class="lb-switch" id="lbSwitch" role="tablist" aria-label="Today or history">
+                        <button type="button" role="tab" class="active" id="swToday" aria-selected="true">Today</button>
+                        <button type="button" role="tab" id="swHistory" aria-selected="false">📜 History</button>
+                    </div>
+
+                    <div class="lb-slider" id="lbSlider">
+                        <div class="lb-track" id="lbTrack">
+                            <!-- Slide 1: today's board -->
+                            <div class="lb-panel" id="panelToday">
+                                <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Leaderboard category"></div>
+                                <div id="lbTop"></div>
+                                <ol class="lb-list" id="lbList"></ol>
+                                <p class="lb-note"><span class="lb-reset" id="resetNote"></span></p>
+                                <p class="lb-note plain">Scores are shared with all LokalZine players.</p>
+                            </div>
+                            <!-- Slide 2: past champions -->
+                            <div class="lb-panel off" id="panelHistory">
+                                <div class="hist-list" id="historyBox">
+                                    <div class="lb-empty">Loading past champions...</div>
+                                </div>
+                                <p class="lb-note">Top 3 of each day, last 7 days.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-
-        <!-- ============ FACT BANNER ============ -->
-        <section class="fact-banner reveal" aria-live="polite">
-            <div class="kicker">Did You Know?</div>
-            <p id="factText"></p>
-            <button type="button" class="fact-next" id="factNext">Another fact &rarr;</button>
-        </section>
-
     </main>
 
-    <!-- ============ FOOTER ============ -->
     <footer>
         <div class="container">
             <div class="footer-brand">LokalZine</div>
             <p class="footer-tag">Filipino Literature for a Brighter Future</p>
-            <a href="about.html" class="footer-about">About Us</a>
-            <a href="#plus" class="footer-about" style="margin-left: 16px;">LokalZine Plus</a>
             <p class="footer-note">LokalZine is a student project. No real payments are processed.</p>
             <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- ============ CHECKOUT ============ -->
-    <div id="checkoutOverlay" class="modal-overlay">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-            <button class="modal-close-btn" id="checkoutClose" aria-label="Close">&times;</button>
-            <div class="modal-brand">
-                <div class="brand-name">LokalZine Plus</div>
-                <div class="brand-tag">Order summary</div>
-            </div>
-            <h2 id="checkoutTitle">Review your subscription</h2>
-            <p class="modal-subtitle">Please check the details below before you confirm.</p>
-            <div class="summary">
-                <div class="summary-row"><span>Plan</span><b id="sumPlan">LokalZine Plus</b></div>
-                <div class="summary-row"><span>Billing</span><b id="sumBilling">Monthly</b></div>
-                <div class="summary-row"><span>Account</span><b id="sumAccount"></b></div>
-                <div class="summary-row"><span id="sumDateLabel">Access until</span><b id="sumDate"></b></div>
-                <div class="summary-row total"><span>Total</span><b id="sumTotal"></b></div>
-            </div>
-            <button type="button" class="modal-btn-submit" id="confirmBtn">Confirm subscription</button>
-            <button type="button" class="modal-btn-quiet" id="cancelBtn">Cancel</button>
-            <p class="modal-footnote">LokalZine is a student project. No real payments are processed.</p>
-        </div>
-    </div>
+    <!-- Notification banner -->
+    <div id="toastNotification" class="toast-notification" role="status" aria-live="polite"></div>
 
-    <!-- ============ AUTH MODAL ============ -->
+    <!-- LOG IN / SIGN UP POP-UP -->
     <div id="authModalOverlay" class="modal-overlay">
         <div class="modal-card" role="dialog" aria-modal="true">
-            <button class="modal-close-btn" onclick="isaraAuthModal()" aria-label="Close">&times;</button>
+            <button class="modal-close-btn" onclick="isaraPopUp()" aria-label="Close">&times;</button>
+
             <div class="modal-brand">
                 <div class="brand-name">LokalZine</div>
                 <div class="brand-tag">Read. Reflect. Appreciate.</div>
             </div>
 
+            <!-- LOG IN VIEW -->
             <div id="loginView">
-                <h2>Welcome Back</h2>
-                <p class="modal-subtitle">Log in to continue reading and save your progress.</p>
-                <div class="modal-form-element">
+                <h2>Log in to play</h2>
+                <p class="modal-subtitle">Sign in to start the quiz and save your scores and progress.</p>
+                <form action="#" method="POST">
                     <div class="modal-input-group">
-                        <label for="loginEmail">Email Address</label>
-                        <input type="email" id="loginEmail" placeholder="juan@email.com" autocomplete="off" required>
+                        <label for="quizLoginEmail">Email address</label>
+                        <input type="email" id="quizLoginEmail" placeholder="you@email.com" autocomplete="email" required>
                     </div>
                     <div class="modal-input-group">
-                        <label for="loginPassword">Password</label>
+                        <label for="quizLoginPassword">Password</label>
                         <div class="password-wrap">
-                            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="off" required>
-                            <button type="button" class="password-toggle-btn" onclick="togglePassword('loginPassword', this)">Show</button>
+                            <input type="password" id="quizLoginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordField('quizLoginPassword', this)">Show</button>
                         </div>
-                        <a href="javascript:void(0);" class="forgot-password-link" onclick="pindotForgot()">Forgot password?</a>
                     </div>
-                    <button type="button" class="modal-btn-submit" onclick="prosesoLogin()">Log In</button>
-                </div>
-                <p class="modal-switch-text">Don't have an account? <a href="javascript:void(0);" onclick="lipatForm('signupView', 'loginView')">Create one</a></p>
+                    <button type="submit" class="modal-btn-submit">Log in</button>
+                </form>
+                <p class="modal-switch-text">Don't have an account? <a href="#" onclick="lipatForm('signupView', 'loginView'); return false;">Sign up</a></p>
             </div>
 
+            <!-- SIGN UP VIEW -->
             <div id="signupView" style="display: none;">
-                <h2>Create an Account</h2>
-                <p class="modal-subtitle">Free and takes only a few seconds. Join to save your scores and progress.</p>
-                <div class="modal-form-element">
+                <h2>Create your account</h2>
+                <p class="modal-subtitle">It's free and takes a few seconds. Save your games and track your progress.</p>
+                <form action="#" method="POST">
                     <div class="modal-input-group">
-                        <label for="signupName">Full Name</label>
-                        <input type="text" id="signupName" placeholder="Juan Dela Cruz" autocomplete="off" required>
+                        <label for="quizSignupName">Full name</label>
+                        <input type="text" id="quizSignupName" placeholder="Juan Dela Cruz" autocomplete="name" required>
                     </div>
                     <div class="modal-input-group">
-                        <label for="signupEmail">Email Address</label>
-                        <input type="email" id="signupEmail" placeholder="juan@email.com" autocomplete="off" required>
+                        <label for="quizSignupEmail">Email address</label>
+                        <input type="email" id="quizSignupEmail" placeholder="you@email.com" autocomplete="email" required>
                     </div>
                     <div class="modal-input-group">
-                        <label for="signupPassword">Password</label>
+                        <label for="quizSignupPassword">Password</label>
                         <div class="password-wrap">
-                            <input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" required>
-                            <button type="button" class="password-toggle-btn" onclick="togglePassword('signupPassword', this)">Show</button>
+                            <input type="password" id="quizSignupPassword" placeholder="Create a password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordField('quizSignupPassword', this)">Show</button>
                         </div>
                     </div>
-                    <button type="button" class="modal-btn-submit" onclick="prosesoRegister()">Create Account</button>
-                </div>
-                <p class="modal-switch-text">Already have an account? <a href="javascript:void(0);" onclick="lipatForm('loginView', 'signupView')">Log in here</a></p>
-            </div>
-
-            <div id="forgotView" style="display: none;">
-                <h2>Recover Your Account</h2>
-                <p class="modal-subtitle">Enter your email and we'll send you a reset link.</p>
-                <div class="modal-form-element">
-                    <div class="modal-input-group">
-                        <label for="forgotEmail">Email Address</label>
-                        <input type="email" id="forgotEmail" placeholder="juan@email.com" autocomplete="off" required>
-                    </div>
-                    <button type="button" class="modal-btn-submit" onclick="prosesoForgot()">Send Link</button>
-                </div>
-                <p class="modal-switch-text">Back to <a href="javascript:void(0);" onclick="lipatForm('loginView', 'forgotView')">Log in</a></p>
+                    <button type="submit" class="modal-btn-submit">Create account</button>
+                </form>
+                <p class="modal-switch-text">Already have an account? <a href="#" onclick="lipatForm('loginView', 'signupView'); return false;">Log in</a></p>
             </div>
         </div>
     </div>
+
+    <script>
+        // Quiz the person clicked before being asked to log in
+        let pendingQuizUrl = null;
+
+        // Floating notification banner
+        function ipakitaToast(message) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+            toast.classList.add('toast-show');
+
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+            }, 3000);
+        }
+
+        function buksanPopUp(quizUrl) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                window.location.href = quizUrl;
+            } else {
+                pendingQuizUrl = quizUrl;
+                lipatForm('loginView', 'signupView');
+                document.getElementById('authModalOverlay').style.display = 'flex';
+                document.getElementById('quizLoginEmail').focus();
+            }
+        }
+
+        function isaraPopUp() {
+            document.getElementById('authModalOverlay').style.display = 'none';
+        }
+
+        function lipatForm(show, hide) {
+            document.getElementById(show).style.display = 'block';
+            document.getElementById(hide).style.display = 'none';
+        }
+
+        function togglePasswordField(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.textContent = showing ? 'Show' : 'Hide';
+        }
+
+        // Backend: registration
+        document.querySelector('#signupView form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.modal-btn-submit');
+            const inputs = e.target.querySelectorAll('input');
+            const name = inputs[0].value;
+            const email = inputs[1].value;
+            const password = inputs[2].value;
+
+            submitBtn.disabled = true;
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    saveName(email, name);
+                    ipakitaToast('✨ Account created! You can now log in.');
+                    setTimeout(() => {
+                        lipatForm('loginView', 'signupView');
+                    }, 1000);
+                } else {
+                    ipakitaToast('❌ Something went wrong: ' + result.message);
+                }
+            } catch (err) {
+                ipakitaToast('⚠️ Could not connect to the server. Please try again.');
+            }
+            submitBtn.disabled = false;
+        });
+
+        // Backend: log in
+        document.querySelector('#loginView form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('.modal-btn-submit');
+            const inputs = e.target.querySelectorAll('input');
+            const email = inputs[0].value;
+            const password = inputs[1].value;
+
+            submitBtn.disabled = true;
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userEmail', email);
+                    if (result.token) localStorage.setItem('authToken', result.token);
+                    saveName(email, result.name || (result.user && result.user.name));
+
+                    ipakitaToast('🎉 Welcome back! Getting your quiz ready...');
+                    isaraPopUp();
+
+                    // Short wait so the banner can be seen, then open the quiz they chose
+                    setTimeout(() => {
+                        if (pendingQuizUrl) {
+                            window.location.href = pendingQuizUrl;
+                        } else {
+                            window.location.reload();
+                        }
+                    }, 1500);
+                } else {
+                    ipakitaToast('❌ ' + (result.message || 'Incorrect email or password.'));
+                }
+            } catch (err) {
+                ipakitaToast('⚠️ Could not connect to the server. Please try again.');
+            }
+            submitBtn.disabled = false;
+        });
+
+        // Esc key or clicking outside the card closes the pop-up
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') isaraPopUp();
+        });
+        document.getElementById('authModalOverlay').addEventListener('mousedown', (e) => {
+            if (e.target.id === 'authModalOverlay') isaraPopUp();
+        });
+    </script>
 
     <script src="script.js"></script>
     <script src="monetization.js"></script>
 
     <script>
-        /* ===== LokalZine Plus, member area, checkout and support ===== */
+        // One-click Plus subscription (no payment step). The server sets the price.
         (function () {
-            // Prices shown here are replaced by the server's prices when the page loads.
-            const PLAN_INFO = {
-                monthly: { price: 49, days: 30, name: 'Monthly', unit: 'month' },
-                yearly: { price: 499, days: 365, name: 'Yearly', unit: 'year' }
-            };
-            const PENDING_KEY = 'lzPendingPlan';
-            let billing = 'monthly';
-            let me = null;
-            let chosenAmount = null;
-
+            const KEYS = ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'];
+            const PRICES = { monthly: 49, yearly: 499 };
             const $ = id => document.getElementById(id);
 
-            function renderPricing() {
-                const p = PLAN_INFO[billing];
-                $('plusPrice').textContent = LZ.peso(p.price);
-                $('plusUnit').textContent = '/ ' + p.unit;
-                const saving = PLAN_INFO.monthly.price * 12 - PLAN_INFO.yearly.price;
-                $('plusNote').textContent = billing === 'yearly' && saving > 0
-                    ? 'Billed yearly. You save ' + LZ.peso(saving) + ' compared with monthly billing.'
-                    : 'Billed monthly.';
-                $('billingToggle').classList.toggle('is-yearly', billing === 'yearly');
-                document.querySelectorAll('#billingToggle button').forEach(b => b.setAttribute('aria-checked', b.dataset.billing === billing ? 'true' : 'false'));
-            }
-            document.querySelectorAll('#billingToggle button').forEach(b => b.addEventListener('click', () => { billing = b.dataset.billing; renderPricing(); }));
-
-            function renderMember() {
-                const active = !!(me && me.plus);
-                $('statusCard').hidden = !active;
-                $('memberArea').hidden = !active;
-                $('getPlusBtn').textContent = active ? 'Extend my Plus access' : 'Get Plus';
-                if (!active) return;
-                const plan = PLAN_INFO[me.plus.plan] ? PLAN_INFO[me.plus.plan].name : 'Plus';
-                $('statusText').textContent = plan + ' plan, active until ' + LZ.date(me.plus.expiresAt) + '.';
-                loadProgress();
+            function labels(member) {
+                $('subMonthly').textContent = (member ? 'Extend ' : 'Subscribe ') + LZ.peso(PRICES.monthly) + ' / month';
+                $('subYearly').textContent = (member ? 'Extend yearly ' : 'Yearly ') + LZ.peso(PRICES.yearly);
             }
 
-            async function loadProgress() {
-                const r = await LZ.api('/api/progress');
-                const box = $('progressBody');
-                box.innerHTML = '';
-                if (!r.ok) { box.appendChild(lzEl('p', 'sub', 'Your report is not available right now. Please try again later.')); return; }
-                const d = r.data;
-
-                const sorted = d.byGame.slice().sort((a, b) => b.count - a.count);
-                const favourite = d.totalPlays > 0 ? sorted[0].game : 'None yet';
-                const activeDays = d.last7.filter(x => x.count > 0).length;
-
-                const tiles = lzEl('div', 'tiles');
-                [[String(d.totalPlays), 'Quizzes completed'], [favourite, 'Most played'], [activeDays + ' of 7', 'Active days this week']].forEach(t => {
-                    const tile = lzEl('div', 'tile');
-                    tile.appendChild(lzEl('b', '', t[0]));
-                    tile.appendChild(lzEl('span', '', t[1]));
-                    tiles.appendChild(tile);
-                });
-                box.appendChild(tiles);
-
-                const max = Math.max(1, ...d.byGame.map(g => g.count));
-                d.byGame.forEach(g => {
-                    const row = lzEl('div', 'game-row');
-                    const top = lzEl('div', 'top');
-                    top.appendChild(lzEl('span', '', g.game));
-                    top.appendChild(lzEl('strong', '', g.count + (g.count === 1 ? ' play' : ' plays')));
-                    const bar = lzEl('div', 'bar');
-                    const fill = document.createElement('i');
-                    fill.style.width = Math.round(g.count / max * 100) + '%';
-                    bar.appendChild(fill);
-                    row.appendChild(top); row.appendChild(bar);
-                    box.appendChild(row);
-                });
-
-                box.appendChild(lzEl('div', 'chart-title', 'Quizzes completed, last 7 days'));
-                const chart = lzEl('div', 'chart');
-                const dayMax = Math.max(1, ...d.last7.map(x => x.count));
-                d.last7.forEach(x => {
-                    const col = lzEl('div', 'chart-col');
-                    col.appendChild(lzEl('div', 'chart-val', x.count ? String(x.count) : ''));
-                    const plot = lzEl('div', 'chart-plot');
-                    const stack = lzEl('div', 'chart-stack');
-                    stack.style.height = x.count ? Math.max(6, Math.round(x.count / dayMax * 88)) + '%' : '3px';
-                    const seg = lzEl('div', 'seg-a'); seg.style.height = '100%';
-                    stack.appendChild(seg); plot.appendChild(stack);
-                    col.appendChild(plot);
-                    col.appendChild(lzEl('div', 'chart-label', new Date(x.day + 'T00:00:00Z').toLocaleDateString('en-PH', { weekday: 'short', timeZone: 'UTC' })));
-                    chart.appendChild(col);
-                });
-                box.appendChild(chart);
+            function showMember(me) {
+                const member = !!(me && me.plus);
+                $('plusCardText').textContent = member
+                    ? 'You are a Plus member until ' + LZ.date(me.plus.expiresAt) + '. You can extend your access below.'
+                    : 'PDF study guides, progress reports and ad-free reading. Subscribe with one click.';
+                labels(member);
             }
 
-            document.querySelectorAll('[data-guide]').forEach(btn => btn.addEventListener('click', async () => {
-                const session = await LZ.requireSession('Please log in to download your study guides.');
-                if (!session) return;
-                btn.disabled = true;
-                const r = await LZ.api('/api/guides/' + btn.dataset.guide, { blob: true });
-                btn.disabled = false;
-                if (r.blob) {
-                    const url = URL.createObjectURL(r.blob);
-                    const a = document.createElement('a');
-                    a.href = url; a.download = 'LokalZine-' + btn.dataset.guide + '-study-guide.pdf';
-                    document.body.appendChild(a); a.click(); a.remove();
-                    setTimeout(() => URL.revokeObjectURL(url), 1500);
-                    ipakitaToast(btn.dataset.title + ' is downloading.', 'success', 'Download started');
-                } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
-                } else {
-                    ipakitaToast((r.data && r.data.message) || 'This guide is not available right now.', 'info', 'Study guide unavailable');
-                }
-            }));
-
-            /* ---------- Checkout ---------- */
-            function openCheckout() {
-                const p = PLAN_INFO[billing];
-                const start = (me && me.plus) ? me.plus.expiresAt : Date.now();
-                $('sumPlan').textContent = 'LokalZine Plus';
-                $('sumBilling').textContent = p.name;
-                $('sumAccount').textContent = me.name ? me.name + ' (' + me.email + ')' : me.email;
-                $('sumDateLabel').textContent = (me && me.plus) ? 'Extends access to' : 'Access until';
-                $('sumDate').textContent = LZ.date(start + p.days * 86400000);
-                $('sumTotal').textContent = LZ.peso(p.price);
-                $('checkoutOverlay').style.display = 'flex';
-                $('confirmBtn').focus();
-            }
-            function closeCheckout() { $('checkoutOverlay').style.display = 'none'; }
-
-            async function startCheckout() {
-                // Remembered so the checkout reopens after the person logs in (the page reloads)
-                try { sessionStorage.setItem(PENDING_KEY, billing); } catch (err) {}
-                const session = await LZ.requireSession('Please log in or create an account to subscribe.');
-                if (!session) return;
-                try { sessionStorage.removeItem(PENDING_KEY); } catch (err) {}
-                me = session;
-                openCheckout();
+            function openLogin() {
+                pendingQuizUrl = null;
+                lipatForm('loginView', 'signupView');
+                $('authModalOverlay').style.display = 'flex';
+                $('quizLoginEmail').focus();
             }
 
-            $('getPlusBtn').addEventListener('click', startCheckout);
-            $('checkoutClose').addEventListener('click', closeCheckout);
-            $('cancelBtn').addEventListener('click', closeCheckout);
-            $('checkoutOverlay').addEventListener('mousedown', e => { if (e.target === $('checkoutOverlay')) closeCheckout(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCheckout(); });
-
-            $('confirmBtn').addEventListener('click', async () => {
-                const btn = $('confirmBtn');
-                btn.disabled = true;
-                btn.textContent = 'Confirming...';
-                const r = await LZ.api('/api/subscribe', { method: 'POST', body: { plan: billing } });
-                btn.disabled = false;
-                btn.textContent = 'Confirm subscription';
-
-                if (r.ok && r.data.success) {
-                    closeCheckout();
-                    me = await LZ.me(true);
-                    renderMember();
-                    lzRenderAccountExtras(me);
-                    lzRenderSponsors(me);
-                    ipakitaToast('Thank you for subscribing. LokalZine Plus is now active on your account.', 'success', 'Welcome to Plus', 4500);
-                } else if (r.status === 401) {
-                    closeCheckout();
-                    LZ._me = null;
-                    LZ.requireSession('Your session has ended. Please log in again to subscribe.');
-                } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
-                } else {
-                    ipakitaToast((r.data && r.data.message) || 'We could not complete your subscription. Please try again.', 'error', 'Subscription failed');
-                }
-            });
-
-            /* ---------- Support ---------- */
-            function clearChips() { document.querySelectorAll('.amount-chip').forEach(c => c.setAttribute('aria-checked', 'false')); }
-            document.querySelectorAll('.amount-chip').forEach(chip => chip.addEventListener('click', () => {
-                clearChips();
-                chip.setAttribute('aria-checked', 'true');
-                chosenAmount = Number(chip.dataset.amount);
-                $('customAmount').value = '';
-            }));
-            $('customAmount').addEventListener('input', () => {
-                clearChips();
-                const v = $('customAmount').value.trim();
-                chosenAmount = v === '' ? null : Number(v);
-            });
-
-            $('contributeBtn').addEventListener('click', async () => {
-                const amount = chosenAmount;
-                if (!Number.isInteger(amount) || amount < 10 || amount > 10000) {
-                    ipakitaToast('Please choose an amount, or enter a whole amount between \u20B110 and \u20B110,000.', 'warning', 'Choose an amount');
+            async function subscribe(plan, btn) {
+                let me = await LZ.me();
+                if (!me) {
+                    if (LZ.offline) { ipakitaToast('⚠️ Could not connect to the server. Please try again.'); return; }
+                    if (LZ.loggedIn()) {
+                        // The saved login is no longer valid on the server
+                        KEYS.forEach(k => localStorage.removeItem(k));
+                        LZ._me = null;
+                        ipakitaToast('Please log in again to subscribe.');
+                    } else {
+                        ipakitaToast('Please log in or create an account to subscribe.');
+                    }
+                    openLogin();
                     return;
                 }
-                const session = await LZ.requireSession('Please log in or create an account to contribute.');
-                if (!session) return;
 
-                const btn = $('contributeBtn');
-                btn.disabled = true;
-                const r = await LZ.api('/api/contribute', { method: 'POST', body: { amount: amount } });
-                btn.disabled = false;
+                const buttons = document.querySelectorAll('#plusActions button');
+                buttons.forEach(b => { b.disabled = true; });
+                const r = await LZ.api('/api/subscribe', { method: 'POST', body: { plan: plan } });
+                buttons.forEach(b => { b.disabled = false; });
 
                 if (r.ok && r.data.success) {
                     me = await LZ.me(true);
-                    lzRenderAccountExtras(me);
-                    const first = (session.name || '').trim().split(/\s+/)[0];
-                    $('thanksTitle').textContent = first ? 'Thank you, ' + first : 'Thank you';
-                    $('thanksText').textContent = 'Your contribution of ' + LZ.peso(r.data.amount) + ' helps us add new works and keep LokalZine free for every reader. A Supporter badge now appears on your profile.';
-                    $('supportForm').hidden = true;
-                    $('supportThanks').hidden = false;
-                    ipakitaToast('Your contribution of ' + LZ.peso(r.data.amount) + ' was recorded. Thank you for your support.', 'success', 'Thank you', 4500);
+                    showMember(me);
+                    ipakitaToast('🎉 You are now a LokalZine Plus member!');
                 } else if (r.status === 401) {
                     LZ._me = null;
-                    LZ.requireSession('Your session has ended. Please log in again to contribute.');
+                    KEYS.forEach(k => localStorage.removeItem(k));
+                    ipakitaToast('Your session ended. Please log in again.');
+                    openLogin();
                 } else if (r.status === 0) {
-                    ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
+                    ipakitaToast('⚠️ Could not connect to the server. Please try again.');
                 } else {
-                    ipakitaToast((r.data && r.data.message) || 'We could not record your contribution. Please try again.', 'error', 'Contribution failed');
+                    ipakitaToast('❌ ' + ((r.data && r.data.message) || 'Subscription failed. Please try again.'));
                 }
-            });
-            $('againBtn').addEventListener('click', () => {
-                clearChips();
-                chosenAmount = null;
-                $('customAmount').value = '';
-                $('supportThanks').hidden = true;
-                $('supportForm').hidden = false;
+            }
+
+            document.querySelectorAll('#plusActions button').forEach(btn => {
+                btn.addEventListener('click', () => subscribe(btn.dataset.plan, btn));
             });
 
-            /* ---------- Start ---------- */
             document.addEventListener('DOMContentLoaded', async () => {
-                renderPricing();
-
                 const plans = await LZ.api('/api/plans');
                 if (plans.ok && plans.data.plans) {
-                    ['monthly', 'yearly'].forEach(k => {
-                        const s = plans.data.plans[k];
-                        if (s) { PLAN_INFO[k].price = s.amount; PLAN_INFO[k].days = s.days; }
-                    });
-                    renderPricing();
+                    ['monthly', 'yearly'].forEach(k => { if (plans.data.plans[k]) PRICES[k] = plans.data.plans[k].amount; });
                 }
-
-                me = await LZ.me();
-                renderMember();
-
-                // Returning from the log in window: reopen the checkout the person asked for
-                let pending = null;
-                try { pending = sessionStorage.getItem(PENDING_KEY); sessionStorage.removeItem(PENDING_KEY); } catch (err) {}
-                if (pending && PLAN_INFO[pending] && me) {
-                    billing = pending;
-                    renderPricing();
-                    openCheckout();
-                    $('plus').scrollIntoView();
-                }
+                labels(false);
+                showMember(await LZ.me());
             });
         })();
     </script>
 
     <script>
+        // Leaderboard display (uses getLeaderboard / escapeHtml / displayName from script.js)
         (function () {
-            var FACTS = [
-                "José Rizal's novel Noli Me Tangere was published in Berlin in 1887 and helped stir the movement for reform in the Philippines.",
-                "Florante at Laura, by Francisco Balagtas, is one of the most celebrated works of Tagalog poetry and was first published in 1838.",
-                "Biag ni Lam-ang is an epic from the Ilocano people, passed down through generations as an oral tradition before it was written.",
-                "Filipino literature is written in many languages, including Filipino, English, Spanish, Ilocano, Cebuano, Hiligaynon, and more."
+            const TABS = [
+                { key: 'all', label: 'Overall' },
+                { key: 'Alamat at Pabula Trivia', label: 'Trivia' },
+                { key: 'Wika Word Scramble', label: 'Word Scramble' },
+                { key: 'Mitolohiya Matching Game', label: 'Matching Game' }
             ];
+            let activeKey = 'all';
 
-            var day = Math.floor(Date.now() / 86400000);
+            const esc = (typeof escapeHtml === 'function') ? escapeHtml
+                : s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const nameOf = u => (typeof displayName === 'function') ? displayName(u) : u;
 
-            /* Random story button */
-            var STORY_LINKS = [
-                "biag-ni-lam-ang.html", "pagong-at-matsing.html", "maria-makiling.html",
-                "alamat-ng-pinya.html", "si-malakas-at-si-maganda.html", "matsing-at-buwaya.html"
-            ];
-            var rs = document.getElementById('randomStory');
-            if (rs) rs.addEventListener('click', function (e) {
-                e.preventDefault();
-                window.location.href = STORY_LINKS[Math.floor(Math.random() * STORY_LINKS.length)];
-            });
-
-            /* Fact banner with a button for the next fact */
-            var factIdx = day % FACTS.length;
-            var factEl = document.getElementById('factText');
-            factEl.textContent = FACTS[factIdx];
-            document.getElementById('factNext').addEventListener('click', function () {
-                factIdx = (factIdx + 1) % FACTS.length;
-                factEl.style.opacity = 0;
-                setTimeout(function () { factEl.textContent = FACTS[factIdx]; factEl.style.opacity = 1; }, 250);
-            });
-
-            /* Rotating headline word */
-            var words = ['stories', 'poems', 'essays', 'legends'];
-            var wi = 0, rot = document.getElementById('rotWord');
-            var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!calm) {
-                setInterval(function () {
-                    rot.classList.add('swap');
-                    setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('swap'); }, 350);
-                }, 2600);
+            function scoreText(row) {
+                return activeKey === 'all'
+                    ? row.score + ' pts'
+                    : row.score + ' / ' + row.max;
             }
 
-            /* Theme picker: saves your choice in this browser */
-            var THEME_COLORS = { maroon: '#801a24', night: '#221719', forest: '#2f6b3f', ocean: '#1f5f8b' };
-            var themeBtn = document.getElementById('themeBtn');
-            var themeMenu = document.getElementById('themeMenu');
-            var themeOpts = document.querySelectorAll('.theme-option');
-            function applyTheme(name, save) {
-                if (!THEME_COLORS[name]) name = 'maroon';
-                if (name === 'maroon') document.documentElement.removeAttribute('data-theme');
-                else document.documentElement.setAttribute('data-theme', name);
-                themeOpts.forEach(function (o) { o.setAttribute('aria-checked', o.dataset.theme === name ? 'true' : 'false'); });
-                var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) meta.setAttribute('content', THEME_COLORS[name]);
-                if (save) { try { localStorage.setItem('lokalzine-theme', name); } catch (e) {} }
-            }
-            var savedTheme = 'maroon';
-            try { savedTheme = localStorage.getItem('lokalzine-theme') || 'maroon'; } catch (e) {}
-            applyTheme(savedTheme, false);
-            function closeThemeMenu() { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); }
-            themeBtn.addEventListener('click', function (e) {
-                e.stopPropagation();
-                var open = themeMenu.classList.toggle('open');
-                themeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-            themeOpts.forEach(function (o) {
-                o.addEventListener('click', function (e) { e.stopPropagation(); applyTheme(o.dataset.theme, true); closeThemeMenu(); });
-            });
-            document.addEventListener('click', function (e) { if (!themeMenu.contains(e.target)) closeThemeMenu(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeThemeMenu(); });
-
-            /* Fade sections in on scroll */
-            var items = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-                }, { threshold: 0.12 });
-                items.forEach(function (el) { io.observe(el); });
-            } else {
-                items.forEach(function (el) { el.classList.add('in'); });
-            }
-
-            /* Login modal helpers: Enter to submit, Esc / outside click to close */
-            var overlay = document.getElementById('authModalOverlay');
-            document.querySelectorAll('.modal-form-element').forEach(function (box) {
-                box.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
-                        e.preventDefault();
-                        var btn = box.querySelector('.modal-btn-submit');
-                        if (btn) btn.click();
-                    }
+            function renderTabs() {
+                const box = document.getElementById('lbTabs');
+                box.innerHTML = '';
+                TABS.forEach(tab => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('role', 'tab');
+                    btn.setAttribute('aria-selected', String(tab.key === activeKey));
+                    btn.className = 'lb-tab' + (tab.key === activeKey ? ' active' : '');
+                    btn.textContent = tab.label;
+                    btn.addEventListener('click', () => { activeKey = tab.key; render(); });
+                    box.appendChild(btn);
                 });
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && overlay.style.display === 'flex' && typeof isaraAuthModal === 'function') isaraAuthModal();
-            });
-            overlay.addEventListener('mousedown', function (e) {
-                if (e.target === overlay && typeof isaraAuthModal === 'function') isaraAuthModal();
-            });
+            }
 
-            /* ===== Account menu: avatar, email, today's stats, guest panel ===== */
-            var pd = {
-                avatar: document.getElementById('dropdownAvatar'),
-                iconText: document.getElementById('profileIconText'),
-                sub: document.getElementById('userEmailSub'),
-                status: document.getElementById('pdStatus'),
-                statusText: document.getElementById('pdStatusText'),
-                stats: document.getElementById('pdStats'),
-                links: document.getElementById('pdLinks'),
-                guest: document.getElementById('guestPanel'),
-                rank: document.getElementById('pdRank'),
-                points: document.getElementById('pdPoints'),
-                games: document.getElementById('pdGames'),
-                name: document.getElementById('userEmailDisplay')
-            };
+            function renderPodium(rows, me) {
+                const place = [rows[1], rows[0], rows[2]];      // visual order: 2nd, 1st, 3rd
+                const cls = ['p2', 'p1', 'p3'];
+                const num = ['2', '1', '3'];
+                let html = '<div class="podium">';
+                place.forEach((row, i) => {
+                    if (!row) return;
+                    const nm = nameOf(row.user);
+                    html += '<div class="pod ' + cls[i] + '">' +
+                        '<div class="pod-av">' + (cls[i] === 'p1' ? '<span class="crown" aria-hidden="true">👑</span>' : '') +
+                            esc(String(nm).charAt(0).toUpperCase() || '?') + '</div>' +
+                        '<div class="pod-name" title="' + esc(nm) + '">' + esc(nm) + (row.user === me ? '<span class="you-chip">You</span>' : '') + '</div>' +
+                        '<div class="pod-score">' + esc(scoreText(row)) + '</div>' +
+                        '<div class="pod-bar">' + num[i] + '</div></div>';
+                });
+                return html + '</div>';
+            }
 
-            async function updateProfileCard() {
-                var loggedIn = localStorage.getItem('isLoggedIn') === 'true';
-                var email = localStorage.getItem('userEmail') || '';
+            function renderMyRank() {
+                const el = document.getElementById('myRank');
+                if (!el) return;
+                const loggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                const me = localStorage.getItem('userKey') || '';
+                el.hidden = false;
+                if (!loggedIn) { el.innerHTML = '🔑 Log in to save your scores'; return; }
+                let rows = [];
+                try { rows = getLeaderboard('all'); } catch (e) {}
+                const idx = me ? rows.findIndex(r => r.user === me) : -1;
+                el.innerHTML = idx === -1
+                    ? '🎯 Play a quiz to join today\'s board'
+                    : '⭐ Today you are <strong>#' + (idx + 1) + '</strong> with <strong>' + rows[idx].score + ' pts</strong>';
+            }
 
-                if (!loggedIn || !email) {
-                    pd.avatar.textContent = '👤';
-                    pd.iconText.textContent = '👤';
-                    pd.iconText.classList.remove('is-initial');
-                    pd.name.textContent = 'Guest';
-                    pd.sub.textContent = 'Log in to save your progress';
-                    pd.status.classList.remove('online');
-                    pd.statusText.textContent = 'Guest';
-                    pd.stats.style.display = 'none';
-                    pd.links.style.display = 'none';
-                    pd.guest.style.display = 'block';
+            function render() {
+                renderTabs();
+                const list = document.getElementById('lbList');
+                const top = document.getElementById('lbTop');
+                const me = localStorage.getItem('userKey') || '';
+                const rows = getLeaderboard(activeKey).slice(0, 10);
+
+                list.innerHTML = '';
+                top.innerHTML = '';
+
+                if (rows.length === 0) {
+                    list.innerHTML = '<li class="lb-empty"><span class="big">🏆</span><b>Today\'s board is waiting for you</b>No scores yet today. Play a quiz to be the first on the board!</li>';
                     return;
                 }
 
-                var name = (typeof displayName === 'function') ? displayName(email) : email.split('@')[0];
-                var initial = (String(name).trim().charAt(0) || '?').toUpperCase();
-                pd.avatar.textContent = initial;
-                pd.iconText.textContent = initial;
-                pd.iconText.classList.add('is-initial');
-                pd.name.textContent = name;
-                pd.sub.textContent = email;
-                pd.status.classList.add('online');
-                pd.statusText.textContent = 'Online';
-                pd.guest.style.display = 'none';
-                pd.stats.style.display = 'grid';
-                pd.links.style.display = 'grid';
+                top.innerHTML = renderPodium(rows, me);
 
-                try {
-                    var key = await ensureUserKey();
-                    var rows = getLeaderboard('all');
-                    var i = rows.findIndex(function (r) { return r.user === key; });
-                    pd.rank.textContent = i === -1 ? '\u2014' : '#' + (i + 1);
-                    pd.points.textContent = i === -1 ? '0' : rows[i].score;
-                    pd.games.textContent = i === -1 ? '0' : rows[i].games;
-                } catch (err) {}
+                rows.slice(3).forEach((row, i) => {
+                    const li = document.createElement('li');
+                    li.className = 'lb-row' + (row.user === me ? ' is-me' : '');
+                    const extra = (activeKey === 'all' && row.games) ? ' · ' + row.games + (row.games === 1 ? ' game' : ' games') : '';
+                    li.innerHTML =
+                        '<span class="lb-rank">' + (i + 4) + '</span>' +
+                        '<span class="lb-name">' + esc(nameOf(row.user)) + (row.user === me ? '<span class="you-chip">You</span>' : '') + '</span>' +
+                        '<span class="lb-score">' + esc(scoreText(row) + extra) + '</span>';
+                    list.appendChild(li);
+                });
             }
 
-            document.addEventListener('DOMContentLoaded', updateProfileCard);
-            window.addEventListener('lokalzine-scores-updated', updateProfileCard);
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    var dd = document.getElementById('profileDropdown');
-                    if (dd) dd.classList.remove('show-menu');
+            function refresh() { render(); renderMyRank(); }
+            document.addEventListener('DOMContentLoaded', refresh);
+            window.addEventListener('lokalzine-scores-updated', refresh);
+        })();
+    </script>
+
+    <script>
+        // Daily reset countdown + Past Champions (uses todayKey / getHistory / refreshScores from script.js)
+        (function () {
+            const MEDALS = ['🥇', '🥈', '🥉'];
+            let shownDay = todayKey();
+
+            async function loadHistory() {
+                const box = document.getElementById('historyBox');
+                const data = await getHistory(7);
+                if (!data.length) {
+                    box.innerHTML = '<div class="lb-empty"><span class="big">📜</span><b>No past champions yet</b>Come back tomorrow to see the first winners.</div>';
+                    return;
                 }
+                box.innerHTML = data.map(d => {
+                    const label = new Date(d.day + 'T00:00:00Z').toLocaleDateString('en-PH',
+                        { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+                    return '<div class="hist-day"><div class="hist-date">' + escapeHtml(label) + '</div>' +
+                        d.top.map((p, i) =>
+                            '<div class="hist-row"><span>' + MEDALS[i] + '</span>' +
+                            '<span class="hist-name">' + escapeHtml(p.name || 'Player') + '</span>' +
+                            '<span class="hist-score">' + p.score + ' pts</span></div>').join('') +
+                        '</div>';
+                }).join('');
+            }
+
+            function tick() {
+                // Time left until midnight in the Philippines (UTC+8)
+                const left = 86400000 - ((Date.now() + 8 * 3600000) % 86400000);
+                const h = Math.floor(left / 3600000);
+                const m = Math.floor((left % 3600000) / 60000);
+                document.getElementById('resetNote').textContent = '⏰ Resets in ' + h + 'h ' + m + 'm (Philippine time)';
+
+                // If the page was left open past midnight, reset the board automatically
+                if (todayKey() !== shownDay) {
+                    shownDay = todayKey();
+                    sessionStorage.removeItem('scoresRefreshedAt');
+                    refreshScores();
+                    loadHistory();
+                }
+            }
+
+            // ----- Slide between Today and History -----
+            function setupSlider() {
+                const sw = document.getElementById('lbSwitch');
+                const track = document.getElementById('lbTrack');
+                const slider = document.getElementById('lbSlider');
+                const btnToday = document.getElementById('swToday');
+                const btnHist = document.getElementById('swHistory');
+                const pToday = document.getElementById('panelToday');
+                const pHist = document.getElementById('panelHistory');
+
+                function fit() {
+                    const active = pHist.classList.contains('off') ? pToday : pHist;
+                    slider.style.height = active.offsetHeight + 'px';
+                }
+                function show(history) {
+                    sw.classList.toggle('is-history', history);
+                    track.classList.toggle('is-history', history);
+                    btnToday.classList.toggle('active', !history);
+                    btnHist.classList.toggle('active', history);
+                    btnToday.setAttribute('aria-selected', String(!history));
+                    btnHist.setAttribute('aria-selected', String(history));
+                    pToday.classList.toggle('off', history);
+                    pHist.classList.toggle('off', !history);
+                    fit();
+                }
+                btnToday.addEventListener('click', () => show(false));
+                btnHist.addEventListener('click', () => show(true));
+
+                // Keep the card height matching the visible slide as content loads
+                if (window.ResizeObserver) {
+                    const ro = new ResizeObserver(fit);
+                    ro.observe(pToday); ro.observe(pHist);
+                }
+                window.addEventListener('resize', fit);
+                fit();
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                setupSlider();
+                loadHistory();
+                tick();
+                setInterval(tick, 30000);
             });
         })();
     </script>
