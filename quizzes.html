@@ -172,6 +172,7 @@
         footer { margin-top: 80px; background: #3b1317; color: #f1e7d0; padding: 36px 0 22px; text-align: center; }
         .footer-brand { font-family: var(--serif); font-size: 1.4rem; font-weight: bold; color: #fff; margin-bottom: 4px; }
         .footer-tag { margin: 0 0 14px; font-size: .9rem; color: #d9c9ad; }
+        .footer-note { margin: 0 0 10px; font-size: .76rem; opacity: .65; }
         .footer-copy { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; color: #b9a98c; }
 
         /* ===== LOG IN / SIGN UP MODAL ===== */
@@ -348,6 +349,9 @@
                 </article>
             </div>
 
+            <!-- Sponsor card (set the partner in monetization.js) -->
+            <div id="sponsorCard" hidden></div>
+
             <div class="steps" aria-label="How it works">
                 <div class="step"><div class="n">1</div><b>Pick a quiz</b><span>Choose the level that feels right.</span></div>
                 <div class="step"><div class="n">2</div><b>Log in to save</b><span>Your scores stay with your account.</span></div>
@@ -397,6 +401,7 @@
         <div class="container">
             <div class="footer-brand">LokalZine</div>
             <p class="footer-tag">Filipino Literature for a Brighter Future</p>
+            <p class="footer-note">LokalZine is a student project. No real payments are processed.</p>
             <p class="footer-copy">&copy; 2026 LokalZine. All rights reserved.</p>
         </div>
     </footer>
@@ -556,6 +561,7 @@
                 if (result.success) {
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('userEmail', email);
+                    if (result.token) localStorage.setItem('authToken', result.token);
                     saveName(email, result.name || (result.user && result.user.name));
 
                     ipakitaToast('🎉 Welcome back! Getting your quiz ready...');
@@ -588,6 +594,7 @@
     </script>
 
     <script src="script.js"></script>
+    <script src="monetization.js"></script>
 
     <script>
         // Leaderboard display (uses getLeaderboard / escapeHtml / displayName from script.js)
