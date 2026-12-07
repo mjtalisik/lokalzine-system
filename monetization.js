@@ -17,12 +17,29 @@ const SPONSOR_CONFIG = {
     url: 'https://example.com'
 };
 
+// ---------- Saves the login token from /login automatically, whichever page or form sent it ----------
+(function () {
+    const originalFetch = window.fetch;
+    window.fetch = function (input, init) {
+        const url = String(typeof input === 'string' ? input : (input && input.url) || '').split('?')[0];
+        const promise = originalFetch.apply(this, arguments);
+        if (!/\/login$/.test(url)) return promise;
+        return promise.then(res => {
+            if (!res.ok) return res;
+            return res.clone().json().then(data => {
+                if (data && data.token) localStorage.setItem('authToken', data.token);
+                return res;
+            }).catch(() => res);
+        });
+    };
+})();
+
 // ---------- Helper for the server (adds the login token automatically) ----------
 const LZ = {
     offline: false,
     _me: null,
 
-    token() { return localStorage.getItem('authToken') || ''; },
+    token() { return localStorage.getItem('isLoggedIn') === 'true' ? (localStorage.getItem('authToken') || '') : ''; },
     loggedIn() { return localStorage.getItem('isLoggedIn') === 'true' && !!localStorage.getItem('userEmail'); },
 
     async api(url, options) {
@@ -75,7 +92,7 @@ const LZ = {
             ['isLoggedIn', 'userEmail', 'authToken', 'userKey', 'userKeyFor'].forEach(k => localStorage.removeItem(k));
             LZ._me = null;
         }
-        ipakitaToast(message || 'Please log in or create an account to continue.', 'info', wasLoggedIn ? 'Please log in again' : 'Log in to continue');
+        ipakitaToast(wasLoggedIn ? 'For your security, please log in once more to continue.' : (message || 'Please log in or create an account to continue.'), 'info', wasLoggedIn ? 'Session expired' : 'Log in to continue');
         if (typeof buksanAuthModal === 'function') buksanAuthModal();
         return null;
     },
@@ -124,7 +141,7 @@ function lzInjectStyles() {
 .lz-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 999px; font-size: .66rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
 .lz-badge.plus { background: linear-gradient(135deg, #ecca75, #c9a24a); color: #3b2321; }
 .lz-badge.supporter { background: rgba(255, 255, 255, .92); color: #5f1119; }
-.pd-links a.pd-admin { grid-column: 1 / -1; }
+.pd-links a.pd-admin, .pd-links a.pd-plus { grid-column: 1 / -1; }
 @media (max-width: 600px) {
     .sponsor-card { align-items: flex-start; padding: 16px; }
 }`;
@@ -190,9 +207,18 @@ function lzRenderAccountExtras(me) {
         if (me.supporter) box.appendChild(lzEl('span', 'lz-badge supporter', 'Supporter'));
     }
 
+    // A quiet way to find LokalZine Plus for people who are not members yet
+    const linksBox = document.getElementById('pdLinks');
+    if (linksBox && !me.plus && !document.getElementById('pdPlusLink')) {
+        const plusLink = lzEl('a', 'pd-plus', '\u2B50 LokalZine Plus');
+        plusLink.id = 'pdPlusLink';
+        plusLink.href = 'index.html#plus';
+        linksBox.appendChild(plusLink);
+    }
+
     // The link is only a convenience. The server still checks admin status on every request.
     if (me.isAdmin && !document.getElementById('pdAdminLink')) {
-        const link = lzEl('a', 'pd-admin', '\uD83D\uDCCA Admin');
+        const link = lzEl('a', 'pd-admin', '\uD83D\uDCCA Admin Dashboard');
         link.id = 'pdAdminLink';
         link.href = 'admin.html';
         const links = document.getElementById('pdLinks');
