@@ -17,6 +17,7 @@ const siteDatabase = [
     { title: "Authors Flashcards (Meet the Writers)", type: "Activities", url: "activities.html" },
     { title: "Quote Completion Exercise", type: "Activities", url: "activities.html" },
     { title: "Literature Word Search Game", type: "Activities", url: "activities.html" },
+    { title: "LokalZine Plus (Membership & Support)", type: "Plus", url: "index.html#plus" },
     { title: "Platform Creators & Project Details", type: "About Us", url: "about.html" }
 ];
 
@@ -409,6 +410,21 @@ function flushPending() {
     return flushing;
 }
 
+// Tells the LokalZine server that a quiz was completed. The admin dashboard
+// and the Plus progress report use this. It never blocks or breaks the game.
+function reportPlay(game) {
+    const token = localStorage.getItem('authToken');
+    if (!token) return;
+    try {
+        fetch('/api/play', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+            body: JSON.stringify({ game: game }),
+            keepalive: true
+        }).catch(() => {});
+    } catch (err) {}
+}
+
 // Call saveScore('Game name', points, maxPoints) when a game ends.
 // Keeps each person's BEST score per game for today. Returns true right away.
 // The browser copy and the queue are written IMMEDIATELY (before any await),
@@ -419,6 +435,7 @@ function saveScore(game, score, max) {
     if (!email || !game || typeof score !== 'number') return false;
 
     const name = displayName(email);
+    reportPlay(game);
 
     (async () => {
         // Use the saved ID right away if we have it (no waiting)
@@ -663,6 +680,7 @@ async function prosesoLogin() {
         if (result.success) {
             localStorage.setItem('isLoggedIn', 'true');
             localStorage.setItem('userEmail', email);
+            if (result.token) localStorage.setItem('authToken', result.token);
             saveName(email, result.name || (result.user && result.user.name));
             await ensureUserKey(); // ready the anonymous ID right at login
 
@@ -672,7 +690,7 @@ async function prosesoLogin() {
             isaraAuthModal();
             window.location.reload();
         } else { 
-            ipakitaToast('The email or password you entered is incorrect.', 'error', 'Login failed');
+            ipakitaToast(result.message || 'The email or password you entered is incorrect.', 'error', 'Login failed');
         }
     } catch (err) { 
         ipakitaToast('Unable to reach the server. Please check your connection and try again.', 'error', 'Connection problem');
@@ -697,6 +715,7 @@ function pindotLogOut(e) {
     flushPending();
     localStorage.removeItem('isLoggedIn'); 
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('authToken');
     localStorage.removeItem('userKey');
     localStorage.removeItem('userKeyFor');
     document.getElementById('profileDropdown').classList.remove('show-menu');
